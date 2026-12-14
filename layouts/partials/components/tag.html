@@ -1,0 +1,11 @@
+{{- /* Tags: a tag-list of read-only tags, in the order given (type, then status, then
+   modality or other attributes).
+
+   {{ partial "components/tag.html" (slice "Platform" "Ongoing" "Neuropixels") }} */ -}}
+{{- with . }}
+<ul class="tag-list" aria-label="Tags">
+  {{- range . }}
+  <li class="tag">{{ . }}</li>
+  {{- end }}
+</ul>
+{{- end }}

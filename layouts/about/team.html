@@ -1,38 +1,35 @@
+{{- /* The Team page. Picked by layout: team in content/about/team.md.
+
+   Top to bottom: the page header, then one section with the filter bar
+   (filter in front matter, as on a catalogue) and everyone in
+   data/people.yaml with a group, each in a box with their role and place and their group
+   as a tag; then the band above the footer (cta).
+
+   A person's group is an id in data/tags.yaml (team-group), which also
+   gives the role of anyone with none of their own; the filter chips are
+   the groups people are in, in that file's order. */ -}}
 {{ define "main" }}
-  {{ $staff := sort (where hugo.Data.team.members "group" "staff") "last_name" }}
-  {{ $pis := sort (where hugo.Data.team.members "group" "pi") "last_name" }}
+  {{- $people := slice }}
+  {{- range where hugo.Data.people "group" "!=" nil }}
+    {{- $person := partial "helpers/person.html" . }}
+    {{- $group := partial "helpers/lookup.html" (dict "file" "tags/team-group" "id" .group) }}
+    {{- /* The role line: role (else the group's), then the place or institution after a comma */}}
+    {{- $role := .role | default $group.role }}
+    {{- with .location | default .institution }}
+      {{- if $role }}{{ $role = printf "%s, %s" $role . }}{{ else }}{{ $role = . }}{{ end }}
+    {{- end }}
+    {{- $people = $people | append (dict
+          "name" .name "role" $role "photo" $person.photo "large" true "boxed" true "tags" (slice $group.name)
+          "filter" (dict "team-group" (slice $group.name))
+          "search" (delimit (slice .name $role) " ")) }}
+  {{- end }}
 
-  <div class="team-page">
-    {{ partial "page-header.html" (dict "page" . "intro" .Content) }}
+  {{- $groups := partial "helpers/filter-groups.html" (dict "groups" .Params.filter.groups "items" $people) }}
 
-    <section class="team-grid-section team-grid-section--staff" aria-label="Staff">
-      <div class="shell">
-        <div class="team-grid" aria-label="Team members">
-          {{ range $staff }}
-            {{ partial "team-card.html" . }}
-          {{ end }}
-        </div>
-      </div>
-    </section>
-
-    <section class="team-grid-section team-grid-section--pi" aria-label="Principal investigators">
-      <div class="shell">
-        <div class="team-grid" aria-label="Principal investigators">
-          {{ range $pis }}
-            {{ partial "team-card.html" . }}
-          {{ end }}
-        </div>
-      </div>
-    </section>
-
-    <section class="team-contact-section" aria-labelledby="contact">
-      <div class="shell team-contact-section__inner">
-        <h2 id="contact">Contact Us</h2>
-        <p>
-          For any enquiries about partnerships or our resources, please contact us at
-          <a href="mailto:info@iblcore.org">info@iblcore.org</a>. We welcome interest from the community and are happy to discuss potential opportunities to work together.
-        </p>
-      </div>
-    </section>
-  </div>
+  <section class="section stacked">
+    <div class="section__inner container">
+      {{ partial "components/filter-bar.html" (merge .Params.filter (dict "total" (len $people) "groups" $groups)) }}
+      {{ partial "components/person-list.html" (dict "people" $people "filtered" true) }}
+    </div>
+  </section>
 {{ end }}

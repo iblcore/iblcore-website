@@ -1,0 +1,19 @@
+{{- /* Thumbnail: a card's picture, in a white frame with rounded corners.
+   Decorative (alt ""): the text next to it carries the meaning.
+
+   {{ partial "components/thumbnail.html" (dict "src" "images/brainwide-map-insertions.jpg") }}
+   {{ partial "components/thumbnail.html" (dict "src" "img/datasets/aging.png") }}
+
+   src      path to the picture, either under assets/ or under static/.
+            Under assets/ it is resized to WebP at a few widths (up to its
+            own width) and the browser picks the one that fits; under
+            static/ it is used as it is.
+   logo     true: a logo, shown whole with space around it, not cropped */ -}}
+<span class="thumbnail{{ if .logo }} whole{{ end }}">
+  {{- with partial "helpers/image.html" (dict "src" .src) }}
+    {{- /* A card picture is never wider than about 26rem, except on phones,
+           where it spans the screen. */}}
+    <img src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="(min-width: 700px) 26rem, 100vw"{{ end }}
+      {{- if .width }} width="{{ .width }}" height="{{ .height }}"{{ end }} alt="" loading="lazy">
+  {{- end -}}
+</span>

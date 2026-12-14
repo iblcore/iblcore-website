@@ -1,7 +1,7 @@
-# Contributing to the IBL-Core website
+# Contributing to the IBL Core website
 
 For a plain-language, agent-assisted process, start with
-[How to update the IBL-Core website](docs/editing-guide.md).
+[How to update the IBL Core website](docs/editing-guide.md).
 
 ## Choose a publishing route
 
@@ -96,8 +96,9 @@ gh pr create --web --base main
 
 ## Implementation conventions
 
-- Treat `docs/sitemap-v1.md` as the source of truth for information
-  architecture and page scope.
+- Read [AGENTS.md](AGENTS.md) and the how-to for the change
+  ([docs/README.md](docs/README.md) lists them all). [README.md](README.md)
+  explains how pages are built; [DECISIONS.md](DECISIONS.md) why.
 - Prefer Markdown and existing structured data for content changes.
 - Keep templates reusable, CSS modular, and JavaScript minimal.
 - Preserve responsive behavior from the beginning.

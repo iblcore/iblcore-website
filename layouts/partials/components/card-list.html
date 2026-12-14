@@ -1,0 +1,35 @@
+{{- /* A list of cards in a grid (styled in card.css).
+
+   {{ partial "components/card-list.html" (dict
+       "cards" (slice (dict "url" "..." "title" "..." ...) ...)
+       "wide" true) }}
+
+   cards     list of card options, each passed to components/card. For a
+             filtered list, a card can also carry:
+               filter  values per filter group, e.g.
+                       (dict "modality" (slice "Neuropixels" "Video"))
+               search  the text the search box looks in; by default its
+                       title, description and tags
+   filtered  true: the filter bar above filters this list (catalogues), so
+             each card is marked with its filter and search. Otherwise they
+             are ignored, so cards from the same helper can be used anywhere.
+   hide      fields left off every card, for a shorter card on a landing
+             page: (slice "description" "tags")
+   heading   the cards' heading level (components/card): 2 when the list
+             comes straight after the page's h1, as in a catalogue
+   wide      true: one column, larger thumbnails (news, events)
+   stacked   true: thumbnails on top, three columns on desktop (landing pages) */ -}}
+{{- with .cards }}
+<ul class="card-list{{ if $.wide }} wide{{ end }}{{ if $.stacked }} stacked{{ end }}">
+  {{- range . }}
+  {{- $card := . }}
+  {{- range $.hide }}{{ $card = merge $card (dict . "") }}{{ end }}
+  {{- with $card }}
+  {{- $search := .search | default (delimit (slice .title .description (delimit (.tags | default slice) " ")) " ") }}
+  <li{{ if $.filtered }}{{ partial "helpers/filter-attributes.html" (merge . (dict "search" $search)) }}{{ end }}>
+    {{ partial "components/card.html" (cond $.heading (merge . (dict "heading" $.heading)) .) }}
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,35 @@
+{{- /* Returns, for each paper, the pages on this site that point to it: a
+   map from the paper's id (data/papers.json) to a list of (dict "kind"
+   "url"), projects first, then datasets, then tools. Built once
+   per build (partialCached), for the Publications catalogue's "See
+   project" links.
+
+   {{ $pages := partialCached "helpers/paper-pages.html" "paper-pages" }}
+   {{ index $pages $paperId }}
+
+   A page points to a paper when it lists one of the paper's DOIs in
+   papers: (the same field on projects, datasets and tools). Its kind is
+   helpers/page-kind. */ -}}
+{{- $order := slice "project" "dataset" "tool" }}
+{{- $found := slice }}
+{{- range site.RegularPages }}
+  {{- $page := . }}
+  {{- with .Params.papers }}
+    {{- $dois := . }}
+    {{- $kind := partial "helpers/page-kind.html" $page }}
+    {{- range uniq $dois }}
+      {{- $paper := partial "helpers/paper-by-doi.html" . }}
+      {{- $found = $found | append (dict "id" $paper.id "kind" $kind "url" $page.RelPermalink) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $map := dict }}
+{{- range $kind := $order }}
+  {{- range where $found "kind" $kind }}
+    {{- $list := index $map .id | default slice }}
+    {{- if not (in (apply $list "index" "." "url") .url) }}
+      {{- $map = merge $map (dict .id ($list | append (dict "kind" .kind "url" .url))) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $map }}

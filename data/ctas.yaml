@@ -1,0 +1,111 @@
+# Bands above the footer (page/cta), each written once. A page names one by
+# id (cta: build-on-this-work), or a folder's _index.md names one for all
+# its pages (cascade: the dataset and project folders).
+#
+#   id           what pages write (required)
+#   title        (required)
+#   description  one line under the title, or
+#   answer       the id of an FAQ answer (data/faq.yaml) to show instead,
+#                so a date in it is written once
+#   button       text and url of the pink button
+
+- id: build-on-this-work
+  title: Want to build on this work?
+  description: Partner labs work with our engineers and scientists on defined research projects.
+  button: { text: Collaborate with us, url: /partners/ }
+
+- id: build-on-this-data
+  title: Want to build on this data?
+  description: Partner labs work with our engineers and scientists on defined research projects.
+  button: { text: Collaborate with us, url: /partners/ }
+
+- id: need-help
+  title: Need help using our data or tools?
+  description: Our engineers and scientists help labs with anything from rig setup to analysis at scale.
+  button: { text: Collaborate with us, url: /partners/ }
+
+- id: have-a-project
+  title: Have a project in mind?
+  answer: next-round
+  button: { text: How to apply, url: /partners/apply/ }
+
+- id: become-a-partner
+  title: Want to become a partner?
+  description: Read how to apply before the next application round.
+  button: { text: How to apply, url: /partners/apply/ }
+
+- id: become-an-affiliate
+  title: Want to become an affiliate?
+  description: Affiliates get strategic and technical guidance and access to the IBL community.
+  button: { text: How to apply, url: /partners/apply/ }
+
+- id: read-the-faq
+  title: Have more questions?
+  description: Read the answers to common questions about applying and collaborating.
+  button: { text: Read the FAQ, url: /partners/faq/ }
+
+- id: contact-us
+  title: Still have a question?
+  description: Write to info@iblcore.org and we will get back to you.
+  button: { text: Contact us, url: /about/contact/ }
+
+- id: questions
+  title: Questions about IBL Core?
+  description: Write to info@iblcore.org about partnerships, data or tools.
+  button: { text: Contact us, url: /about/contact/ }
+
+# The About pages' bands, from the mockups.
+- id: join-the-team
+  title: Want to join the team?
+  description: We hire research software engineers, data scientists and scientific staff.
+  button: { text: See open roles, url: /about/careers/ }
+
+- id: meet-the-team
+  title: Meet the people behind it
+  description: Research software engineers, data scientists and scientific staff.
+  button: { text: Meet the team, url: /about/team/ }
+
+- id: work-on-these-questions
+  title: Want to work on these questions with us?
+  description: Partner labs work with our engineers and scientists on defined research projects.
+  button: { text: Collaborate with us, url: /partners/ }
+
+- id: policy-questions
+  title: Questions about our policies?
+  description: Write to info@iblcore.org.
+  button: { text: Contact us, url: /about/contact/ }
+
+- id: fund-us
+  title: Want to fund or co-apply with us?
+  description: Write to info@iblcore.org to start a conversation.
+  button: { text: Contact us, url: /about/contact/ }
+
+- id: stay-in-the-loop
+  title: Stay in the loop
+  description: New roles are also announced on LinkedIn.
+  button: { text: Follow us on LinkedIn, url: "https://www.linkedin.com/company/international-brain-lab/" }
+
+- id: thinking-of-a-collaboration
+  title: Thinking of a collaboration?
+  description: Read how to apply before the next round opens.
+  button: { text: How to apply, url: /partners/apply/ }
+
+- id: need-help-with-a-tool
+  title: Need help with a tool?
+  description: Our engineers can help you set up and adapt IBL software for your lab.
+  button: { text: Collaborate with us, url: /partners/ }
+
+- id: follow-our-news
+  title: Follow our news
+  description: Announcements, new datasets, courses and hackathons, on LinkedIn, X and YouTube.
+  button: { text: Follow us, url: /about/contact/#follow-us }
+
+- id: run-an-event
+  title: Want to run an event with us?
+  description: We co-organise courses and hackathons with partner institutions.
+  button: { text: Contact us, url: /about/contact/ }
+
+- id: could-your-lab-be-next
+  title: Could your lab be next?
+  description: Partner labs work with our engineers and scientists on defined research projects.
+  button: { text: How to apply, url: /partners/apply/ }

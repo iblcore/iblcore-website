@@ -1,0 +1,25 @@
+/* Text: Markdown text, with a picture (components/figure) above it on
+   phones and beside it on the right from 700px: three fifths text, two
+   fifths picture. Markup: partial components/text. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.text .figure {
+  order: -1;
+}
+
+@media (min-width: 700px) {
+  .text.has-image {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .text .figure {
+    order: 0;
+  }
+}

@@ -1,0 +1,23 @@
+{{- /* Glance: the content of the first box beside a detail page's text
+   (Overview, on dataset, tool and project pages): rows of a pink label
+   and a value.
+
+   {{ partial "components/glance.html" (dict
+       "rows" (slice
+         (dict "label" "Modality" "tags" (slice "Neuropixels" "Video"))
+         (dict "label" "Task" "text" "The IBL task")
+         (dict "label" "Project" "link" (dict "text" "Brain-wide Map" "url" "/research/projects/brain-wide-map/")))) }}
+
+   rows     each row has a label and one of: text, tags (a list), link (text, url) */ -}}
+<dl class="glance">
+  {{- range .rows }}
+  <div class="glance__row">
+    <dt class="label">{{ .label }}</dt>
+    <dd>
+      {{- with .tags }}{{ partial "components/tag.html" . }}{{ end }}
+      {{- with .text }}{{ . }}{{ end }}
+      {{- with .link }}<a href="{{ .url | relURL }}">{{ .text }}</a>{{ end }}
+    </dd>
+  </div>
+  {{- end }}
+</dl>

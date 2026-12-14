@@ -1,0 +1,83 @@
+/* Filter bar for list pages: white search box, rows of chips with a pink
+   label, then the result count and Clear filters. Markup: partial
+   components/filter-bar; the chips are components/chip.css. */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.filter-bar__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+}
+
+/* Focus: the focus ring every control has (base.css), round the box */
+.filter-bar__search:focus-within {
+  border-color: var(--color-primary);
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: var(--border-width-thick);
+}
+
+.filter-bar__search input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-target);
+  border: 0;
+  outline: none;   /* the box shows focus instead */
+  background: none;
+}
+
+/* Rows of chips: label above the chips on phones, beside them from 700px,
+   with every row's chips starting at the same place */
+.filter-bar__groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.filter-bar__group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.filter-bar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Count and Clear filters on one line */
+.filter-bar__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.filter-bar__status strong {
+  color: var(--color-text);
+}
+
+.filter-bar__empty {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 700px) {
+  .filter-bar__groups {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .filter-bar__group {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+}

@@ -1,0 +1,17 @@
+{{- /* Text: Markdown text with an optional picture beside it, on the right
+   from 700px and above the text on phones. The task on a dataset page uses
+   it (components/task).
+
+   {{ partial "components/text.html" (dict
+       "text" "The IBL task is a visual decision-making task ... (Markdown)"
+       "image" (dict "src" "img/tasks/ibl-task-schematic.jpg" "alt" "..." "caption" "...")) }}
+
+   text   Markdown (required)
+   image  optional: the options of components/figure (src, alt, caption) */ -}}
+{{- $html := partial "helpers/markdown.html" (dict "text" .text "block" true) }}
+<div class="text{{ with .image }} has-image{{ end }}">
+  <div class="text__body prose">{{ $html }}</div>
+  {{- with .image }}
+  {{ partial "components/figure.html" . }}
+  {{- end }}
+</div>

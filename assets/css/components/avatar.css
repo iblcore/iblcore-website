@@ -1,0 +1,15 @@
+/* Avatar: a round photo of a person or lab, with a thin white ring.
+   72px, or 112px with large. Markup: partial components/avatar. */
+.avatar {
+  flex: none;
+  width: var(--avatar);
+  height: var(--avatar);
+  border: var(--border-width-thick) solid var(--color-background);
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.avatar.large {
+  width: var(--avatar-large);
+  height: var(--avatar-large);
+}

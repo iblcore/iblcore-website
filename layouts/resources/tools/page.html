@@ -1,0 +1,72 @@
+{{- /* A tool page (content/resources/tools/<name>.md). Hugo uses this
+   template for every page in that folder because the folders match. See
+   archetypes/tool.md for the fields.
+
+   Top to bottom: the page header (title, description), then one section:
+   the text column beside a column of two boxes, Overview (Made by is its
+   project:) and Related.
+   The text column is the page's own Markdown (a short introduction; its
+   ## headings are subsections, and a picture may sit in it), then three
+   parts drawn here, each left out when empty: How to get started, a
+   button with an icon each for its documentation, code, papers and
+   tutorial; Used in, the pages whose tools: names this tool; and How
+   to cite (page/how-to-cite). Then the band above the footer (cta, set
+   for every tool in the folder's _index.md). */ -}}
+{{ define "main" }}
+  {{- /* ---------- Overview: the boxes beside the text ---------- */}}
+  {{- $rows := slice (dict "label" "Category" "tags" (partial "helpers/tag-names.html" (dict "file" "tool-category" "ids" .Params.tool_category))) }}
+  {{- with .Params.tool_status }}{{ $rows = $rows | append (dict "label" "Status" "text" (partial "helpers/tag-name.html" (dict "file" "tool-status" "id" .))) }}{{ end }}
+  {{- with .Params.works_with }}{{ $rows = $rows | append (dict "label" "Works with" "text" .) }}{{ end }}
+  {{- /* Made by: the project the tool came from; the project lists it under Outputs */}}
+  {{- with .Params.project }}
+    {{- with partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
+      {{- $rows = $rows | append (dict "label" "Made by" "link" (dict "text" .LinkTitle "url" .RelPermalink)) }}
+    {{- end }}
+  {{- end }}
+
+  {{ partial "page/section.html" (dict "layout" "aside" "page" . "rows" $rows
+        "content" (partial "inline/tool-text.html" .)) }}
+{{ end }}
+
+{{- /* The text column: the page's Markdown, then the parts drawn from front matter */}}
+{{ define "_partials/inline/tool-text.html" }}
+  {{ .Content }}
+
+  {{- /* How to get started: a button with an icon each for the
+         documentation, code, papers and tutorial, those the tool has */}}
+  {{- $buttons := slice }}
+  {{- with .Params.docs }}{{ $buttons = $buttons | append (dict "icon" "document" "text" "Documentation" "url" .) }}{{ end }}
+  {{- with .Params.code }}{{ $buttons = $buttons | append (dict "icon" "code" "text" "Code" "url" .) }}{{ end }}
+  {{- $several := gt (len (.Params.papers | default slice)) 1 }}
+  {{- range .Params.papers }}
+    {{- $paper := partial "helpers/paper-by-doi.html" . }}
+    {{- $text := "Paper" }}
+    {{- if $several }}
+      {{- /* "Paper (Nature, 2025)"; a paper with no venue: "Paper (2023)" */}}
+      {{- $about := slice }}{{ with $paper.journal }}{{ $about = $about | append . }}{{ end }}
+      {{- $text = printf "Paper (%s)" (delimit ($about | append ($paper.date.Format "2006")) ", ") }}
+    {{- end }}
+    {{- $buttons = $buttons | append (dict "icon" "paper" "text" $text "url" $paper.url) }}
+  {{- end }}
+  {{- with .Params.tutorial }}{{ $buttons = $buttons | append (dict "icon" "graduation-cap" "text" "Tutorial" "url" .) }}{{ end }}
+  {{- with $buttons }}
+  {{ partial "components/subsection-header.html" (dict "label" "Use the tool" "title" "How to get started") }}
+  <p class="button-row">
+    {{- range . }}
+    <a class="button outline" href="{{ .url }}">{{ partial "components/icon.html" (dict "name" .icon "content" true) }}{{ .text }}</a>
+    {{- end }}
+  </p>
+  {{- end }}
+
+  {{- /* Used in: the pages whose tools: lists this tool */}}
+  {{- $used := slice }}
+  {{- range partial "helpers/pages-pointing-to.html" (dict "field" "tools" "page" .) }}
+    {{- $used = $used | append (partial "helpers/page-link.html" (dict "path" .Path "from" $)) }}
+  {{- end }}
+  {{- with $used }}
+  {{ partial "components/subsection-header.html" (dict "label" "Used in" "title" "Projects and data built with it") }}
+  {{ partial "components/link-list.html" (dict "links" .) }}
+  {{- end }}
+
+  {{ partial "page/how-to-cite.html" . }}
+{{ end }}

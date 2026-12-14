@@ -1,0 +1,19 @@
+# Open positions, on the Careers page in this file's order: keep the
+# newest first. A role stays until it is deleted, after apply_by too. With none, the page
+# says "No open positions right now".
+#
+#   id           a short name for the role (required)
+#   team         pink line above the title (Engineering, Science)
+#   title, description  (required)
+#   tags         list of words (Full time, the place)
+#   apply_by     the closing date, YYYY-MM-DD (shown "Apply by 31 January 2027")
+#   url          the full advert
+#
+# - id: research-software-engineer
+#   team: Engineering
+#   title: Research software engineer
+#   description: Build and maintain the pipelines and tools behind IBL data.
+#   tags: [Full time, Geneva]
+#   apply_by: 2027-01-31
+#   url: https://jobs.example.org/research-software-engineer
+[]

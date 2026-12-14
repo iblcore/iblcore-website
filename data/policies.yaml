@@ -1,13 +1,18 @@
-publication:
-  anchor: publication-policy
-  url: "#publication-policy"
+# Policies we publish, on the Governance page, each a download. From the old
+# site's data/policies.yaml.
+#
+#   id           a short name for the policy (required)
+#   title        (required)
+#   description  (required)
+#   url          the document: a path under static/, with its leading
+#                slash (/documents/policies/...) (required)
+#   format, version, date (YYYY-MM-DD)  shown under the description, in
+#                that order ("PDF, version 2.1, 1 October 2026")
+
+- id: publication-policy
   title: IBL Publication Policy
-  version: "2.1"
-  date: "1 October 2026"
-  description: >-
-    Policies and procedures for planning, creating, and disseminating
-    scientific communications involving IBL Core resources.
-  file: /documents/policies/ibl-publication-policy-v2.1.pdf
+  description: Policies and procedures for planning, creating, and disseminating scientific communications involving IBL Core resources.
+  url: /documents/policies/ibl-publication-policy-v2.1.pdf
   format: PDF
-  pages: 6
-  size: 312 KB
+  version: "2.1"
+  date: 2026-10-01

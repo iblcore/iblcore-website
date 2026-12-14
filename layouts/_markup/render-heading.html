@@ -1,0 +1,29 @@
+{{- /* Every heading written in Markdown goes through this template: a
+   page's text, and Markdown from data (an FAQ answer, a citation), where
+   a ## would also become a subsection header.
+
+   A ## heading starts a subsection: it is drawn as a subsection header,
+   with a pink label and a description when the heading has them as
+   attributes, and a line above it (subsection-header.css):
+
+     ## Decision-making across the whole brain {label="The project" description="Why the data was collected."}
+
+   Its id is Hugo's (from the title, or {#an-id} after it), so links, a
+   table of contents and .Fragments agree. An id the page's template uses
+   for its own parts is a warning (it would be on the page twice); a #
+   heading stops the build (the page title is the only h1).
+
+   ### and smaller headings are plain headings. */ -}}
+{{- $templateIds := slice "overview" "related" "outputs" "how-to-cite" "access-the-data" "whats-in-the-dataset" "the-task" "use-the-tool" "used-in" }}
+{{- if eq .Level 1 }}
+  {{- errorf "%s: the # heading %q: the page's title is its only top heading; start subsections with ##" .Page.File.Path .Text }}
+{{- end }}
+{{- if in $templateIds .Anchor }}
+  {{- warnf "%s: the heading %q has the id #%s, which the page's own parts use: give it another with {#an-id}" .Page.File.Path .Text .Anchor }}
+{{- end }}
+{{- if eq .Level 2 }}
+  {{- partial "components/subsection-header.html" (dict
+        "label" .Attributes.label "title" .Text "description" .Attributes.description "id" .Anchor) }}
+{{- else -}}
+  <h{{ .Level }} id="{{ .Anchor }}">{{ .Text }}</h{{ .Level }}>
+{{- end }}

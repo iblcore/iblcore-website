@@ -1,0 +1,65 @@
+{{- /* A card linking to a page. The title is the link; its click area is
+   stretched over the whole card, so the whole card is clickable but a
+   screen reader hears only the title as the link. Cards sit in a card-list
+   (styled at the end of card.css); wide and stacked lists change their layout.
+
+   {{ partial "components/card.html" (dict
+       "url" .RelPermalink
+       "label" "Online"
+       "title" .Title
+       "subtitle" "12 March 2026"
+       "description" .Description
+       "tags" (slice "Workshop" "Online")
+       "media" (partial "components/calendar-date.html" (dict "start" "2026-03-12"))) }}
+
+   heading      the title's heading level: 3 (default), under a section's
+                h2; 2 where the cards come straight after the page's h1
+                (catalogues)
+   url          link target. Without one, the card is not a link (an
+                affiliate with no page of its own) and has no hover outline.
+   title        card title (required)
+   label        pink uppercase line above the title (city, kind of item)
+   subtitle     bold grey line under the title (lead scientist, date)
+   description  one or two sentences
+   links        more links, each (dict "url" "..." "text" "See project"),
+                in a row under the description (the pages about a paper)
+   tags         list of words, shown as tags at the bottom
+   image        a picture beside the text: src (under assets/ or static/)
+                and logo (true: shown whole), drawn by components/thumbnail
+                (a shortcut for media)
+   icon         an icon name in assets/icons/, drawn in a circle beside the
+                text (a shortcut for media)
+   media        what sits beside the text, rendered by its own partial:
+                components/thumbnail, avatar, calendar-date, or icon with "circle" true.
+                A picture moves above the text on phones. */ -}}
+{{- $media := .media }}
+{{- with .image }}{{ $media = partial "components/thumbnail.html" (dict "src" .src "logo" .logo) }}{{ end }}
+{{- with .icon }}{{ $media = partial "components/icon.html" (dict "name" . "circle" true) }}{{ end }}
+<div class="card panel">
+  {{- with $media }}
+  <span class="card__media">{{ . }}</span>
+  {{- end }}
+  <div class="card__body">
+    {{- with .label }}
+    <p class="card__label label">{{ . }}</p>
+    {{- end }}
+    {{- $h := printf "h%d" (.heading | default 3) }}
+    {{ printf "<%s class=\"card__title\">" $h | safeHTML }}
+      {{- if .url }}<a class="cover-link" href="{{ .url | relURL }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end -}}
+    {{ printf "</%s>" $h | safeHTML }}
+    {{- with .subtitle }}
+    <p class="card__subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with .description }}
+    <p class="card__description">{{ . }}</p>
+    {{- end }}
+    {{- with .links }}
+    <p class="card__links">
+      {{- range . }}
+      <a href="{{ .url }}">{{ .text }}</a>
+      {{- end }}
+    </p>
+    {{- end }}
+    {{ partial "components/tag.html" .tags }}
+  </div>
+</div>

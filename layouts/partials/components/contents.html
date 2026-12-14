@@ -1,0 +1,32 @@
+{{- /* Contents: what's in a dataset. The data items are looked up in
+   data/dataset_contents.yaml and grouped into one column per modality, in
+   the order of data/tags.yaml (modality).
+
+   {{ partial "components/contents.html" (slice "spike-sorted-activity" "wheel") }}
+
+   Takes a list of data item ids. */ -}}
+{{- $items := slice }}
+{{- range . }}
+  {{- $item := partial "helpers/lookup.html" (dict "file" "dataset_contents" "id" .) }}
+  {{- /* An item whose modality is not a tag would have no column: stop instead */}}
+  {{- $modality := partial "helpers/lookup.html" (dict "file" "tags/modality" "id" $item.modality) }}
+  {{- $items = $items | append $item }}
+{{- end }}
+<div class="contents">
+  {{- range hugo.Data.tags.modality }}
+  {{- $modality := . }}
+  {{- with where $items "modality" .id }}
+  <div class="contents__group">
+    <h3 class="contents__heading">{{ $modality.name }}</h3>
+    <dl class="contents__list">
+      {{- range . }}
+      <div class="contents__item">
+        <dt class="contents__name">{{ .name }}</dt>
+        <dd class="contents__description">{{ .description }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+  </div>
+  {{- end }}
+  {{- end }}
+</div>

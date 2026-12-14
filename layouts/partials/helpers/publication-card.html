@@ -1,0 +1,32 @@
+{{- /* Returns the card options for a paper (data/papers.json), for
+   components/card (the Publications catalogue, and the latest papers on
+   the home page and Research landing).
+
+   {{ $card := partial "helpers/publication-card.html" $record }}
+
+   Takes the paper's record in data/papers.json. Returns:
+   url          the article
+   label        its journal
+   title
+   subtitle     its authors (up to three, then et al.)
+   description  its DOI, if it has one
+   media        its date, like a calendar page (components/calendar-date)
+   links        the pages on this site that point to it: "See project",
+                "See dataset", "See tool" (helpers/paper-pages)
+   filter       its year, for the filter bar
+   search       the text the search box looks in */ -}}
+{{- $paper := partial "helpers/paper.html" . }}
+{{- $links := slice }}
+{{- range index (partialCached "helpers/paper-pages.html" "paper-pages") $paper.id }}
+  {{- $links = $links | append (dict "url" .url "text" (print "See " .kind)) }}
+{{- end }}
+{{- return dict
+      "url" $paper.url
+      "label" $paper.journal
+      "title" $paper.title
+      "subtitle" $paper.authors
+      "description" (cond (ne $paper.doi "") (print "DOI: " $paper.doi) "")
+      "media" (partial "components/calendar-date.html" (dict "start" $paper.date))
+      "links" $links
+      "filter" (dict "year" (slice ($paper.date.Format "2006")))
+      "search" (delimit (slice $paper.title $paper.journal $paper.authors $paper.doi) " ") }}

@@ -1,0 +1,16 @@
+{{- /* Turns tag ids from front matter into the names readers see, in the
+   order given. Stops the build on an unknown id (helpers/lookup).
+
+   {{ $names := partial "helpers/tag-names.html" (dict "file" "modality" "ids" .Params.modality) }}
+
+   file  the block of data/tags.yaml (modality, status...)
+   ids   a list of ids, or one id; none gives an empty list */ -}}
+{{- $names := slice }}
+{{- with .ids }}
+  {{- $ids := . }}
+  {{- if not (reflect.IsSlice $ids) }}{{ $ids = slice $ids }}{{ end }}
+  {{- range $ids }}
+    {{- $names = $names | append (partial "helpers/lookup.html" (dict "file" (printf "tags/%s" $.file) "id" .)).name }}
+  {{- end }}
+{{- end }}
+{{- return $names }}

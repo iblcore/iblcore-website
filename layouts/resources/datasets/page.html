@@ -1,0 +1,59 @@
+{{- /* A dataset page (content/resources/datasets/<name>.md). Hugo uses
+   this template for every page in that folder because the folders match.
+
+   Top to bottom: the page header (title, description, stats), then one
+   section: the text column beside a column of two boxes, Overview and
+   Related; then the band above the footer (cta, set for every dataset in
+   the folder's _index.md). The text column is the page's own Markdown
+   (its ## headings are subsections, see _markup/render-heading.html),
+   then, drawn here from front matter: The task (when it has task:), What
+   you get, Where to get it and How to cite. See archetypes/dataset.md for
+   the fields. */ -}}
+{{ define "main" }}
+  {{- /* ---------- Overview: a row per fact the page has ---------- */}}
+  {{- $rows := slice }}
+  {{- with .Params.project }}
+    {{- with partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
+      {{- $rows = $rows | append (dict "label" "Project" "link" (dict "text" .LinkTitle "url" .RelPermalink)) }}
+    {{- end }}
+  {{- end }}
+
+  {{- $rows = $rows | append (dict "label" "Modality" "tags" (partial "helpers/tag-names.html" (dict "file" "modality" "ids" .Params.modality))) }}
+
+  {{- with .Params.task }}
+    {{- $task := partial "helpers/lookup.html" (dict "file" "tasks" "id" .) }}
+    {{- $rows = $rows | append (dict "label" "Task" "text" $task.name) }}
+  {{- end }}
+
+  {{- with .Params.release_date }}
+    {{- $rows = $rows | append (dict "label" "Released" "text" (time.Format "January 2006" .)) }}
+  {{- end }}
+
+  {{- $routes := slice }}
+  {{- range hugo.Data.tags.access }}
+    {{- if isset $.Params.access .id }}{{ $routes = $routes | append .name }}{{ end }}
+  {{- end }}
+  {{- $rows = $rows | append (dict "label" "Access" "tags" $routes) }}
+
+  {{ partial "page/section.html" (dict "layout" "aside" "page" . "rows" $rows
+        "content" (partial "inline/dataset-text.html" .)) }}
+{{ end }}
+
+{{- /* The text column: the page's Markdown, then the parts drawn from front matter */}}
+{{ define "_partials/inline/dataset-text.html" }}
+  {{ .Content }}
+
+  {{- /* The task the mice performed (data/tasks.yaml), after the page's own text */}}
+  {{- with .Params.task }}
+  {{ partial "components/subsection-header.html" (dict "label" "The task" "title" (partial "helpers/lookup.html" (dict "file" "tasks" "id" .)).name) }}
+  {{ partial "components/task.html" . }}
+  {{- end }}
+
+  {{ partial "components/subsection-header.html" (dict "label" "What's in the dataset" "title" "What you get") }}
+  {{ partial "components/contents.html" .Params.contents }}
+
+  {{ partial "components/subsection-header.html" (dict "label" "Access the data" "title" "Where to get it") }}
+  {{ partial "components/access.html" .Params.access }}
+
+  {{ partial "page/how-to-cite.html" . }}
+{{ end }}

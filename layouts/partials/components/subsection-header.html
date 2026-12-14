@@ -1,0 +1,25 @@
+{{- /* Subsection header: the pink label, title and description at the top of
+   a subsection of a detail page. A ## heading in a page's Markdown is drawn
+   with it (render-heading.html); templates draw it for the parts they add
+   and for the boxes beside the text (Overview, Related).
+
+   {{ partial "components/subsection-header.html" (dict
+        "label" "The project"
+        "title" "Why this data was collected"
+        "description" "One line under the title.") }}
+
+   title is required; label and description are optional. The title is an
+   h2; the three are an <hgroup>, so the label is read as part of the
+   heading. The header gets an id from its label (or title), so a link can
+   jump to it: "Access the data" -> #access-the-data. Pass id to set it
+   yourself (a heading from Markdown passes Hugo's). Styled in
+   subsection-header.css. */ -}}
+<hgroup class="subsection-header" id="{{ .id | default (anchorize (.label | default .title)) }}">
+  {{- with .label }}
+  <p class="label">{{ . }}</p>
+  {{- end }}
+  <h2 class="subsection-header__title">{{ .title }}</h2>
+  {{- with .description }}
+  <p class="subsection-header__description">{{ . }}</p>
+  {{- end }}
+</hgroup>

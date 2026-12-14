@@ -1,0 +1,32 @@
+{{- /* Research landing page (/research/). Picked by layout: landing in
+   content/research/_index.md.
+
+   Top to bottom: the page header, then two sections, each a header on the
+   left and cards on the right, then the band above the footer (cta):
+
+   projects      header fields, and featured: site paths of projects (a
+                 research or partner project). Cards from
+                 helpers/research-card, labelled by type, without tags.
+   publications  header fields, and count: how many of the newest papers
+                 (from data/papers.json)
+   cta           the band: an id in data/ctas.yaml
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.projects }}
+    {{- $cards := slice }}
+    {{- range .featured }}
+      {{- $page := partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
+      {{- $cards = $cards | append (partial "helpers/research-card.html" $page) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards "stacked" true "hide" (slice "tags")))) }}
+  {{ end }}
+
+  {{ with .Params.publications }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict
+          "cards" (partial "helpers/latest-publications.html" .count) "wide" true))) }}
+  {{ end }}
+{{ end }}

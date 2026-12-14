@@ -50,7 +50,7 @@ therefore lists the relevant paths and review instructions in **Where to look**.
 Screenshots complement the live preview; they do not replace it.
 
 For the contributor-facing process, see
-[How to update the IBL-Core website](editing-guide.md).
+[How to update the IBL Core website](editing-guide.md).
 
 ## Umami proxy
 
@@ -129,7 +129,7 @@ For a registered event name, use `data-umami-event="resource_open"` on a
 button/link or call `window.umami.track("resource_open")`. Attach only registered
 properties, such as `window.umami.track("resource_open", { target: "Dataset" })`;
 or `data-umami-event-target="Dataset"`; other properties are rejected. Use
-lowercase property keys, because HTML lowercases attribute names. IBL-Core's custom click handler is specific to this website; the
+lowercase property keys, because HTML lowercases attribute names. IBL Core's custom click handler (`assets/analytics/events.js`, loaded by `layouts/partials/site/head.html`) is specific to this website; the
 shared script does not install those handlers on other websites.
 
 Requests from other websites are third-party requests to `iblcore.org`.

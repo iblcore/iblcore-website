@@ -1,0 +1,35 @@
+{{- /* Resources landing page (/resources/). Picked by layout: landing in
+   content/resources/_index.md.
+
+   Top to bottom: the page header, then two sections, each a header on the
+   left and cards on the right, then the band above the footer (cta):
+
+   datasets  header fields, and featured: path (a dataset's site path)
+             and label, the pink line above its title. Cards from
+             helpers/dataset-card, without tags.
+   tools     header fields, and featured: the tools' site paths
+   cta       the band: an id in data/ctas.yaml
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.datasets }}
+    {{- $cards := slice }}
+    {{- range .featured }}
+      {{- $page := partial "helpers/get-page.html" (dict "path" .path "from" $.File.Path) }}
+      {{- $cards = $cards | append (merge (partial "helpers/dataset-card.html" $page) (dict "label" .label)) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards "stacked" true "hide" (slice "tags")))) }}
+  {{ end }}
+
+  {{ with .Params.tools }}
+    {{- $cards := slice }}
+    {{- range .featured }}
+      {{- $page := partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
+      {{- $cards = $cards | append (partial "helpers/tool-card.html" $page) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards))) }}
+  {{ end }}
+{{ end }}

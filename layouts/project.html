@@ -1,0 +1,107 @@
+{{- /* A project page: research, partner or affiliate. Pages use it through
+   the cascade in their folder's _index.md (layout: project), so
+   content/research/projects/, content/partners/projects/ and
+   content/partners/affiliates/ all can.
+
+   Top to bottom: the page header (title, description), then one section:
+   the text column beside a column of two boxes, Overview and Related; then
+   the band above the footer. The text column is the page's own Markdown
+   (its ## headings are subsections, see _markup/render-heading.html), then
+   three parts drawn here: Outputs (only once there are some: the datasets
+   and tools whose project: names this page, the events whose project:
+   does, and outputs.links), How to cite (its papers:
+   and citations:, page/how-to-cite), and the labs, one after another
+   (research projects have none). The folder's _index.md sets, through
+   cascade, what differs between them: the band (cta) and the label above
+   each lab (lab_label).
+   See archetypes/partner-project.md for the fields. */ -}}
+{{ define "main" }}
+  {{- $type := partial "helpers/lookup.html" (dict "file" "tags/project-type" "id" .Params.project_type) }}
+  {{- $labs := .Params.labs }}
+  {{- $people := partial "helpers/project-leads.html" $labs }}
+
+  {{- /* ---------- Overview: a row per fact the page has ---------- */}}
+  {{- $rows := slice }}
+  {{- with partial "helpers/tag-names.html" (dict "file" "status" "ids" .Params.status) }}{{ $rows = $rows | append (dict "label" "Status" "tags" .) }}{{ end }}
+  {{- $rows = $rows | append (dict "label" "Project type" "tags" (slice $type.name)) }}
+  {{- with partial "helpers/tag-names.html" (dict "file" "cohort" "ids" .Params.cohort) }}{{ $rows = $rows | append (dict "label" "Cohort" "tags" .) }}{{ end }}
+  {{- with partial "helpers/tag-names.html" (dict "file" "modality" "ids" .Params.modality) }}{{ $rows = $rows | append (dict "label" "Modality" "tags" .) }}{{ end }}
+
+  {{- /* Leads of every lab, a row per lead role (data/tags.yaml (lead-role)):
+         Lead PI(s), Project lead(s), in the order they first appear */}}
+  {{- $roles := slice }}
+  {{- range $people.leads }}{{ if not (in $roles .lead_role.id) }}{{ $roles = $roles | append .lead_role.id }}{{ end }}{{ end }}
+  {{- range $roles }}
+    {{- $these := where $people.leads "lead_role.id" . }}
+    {{- $names := slice }}{{ range $these }}{{ $names = $names | append .name }}{{ end }}
+    {{- $role := (index $these 0).lead_role }}
+    {{- $rows = $rows | append (dict "label" (cond (gt (len $names) 1) $role.plural $role.name) "text" (delimit $names ", " " and ")) }}
+  {{- end }}
+
+
+  {{- /* A project without labs (research projects) names its leads:
+         people by id, or IBL (the collaboration) */}}
+  {{- if not $labs }}
+    {{- with .Params.leads }}
+      {{- $names := slice }}
+      {{- range . }}
+        {{- if eq . "IBL" }}{{ $names = $names | append . }}{{ else }}{{ $names = $names | append (partial "helpers/person.html" .).name }}{{ end }}
+      {{- end }}
+      {{- $rows = $rows | append (dict "label" (cond (gt (len .) 1) "Lead researchers" "Lead researcher") "text" (delimit $names ", " " and ")) }}
+    {{- end }}
+  {{- end }}
+
+  {{- with .Params.started }}{{ $rows = $rows | append (dict "label" "Started" "text" (time.Format "January 2006" .)) }}{{ end }}
+  {{- if eq .Params.status "completed" }}
+    {{- with .Params.completed }}{{ $rows = $rows | append (dict "label" "Completed" "text" (time.Format "January 2006" .)) }}{{ end }}
+  {{- end }}
+
+  {{ partial "page/section.html" (dict "layout" "aside" "page" . "rows" $rows
+        "content" (partial "inline/project-text.html" .)) }}
+{{ end }}
+
+{{- /* The text column: the page's Markdown, then the parts drawn from front matter */}}
+{{ define "_partials/inline/project-text.html" }}
+  {{- $labs := .Params.labs }}
+  {{ .Content }}
+
+  {{- /* Outputs: what the project has released so far; left out until there is something */}}
+  {{- $outputs := slice }}
+  {{- /* Datasets and tools name their project, so the link is written once, on them */}}
+  {{- range partial "helpers/pages-pointing-to.html" (dict "field" "project" "page" .) }}
+    {{- $outputs = $outputs | append (dict "label" (strings.FirstUpper (partial "helpers/page-kind.html" .)) "text" .LinkTitle "url" .RelPermalink) }}
+  {{- end }}
+  {{- /* Anything without a page or event here: label, text, url, description */}}
+  {{- with .Params.outputs }}
+    {{- range .links }}{{ $outputs = $outputs | append . }}{{ end }}
+  {{- end }}
+  {{- /* Events name the project that runs them (project: in data/events.yaml) */}}
+  {{- range $event := hugo.Data.events }}
+    {{- with $event.project }}
+      {{- if eq (partial "helpers/get-page.html" (dict "path" . "from" (printf "data/events.yaml: %s" $event.id))) $ }}
+        {{- $type := partial "helpers/tag-name.html" (dict "file" "event-type" "id" $event.type) }}
+        {{- $when := partial "helpers/date-range.html" (dict "start" $event.date "end" $event.end) }}
+        {{- with $event.location }}{{ $when = printf "%s · %s" $when . }}{{ end }}
+        {{- $output := dict "label" $type "text" $event.title "when" $when "description" $event.description }}
+        {{- with $event.url }}{{ $output = merge $output (dict "url" .) }}{{ end }}
+        {{- $outputs = $outputs | append $output }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- with $outputs }}
+  {{ partial "components/subsection-header.html" (dict "label" "Outputs" "title" "What has come out so far") }}
+  {{ partial "components/link-list.html" (dict "links" . "large" true) }}
+  {{- end }}
+
+  {{- /* How to cite: its papers, then other citations */}}
+  {{ partial "page/how-to-cite.html" . }}
+
+  {{- /* The labs: "The partner lab", or "Partner lab" above each of several */}}
+  {{- with $labs }}
+  {{- $label := cond (gt (len .) 1) (strings.FirstUpper $.Params.lab_label) (printf "The %s" $.Params.lab_label) }}
+  {{- range . }}
+  {{ partial "components/subsection-header.html" (dict "label" $label "title" .name "description" .institution "id" (anchorize .name)) }}
+  {{ partial "components/lab.html" . }}
+  {{- end }}
+  {{- end }}
+{{ end }}

@@ -1,0 +1,28 @@
+{{- /* The FAQ page. Picked by layout: faq in content/partners/faq.md.
+
+   Top to bottom: the page header, then one section: its header (header in
+   front matter), then for each group (faq-group in data/tags.yaml, in its
+   order) a subsection with that group's questions from data/faq.yaml, in
+   file order; then the band above the footer (cta). Every question's
+   group is a tag (the data check), and a group with no questions stops
+   the build. */ -}}
+{{ define "main" }}
+  {{- $groups := index hugo.Data.tags "faq-group" }}
+  {{- range $groups }}
+    {{- if not (where hugo.Data.faq "group" .id) }}{{ errorf "data/tags.yaml (faq-group): %q has no questions in data/faq.yaml" .id }}{{ end }}
+  {{- end }}
+
+  <section class="section">
+    <div class="section__inner container">
+      <div class="prose">
+        {{- with .Params.header }}
+        {{ partial "components/section-header.html" . }}
+        {{- end }}
+        {{- range $groups }}
+        {{ partial "components/subsection-header.html" (dict "title" .name "id" .id) }}
+        {{ partial "components/question-list.html" (where hugo.Data.faq "group" .id) }}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

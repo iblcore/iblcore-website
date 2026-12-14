@@ -1,0 +1,80 @@
+{{- /* Head for the redesigned site: meta tags, title, Inter, the CSS bundle and the scripts.
+   Usage: {{ partial "site/head.html" . }} inside <head>. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := .Title }}{{ if eq .Kind "404" }}{{ $title = "Page not found" }}{{ end }}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} | {{ site.Title }}{{ end }}</title>
+{{- $description := .Description | default site.Params.description }}
+<meta name="description" content="{{ $description }}">
+{{- if or .Draft (eq .Kind "404") }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+
+{{- /* Link previews (LinkedIn, Slack, X...): title, description and a
+   picture: the page's own (image: in front matter), else the home page's
+   (share_image in hugo.yaml). Not on the 404 page. */}}
+{{- if ne .Kind "404" }}
+{{- $image := "" }}
+{{- with .Params.image.src | default site.Params.share_image }}
+  {{- with resources.Get . }}
+    {{- $image = (cond (gt .Width 1200) (.Resize "1200x jpg q85") (.Process "jpg q85")).Permalink }}
+  {{- else }}
+    {{- $image = absURL . }}
+  {{- end }}
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description | plainify }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $image }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+{{- end }}
+
+{{- /* Inter, from the site itself (base.css). The Latin file is needed
+   on every page, so it starts loading now; accented Latin (Ł, ő...) only
+   when a page uses it. */}}
+<link rel="preload" href="{{ "fonts/inter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{- /* One CSS file per partial, at the same path under assets/css/.
+   Order matters: tokens and base first, then components, then the page
+   parts (page/) and site parts that place and adjust them. New files in
+   these folders are picked up automatically. */}}
+{{- $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") }}
+{{- range slice "components" "page" "site" }}
+  {{- $styles = $styles | append (resources.Match (printf "css/%s/*.css" .)) }}
+{{- end }}
+{{- $css := $styles | resources.Concat "css/site.css" }}
+{{- if hugo.IsProduction }}
+  {{- $css = $css | minify | fingerprint }}
+{{- end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+
+{{- /* Every script in assets/js/, joined into one file. Each one checks
+   for its own markup and does nothing on pages without it. */}}
+{{- $js := resources.Match "js/*.js" | resources.Concat "js/site.js" }}
+{{- if hugo.IsProduction }}
+  {{- $js = $js | minify | fingerprint }}
+{{- end }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+
+{{- /* Analytics (params.umami in hugo.yaml): the tracker, and
+   assets/analytics/events.js for link clicks, kept out of site.js as it
+   reads its own data-domains. Never on hugo server; the domain list keeps
+   deployed previews out. */}}
+{{- with site.Params.umami }}
+  {{- if and .enabled (not hugo.IsServer) }}
+<script defer src="{{ .scriptURL }}" data-website-id="{{ .websiteID }}"{{ with .hostURL }} data-host-url="{{ . }}"{{ end }}{{ with .domains }} data-domains="{{ delimit . "," }}"{{ end }}></script>
+    {{- if .customEvents }}
+      {{- $events := resources.Get "analytics/events.js" | minify | fingerprint }}
+<script defer src="{{ $events.RelPermalink }}" integrity="{{ $events.Data.Integrity }}"{{ with .domains }} data-domains="{{ delimit . "," }}"{{ end }}></script>
+    {{- end }}
+  {{- end }}
+{{- end }}

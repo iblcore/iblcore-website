@@ -1,0 +1,8 @@
+/* Small uppercase pink text above headings and on cards (WHAT WE STUDY, DATASET).
+   Typography only: never boxed, never underlined, never a link. */
+.label {
+  color: var(--color-pink-text);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  text-transform: uppercase;
+}

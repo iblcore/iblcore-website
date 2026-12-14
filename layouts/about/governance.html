@@ -1,0 +1,33 @@
+{{- /* The Governance page. Picked by layout: governance in
+   content/about/governance.md.
+
+   Top to bottom: the page header, then one section with two subsections,
+   their headers (label, title) from front matter: the policies in
+   data/policies.yaml, a card each that downloads the file; and the
+   Scientific Advisory Board, the sab group of data/people.yaml, each a box
+   linking to their page. Then the band above the footer (cta). */ -}}
+{{ define "content" }}
+  {{- with .Params.policies }}
+  {{ partial "components/subsection-header.html" . }}
+  {{- $cards := slice }}
+  {{- range hugo.Data.policies }}
+    {{- /* Format, version and date, on one line: "PDF, version 2.1, 1 October 2026" */}}
+    {{- $details := slice }}
+    {{- with .format }}{{ $details = $details | append . }}{{ end }}
+    {{- with .version }}{{ $details = $details | append (printf "version %s" .) }}{{ end }}
+    {{- with .date }}{{ $details = $details | append (time.Format "2 January 2006" .) }}{{ end }}
+    {{- $cards = $cards | append (dict "url" .url "icon" "document" "title" .title
+          "subtitle" (delimit $details ", ") "description" .description) }}
+  {{- end }}
+  {{ partial "components/card-list.html" (dict "cards" $cards "wide" true) }}
+  {{- end }}
+
+  {{- with .Params.board }}
+  {{ partial "components/subsection-header.html" . }}
+  {{- $people := slice }}
+  {{- range where hugo.Data.people "group" "sab" }}
+    {{- $people = $people | append (dict "name" .name "role" .institution "photo" (partial "helpers/person.html" .).photo "url" .url "large" true "boxed" true) }}
+  {{- end }}
+  {{ partial "components/person-list.html" (dict "people" $people) }}
+  {{- end }}
+{{ end }}

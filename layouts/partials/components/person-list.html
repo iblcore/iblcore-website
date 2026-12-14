@@ -1,0 +1,19 @@
+{{- /* A list of people in a grid (styled in person.css). Boxed people get
+   fewer, wider columns automatically.
+
+   {{ partial "components/person-list.html" (dict
+       "people" (slice (dict "name" "..." "role" "..." "photo" "...") ...)) }}
+
+   people      list of person options, each passed to components/person.
+               For a filtered list, a person can also carry filter and
+               search, as a card does (components/card-list)
+   filtered    true: the filter bar above filters this list (Team page)
+   photo_only  true: photos only, the names hidden on screen but still read
+               by screen readers (About landing) */ -}}
+{{- with .people }}
+<ul class="person-list">
+  {{- range . }}
+  <li{{ if $.filtered }}{{ partial "helpers/filter-attributes.html" . }}{{ end }}>{{ partial "components/person.html" (merge . (dict "photo_only" $.photo_only)) }}</li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,11 @@
+/* Social links: a row of round icons (icon.css turns them pink on hover).
+   Markup: partial components/social-links. */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.social-links a {
+  display: flex;
+}

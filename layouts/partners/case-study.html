@@ -1,0 +1,30 @@
+{{- /* A case study (/partners/case-study/): how the Core worked with a partner
+   lab. Picked by layout: case-study.
+
+   Top to bottom: the page header, then one section, a column of
+   subsections: the Markdown (the picture, the lab and its question, the
+   challenge, what the Core did), then from front matter:
+
+   quote    label, title, person (an id in data/people.yaml, someone in the
+            project's labs) and text: the person's photo, lab and
+            institution come from the project (helpers/project-leads)
+   project  the partner project page the case study is about
+
+   then the band above the footer (cta: an id in data/ctas.yaml). */ -}}
+{{ define "content" }}
+  {{- $project := partial "helpers/get-page.html" (dict "path" .Params.project "from" .File.Path) }}
+  {{ .Content }}
+
+  {{- with .Params.quote }}
+  {{ partial "components/subsection-header.html" . }}
+  {{- $id := .person }}
+  {{- $person := index (where (partial "helpers/project-leads.html" $project.Params.labs).people "id" $id) 0 }}
+  {{- if not $person }}{{ errorf "%s: %q is not a person on %s" $.File.Path $id $project.Path }}{{ end }}
+  {{- /* A lead's role as on the project page, then their lab and
+         institution; anyone else, the lab only */}}
+  {{- $role := delimit (slice $person.lab $person.institution) ", " }}
+  {{- with $person.role }}{{ $role = printf "%s, %s" . $role }}{{ end }}
+  {{- $by := dict "name" $person.name "photo" $person.photo "role" $role }}
+  {{ partial "components/quote.html" (merge $by (dict "text" .text)) }}
+  {{- end }}
+{{ end }}

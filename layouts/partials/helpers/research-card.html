@@ -1,0 +1,31 @@
+{{- /* Returns the card options for a project in the Research projects
+   catalogue and on the Research landing page, for components/card: a
+   research project or a partner project (layouts/project.html).
+
+   {{ $card := partial "helpers/research-card.html" . }}
+
+   Takes the project's page. Returns:
+   url, title, description
+   label        its project type: "Platform project"
+   image        its picture: image in its front matter, or else the
+                picture of a dataset whose project: names it
+   tags         its modalities' names
+   filter       tag names by vocabulary, for the filter bar: project-type,
+                status, modality
+   (search is card-list's default: title, description, tags) */ -}}
+{{- $type := partial "helpers/tag-name.html" (dict "file" "project-type" "id" .Params.project_type) }}
+{{- $status := partial "helpers/tag-names.html" (dict "file" "status" "ids" .Params.status) }}
+{{- $modality := partial "helpers/tag-names.html" (dict "file" "modality" "ids" .Params.modality) }}
+{{- $card := dict
+      "url" .RelPermalink
+      "label" (printf "%s project" $type)
+      "title" .Title
+      "description" .Description
+      "tags" $modality
+      "filter" (dict "project-type" (slice $type) "status" $status "modality" $modality) }}
+{{- $image := .Params.image }}
+{{- if not $image }}
+  {{- with index (partial "helpers/pages-pointing-to.html" (dict "field" "project" "page" . "kind" "dataset")) 0 }}{{ $image = .Params.image }}{{ end }}
+{{- end }}
+{{- with $image }}{{ $card = merge $card (dict "image" .) }}{{ end }}
+{{- return $card }}

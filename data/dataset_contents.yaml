@@ -1,0 +1,126 @@
+# Data items: the rows of a dataset page's What's in the dataset list.
+# Each kind of data is described once here, and a dataset page lists the ids
+# it contains (contents:). The page groups them into columns by modality.
+#
+# Same keys as the entries of data/tags.yaml, plus one:
+#   id           what dataset pages write in contents: (required)
+#   name         the row's title (required)
+#   description  what the data is (required here)
+#   modality     an id from data/tags.yaml (modality): the column the row sits in
+# Where datasets really differ (no Lightning Pose output) there
+# is a separate entry with its own id. Rows are grouped by modality; within
+# a column they show in the order the dataset page lists them.
+
+# ---------- neuropixels ----------
+- id: spike-sorted-activity
+  modality: neuropixels
+  name: Spike-sorted activity
+  description: Spike times and depths, cluster assignments, mean waveforms and per-unit quality metrics, ready to analyze without touching the raw recordings.
+
+- id: raw-electrophysiology
+  modality: neuropixels
+  name: Raw electrophysiology
+  description: The AP band at 30 kHz and the LFP band as recorded, for re-sorting the spikes or working with the continuous signal.
+
+- id: channel-locations
+  modality: neuropixels
+  name: Channel locations
+  description: Every recording channel placed in the Allen Mouse Brain Atlas by histology, which is what gives each unit its brain region.
+
+# ---------- widefield ----------
+- id: spatial-and-temporal-components
+  modality: widefield
+  name: Spatial and temporal components
+  description: The imaging data, compressed into spatial maps and their time courses (via SVD). Time courses are provided both with and without hemodynamic correction.
+
+- id: frame-times-and-light-source
+  modality: widefield
+  name: Frame times and light source
+  description: A timestamp for every frame on the session clock, and which light source (blue or violet) each frame was taken under, used to separate neural signal from blood-flow artifacts.
+
+- id: cortical-landmarks
+  modality: widefield
+  name: Cortical landmarks
+  description: Bregma and lambda located in the imaging window, used to align each session to the Allen dorsal cortex map.
+
+# ---------- behavior ----------
+- id: trial-events
+  modality: behavior
+  name: Trial events
+  description: Which side the stimulus appeared on and at what contrast, the mouse's choice, its response time and the feedback it received, trial by trial.
+
+- id: wheel
+  modality: behavior
+  name: Wheel
+  description: Wheel position over time, plus detected movements with their start and end times and peak amplitudes.
+
+- id: contrast-and-side
+  modality: behavior
+  name: Contrast and side
+  description: Which side the grating appeared on and at what contrast, recorded as a separate left and right value per trial.
+
+- id: block-prior
+  modality: behavior
+  name: Block prior
+  description: The probability the stimulus would favor the left, which starts moving in blocks once a mouse has learned the task.
+
+- id: stimulus-and-go-cue-times
+  modality: behavior
+  name: Stimulus and go-cue times
+  description: When the grating appeared and when the go cue sounded, used to align anything else to the trial.
+
+- id: choice
+  modality: behavior
+  name: Choice
+  description: Which side the mouse reported, trial by trial, including the trials it left unanswered.
+
+- id: response-time
+  modality: behavior
+  name: Response time
+  description: When the mouse answered, used to measure the time it took from the go cue.
+
+- id: feedback
+  modality: behavior
+  name: Feedback
+  description: Whether a trial was rewarded or not, and the moment the feedback arrived, marking the end of the decision.
+
+- id: trial-intervals
+  modality: behavior
+  name: Trial intervals
+  description: The start and end of every trial, so a session splits into trials without re-deriving them.
+
+- id: lab-subject-and-date
+  modality: behavior
+  name: Lab, subject and date
+  description: Which laboratory ran each session, on which mouse and on which day.
+
+- id: task-protocol
+  modality: behavior
+  name: Task protocol
+  description: The protocol a session ran, which marks how far through training the mouse had reached.
+
+- id: training-history
+  modality: behavior
+  name: Training history
+  description: Every session each animal ran, from habituation through training to the biased task, with the protocol each one used, so learning can be compared across genotypes.
+
+# ---------- video ----------
+- id: raw-video
+  modality: video
+  name: Raw video
+  description: Recordings from three cameras, two filming the face and one the body, from which all other video measures were computed.
+
+- id: pose-estimation
+  modality: video
+  name: Pose estimation
+  description: Positions of the paws, nose, tongue and pupil from the face cameras, and the tail from the body camera, tracked with Lightning Pose, with the earlier DeepLabCut output alongside.
+
+- id: precomputed-measures
+  modality: video
+  name: Precomputed measures
+  description: Pupil diameter, lick times and motion energy within defined regions of the frame, computed from the video and released ready to use.
+
+- id: pose-estimation-deeplabcut
+  modality: video
+  name: Pose estimation
+  description: Positions of the paws, nose, tongue and pupil from the face cameras, and the tail from the body camera, tracked with DeepLabCut.

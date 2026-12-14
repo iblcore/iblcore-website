@@ -1,0 +1,15 @@
+{{- /* Turns ids of strategic priorities (data/priorities.yaml) into numbered
+   list items with their short text: the home page and the About landing
+   page. Stops the build on an unknown id or an item with no short text.
+
+   {{ $items := partial "helpers/short-priorities.html" .items }}
+
+   Takes a list of item ids. Returns title and description (the short
+   text) for each, for components/numbered-list. */ -}}
+{{- $items := slice }}
+{{- range . }}
+  {{- $item := partial "helpers/lookup.html" (dict "file" "priorities" "id" .) }}
+  {{- if not $item.short }}{{ errorf "data/priorities.yaml: %q has no short text, which a page shows" . }}{{ end }}
+  {{- $items = $items | append (dict "title" $item.title "description" $item.short) }}
+{{- end }}
+{{- return $items }}

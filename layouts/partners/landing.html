@@ -1,0 +1,38 @@
+{{- /* Partners landing page (/partners/). Picked by layout: landing in
+   content/partners/_index.md.
+
+   Top to bottom: the page header, then four sections, all from front
+   matter, then the band above the footer (cta):
+
+   labs       header fields; on the right, a card for each partner project
+              (helpers/project-card, without description and tags)
+   pages      a row of headers side by side, each with its link
+              (Affiliates, Case study, How to apply)
+   questions  header fields, and faq: questions from data/faq.yaml
+   cta        the band: an id in data/ctas.yaml (its text is the FAQ
+              answer about the next round)
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.labs }}
+    {{- $cards := slice }}
+    {{- range (partial "helpers/get-page.html" (dict "path" "/partners/projects" "from" .File.Path)).Pages }}
+      {{- /* Shorter than in the catalogue: no description or tags */}}
+      {{- $cards = $cards | append (partial "helpers/project-card.html" .) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards "hide" (slice "description" "tags")))) }}
+  {{ end }}
+
+  {{ with .Params.pages }}
+    {{ partial "page/section.html" (dict "layout" "row" "headers" .) }}
+  {{ end }}
+
+  {{ with .Params.questions }}
+    {{- $questions := slice }}
+    {{- range .faq }}{{ $questions = $questions | append (partial "helpers/lookup.html" (dict "file" "faq" "id" .)) }}{{ end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/question-list.html" $questions)) }}
+  {{ end }}
+{{ end }}

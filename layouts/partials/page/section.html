@@ -1,0 +1,51 @@
+{{- /* Section: one light blue area after a white gap.
+
+   {{ partial "page/section.html" (dict "layout" "split" "header" (dict ...) "content" ...) }}
+
+   layout   stacked (default): the header above the content
+            split: from 1100px, the header in a narrow column on the left,
+                   the content on the right (home)
+            row: from 1100px, several headers side by side, each with
+                 its link and no other content (Partners landing)
+            aside: the detail pages (dataset, tool, project): the content
+                   in a prose column, beside a column of boxes (first on
+                   phones): Overview (rows: components/glance) and
+                   Related (helpers/related of page, when it has any)
+   header   options for components/section-header
+   headers  for row: a list of header options
+   content  HTML for the main part
+   rows, page   for aside */ -}}
+{{- $layout := .layout | default "stacked" }}
+<section class="section {{ $layout }}">
+  <div class="section__inner container">
+    {{- if eq $layout "split" }}
+    <div class="section__column">{{ partial "components/section-header.html" .header }}</div>
+    <div class="section__column">{{ .content }}</div>
+    {{- else if eq $layout "aside" }}
+    <div class="section__column">
+      <div class="prose muted">
+        {{ .content }}
+      </div>
+    </div>
+    <aside class="section__column section__aside">
+      <div class="panel">
+        {{ partial "components/subsection-header.html" (dict "title" "Overview") }}
+        {{ partial "components/glance.html" (dict "rows" .rows) }}
+      </div>
+      {{- with partial "helpers/related.html" .page }}
+      <div class="panel">
+        {{ partial "components/subsection-header.html" (dict "title" "Related") }}
+        {{ partial "components/link-list.html" (dict "links" .) }}
+      </div>
+      {{- end }}
+    </aside>
+    {{- else if eq $layout "row" }}
+    {{- range .headers }}
+    <div class="section__column">{{ partial "components/section-header.html" . }}</div>
+    {{- end }}
+    {{- else }}
+    {{- with .header }}{{ partial "components/section-header.html" . }}{{ end }}
+    {{ .content }}
+    {{- end }}
+  </div>
+</section>

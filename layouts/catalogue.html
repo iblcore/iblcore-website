@@ -1,0 +1,53 @@
+{{- /* A catalogue: a folder's pages as cards, with a filter bar (Datasets,
+   Tools, Research projects, Partner projects, Affiliates, News, Events,
+   Publications). Picked by layout: catalogue in the
+   folder's _index.md.
+
+   Top to bottom: the page header, then one section with the filter bar
+   (a search box, a row of chips per filter, the count) and a card for
+   each page in weight order, then the band above the footer (cta).
+
+   From the folder's _index.md:
+   data     a file in data/ whose items are listed instead of pages,
+            newest first by their date (news, events); the cards
+            helper then takes an item, not a page
+   include  other folders whose pages are listed too, after this folder's
+            own (Research projects lists the partner projects): their
+            pages are listed, not copied
+   cards    which helper makes each card: dataset (helpers/dataset-card),
+            project (helpers/project-card), research (helpers/research-card),
+            tool, news, event or publication (papers). The helper also gives each
+            card its tag names for the filter, and its search text.
+   stacked  true: pictures on top, three columns (datasets)
+   wide     true: one card per row, larger pictures (news, events)
+   filter   noun: the word for the count and the search box, an s added
+            ("6 datasets", "Search datasets"); groups: a row of chips
+            each, key (a block of data/tags.yaml, or year) and label,
+            and values: fixed chips, not from the items (Events: When);
+            search: the word in the search box, when not the plural
+   cta      the band: an id in data/ctas.yaml
+
+   The chips of a row are the tags some card has, in data/tags.yaml's
+   order (years highest first), or the group's fixed values. filter.js
+   does the filtering; without it the bar stays hidden
+   and every card shows. */ -}}
+{{ define "main" }}
+  {{- $pages := .Pages }}
+  {{- with .Params.data }}{{ $pages = sort (index hugo.Data .) "date" "desc" }}{{ end }}
+  {{- range .Params.include }}
+    {{- $pages = $pages | append (partial "helpers/get-page.html" (dict "path" . "from" $.File.Path)).Pages }}
+  {{- end }}
+  {{- $cards := slice }}
+  {{- range $pages }}
+    {{- $cards = $cards | append (partial (printf "helpers/%s-card.html" $.Params.cards) .) }}
+  {{- end }}
+
+  {{- $groups := partial "helpers/filter-groups.html" (dict "groups" .Params.filter.groups "items" $cards) }}
+
+  <section class="section stacked">
+    <div class="section__inner container">
+      {{ partial "components/filter-bar.html" (merge .Params.filter (dict "total" (len $cards) "groups" $groups)) }}
+      {{ partial "components/card-list.html" (dict "cards" $cards "filtered" true "heading" 2 "stacked" .Params.stacked "wide" .Params.wide) }}
+    </div>
+  </section>
+{{ end }}

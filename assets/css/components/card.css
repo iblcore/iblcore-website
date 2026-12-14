@@ -1,0 +1,204 @@
+/* Cards: a panel (the light blue box, panel.css) linking to a page.
+   Markup: partial components/card. The title is the link, a cover link
+   (base.css): its click area covers the whole card. Anything clickable
+   added inside a card later needs position: relative and z-index: 1 to sit
+   above that layer.
+   Whatever is passed as media (thumbnail, avatar, calendar date, icon circle) sits
+   beside the text; a picture moves above the text on phones.
+   Hover and keyboard focus: a pink outline (controls change their edge). */
+.card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;   /* lets a picture take its own row on phones */
+  align-items: flex-start;
+  gap: var(--space-5);
+  height: 100%;      /* cards in a grid row are the same height */
+  outline: var(--border-width-thick) solid transparent;
+  outline-offset: calc(-1 * var(--border-width));
+  transition: outline-color var(--transition);
+}
+
+/* Only a card that links somewhere reacts to hover */
+.card:has(.cover-link):hover {
+  outline-color: var(--color-accent);
+}
+
+/* ---------- Media slot ---------- */
+.card__media {
+  display: flex;
+  flex: none;
+}
+
+/* A picture or an event's dates take their own row on phones */
+.card__media:has(.thumbnail),
+.card__media:has(.calendar-date) {
+  flex: 1 1 100%;
+}
+
+.card__media .thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------- Text ---------- */
+.card__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-self: stretch;   /* full height, so the tags can sit at the bottom */
+  min-width: 0;
+}
+
+.card__title {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+}
+
+/* Subtitle (lead scientist, date) and description: smaller grey text */
+.card__subtitle,
+.card__description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+/* The subtitle is bold, so a name or date is easy to spot */
+.card__subtitle {
+  font-weight: var(--font-weight-bold);
+}
+
+/* More links (the pages about a paper): a row of bold links, above the
+   cover link's layer so each can be clicked */
+.card__links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Tags sit at the bottom, so they line up across a row of cards */
+.card .tag-list {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* ---------- With round photos (project cards) ----------
+   The photos (one, or two overlapping) sit beside the label, title and
+   subtitle; the description and tags run the full width of the card under
+   them. Only the layout changes: every part looks as on any card. */
+.card:has(.card__media .avatar) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: var(--space-2) var(--space-4);
+}
+
+.card:has(.card__media .avatar) .card__body {
+  display: contents;
+}
+
+.card:has(.card__media .avatar) .card__media {
+  grid-row: 1 / span 3;
+  align-self: center;
+}
+
+.card__media .avatar + .avatar {
+  margin-left: calc(-1 * var(--space-5));
+}
+
+.card:has(.card__media .avatar) .card__description,
+.card:has(.card__media .avatar) .tag-list {
+  grid-column: 1 / -1;
+}
+
+/* The tags sit at the bottom, as on every card */
+.card:has(.card__media .avatar) .tag-list {
+  align-self: end;
+}
+
+/* ---------- In a stacked list: the picture on top at every width ---------- */
+.card-list.stacked .card {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-list.stacked .card__media {
+  flex: none;
+  width: 100%;
+}
+
+.card-list.stacked .card__media .thumbnail {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  border-radius: 0;
+}
+
+.card-list.stacked .card__body {
+  width: 100%;
+  padding: var(--card-padding);
+}
+
+/* ---------- Tablet and desktop: picture beside the text ---------- */
+@media (min-width: 700px) {
+  .card {
+    flex-wrap: nowrap;
+  }
+
+  .card__media:has(.thumbnail) {
+    flex: 0 0 var(--card-image);
+  }
+
+  .card__media:has(.calendar-date) {
+    flex: none;
+    align-self: center;   /* the dates sit halfway down the card */
+  }
+
+  .card__media .thumbnail {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* In a wide list (news, events): a larger picture */
+  .card-list.wide .card {
+    gap: var(--space-7);
+  }
+
+  .card-list.wide .card__media:has(.thumbnail) {
+    flex-basis: var(--card-image-wide);
+  }
+
+  .card-list.wide .card__media .thumbnail {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* ---------- The list of cards: a grid ----------
+   <ul class="card-list">          one column on phones, two from 700px
+   <ul class="card-list wide">     one column (news, events)
+   <ul class="card-list stacked">  two columns from 700px, three from 1100px
+                                   (landing pages); two at most when it
+                                   has only two cards
+   Each card goes in an <li>. How a card looks in a wide or stacked list is
+   further up this file. */
+.card-list {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 700px) {
+  .card-list:not(.wide) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .card-list.stacked:not(:has(> li:nth-child(2):last-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

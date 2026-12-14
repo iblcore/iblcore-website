@@ -1,0 +1,42 @@
+# News: each item is a card (News catalogue, News and events landing), not a
+# page. It links to an outside article or a page on this site, or to
+# nothing, so its text says it all. Newest first is worked out from date.
+#
+#   id           a short name for the item (required)
+#   title        (required)
+#   date         (required) YYYY-MM-DD
+#   type         (required) an id in data/tags.yaml (news-type)
+#   from         who wrote it, for an item in the media ("Simons
+#                Foundation"); the card's label. Without it the label is
+#                the type (IBL news).
+#   description  (required) two or three sentences
+#   url          optional: an outside address, or a page on this site
+#                (/research/projects/ibl-brainwidebench), checked at
+#                build time
+#   image        optional: the card's picture, as on datasets and tools:
+#                src (under assets/), and logo: true for a logo, shown
+#                whole with space around it rather than cropped
+
+- id: ibl-brainwidebench-live
+  title: "IBL BrainWideBench is live: bring your model, join the leaderboard"
+  date: 2026-10-07
+  type: ibl
+  description: >-
+    A standardised benchmark for models pretrained on brain-wide neural
+    recordings, with three task suites and a public leaderboard open to any
+    submission. As of 7 October, the leaderboard has 53 submissions,
+    including runs of open-source models such as CEBRA.
+  url: /research/projects/ibl-brainwidebench
+  image: { src: img/news/ibl-brainwidebench.png, logo: true }
+
+- id: science-of-team-science
+  title: "The Science of Team Science: Lessons Learned from the International Brain Laboratory"
+  date: 2026-06-16
+  type: media
+  from: Simons Foundation
+  description: >-
+    The Simons Foundation explores what IBL has learned about governance,
+    scientific credit, engineering, standardisation and quality control in
+    large collaborations.
+  url: https://www.simonsfoundation.org/2026/06/16/the-science-of-team-science-lessons-learned-from-the-international-brain-laboratory/
+  image: { src: img/news/simons-foundation.png, logo: true }

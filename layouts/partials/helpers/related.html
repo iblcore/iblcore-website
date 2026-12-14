@@ -1,0 +1,30 @@
+{{- /* Returns the links for a detail page's Related box, for
+   components/link-list: the tools it uses (tools:), then the projects and
+   datasets in its related:, each labelled by its kind (helpers/page-link). A page's
+   own papers are in How to cite (papers:). At most 4 in all; more are
+   left out, with a warning. A page listed twice (in tools: and related:,
+   or the page itself, or its project:, which Overview shows) is a
+   warning too.
+
+   {{ with partial "helpers/related.html" . }}...{{ end }}
+
+   Takes the page. A project is labelled by its type: "Platform project". */ -}}
+{{- $page := . }}
+{{- /* The tools it uses first (tools:), then the pages in related: */}}
+{{- $paths := slice }}
+{{- with .Params.tools }}{{ $paths = $paths | append . }}{{ end }}
+{{- with .Params.related }}{{ $paths = $paths | append . }}{{ end }}
+{{- $seen := slice .Path }}
+{{- with .Params.project }}{{ with partial "helpers/get-page.html" (dict "path" . "from" $page.File.Path) }}{{ $seen = $seen | append .Path }}{{ end }}{{ end }}
+{{- $links := slice }}
+{{- range $paths }}
+  {{- $target := partial "helpers/get-page.html" (dict "path" . "from" $page.File.Path) }}
+  {{- if in $seen $target.Path }}
+    {{- warnf "%s: %s is listed twice (it is this page, its project:, or in both tools: and related:)" $page.File.Path $target.Path }}
+  {{- else }}
+    {{- $seen = $seen | append $target.Path }}
+    {{- with partial "helpers/page-link.html" (dict "path" . "from" $page) }}{{ $links = $links | append . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- if gt (len $links) 4 }}{{ warnf "%s: Related has %d links (tools: and related:); only the first 4 are shown" .File.Path (len $links) }}{{ end }}
+{{- return first 4 $links }}

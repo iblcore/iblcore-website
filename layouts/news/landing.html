@@ -1,0 +1,34 @@
+{{- /* News and events landing page (/news/). Picked by layout: landing in
+   content/news/_index.md.
+
+   Top to bottom: the page header, then two sections, each a header on the
+   left and cards on the right, then the band above the footer (cta):
+
+   news    header fields, and count: how many of the newest news items
+           (data/news.yaml) to show, as cards with their picture on top,
+           label and title only (no date, text or tags)
+   events  header fields, and count: how many of the newest events
+           (data/events.yaml) to show, one per row, without tags
+   cta     the band: an id in data/ctas.yaml
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.news }}
+    {{- $cards := slice }}
+    {{- range first .count (sort hugo.Data.news "date" "desc") }}
+      {{- $cards = $cards | append (partial "helpers/news-card.html" .) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards "stacked" true "hide" (slice "subtitle" "description" "tags")))) }}
+  {{ end }}
+
+  {{ with .Params.events }}
+    {{- $cards := slice }}
+    {{- range first .count (sort hugo.Data.events "date" "desc") }}
+      {{- $cards = $cards | append (partial "helpers/event-card.html" .) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/card-list.html" (dict "cards" $cards "wide" true "hide" (slice "tags")))) }}
+  {{ end }}
+{{ end }}

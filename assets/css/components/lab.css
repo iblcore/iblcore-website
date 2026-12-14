@@ -1,0 +1,15 @@
+/* Lab: portraits (leads on one line, everyone else under them), summary
+   and links. Markup: partial components/lab. */
+.lab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.lab__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}

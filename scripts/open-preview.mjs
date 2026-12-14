@@ -60,6 +60,7 @@ const hugo = spawn(
   "hugo",
   [
     "server",
+    "--renderToMemory",
     "--buildDrafts",
     "--buildFuture",
     "--disableFastRender",

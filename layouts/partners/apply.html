@@ -1,0 +1,37 @@
+{{- /* How to apply. Picked by layout: apply in content/partners/apply.md.
+
+   Top to bottom: the page header, then one section with four
+   subsections, each a header (label, title) and its content, all from
+   front matter: the calls (a card with a calendar, its text the FAQ's
+   answer on the next round), who we work with (a
+   bulleted list), the process (a numbered list, side by side) and what you get
+   (paragraphs); then the band above the footer (cta). The bullets and
+   paragraphs are FAQ answers (data/faq.yaml), picked by id. */ -}}
+{{ define "content" }}
+  {{- with .Params.calls }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "components/card.html" (dict "icon" "calendar" "title" .status
+      "description" (partial "helpers/markdown.html" (dict "text" (partial "helpers/lookup.html" (dict "file" "faq" "id" .answer)).answer "inline" true "from" "data/faq.yaml"))) }}
+  {{- end }}
+
+  {{- with .Params.who }}
+  {{ partial "components/subsection-header.html" . }}
+  <ul>
+    {{- range .faq }}
+    <li>{{ partial "helpers/markdown.html" (dict "text" (partial "helpers/lookup.html" (dict "file" "faq" "id" .)).answer) }}</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+
+  {{- with .Params.process }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "components/numbered-list.html" (dict "items" .steps "across" true) }}
+  {{- end }}
+
+  {{- with .Params.support }}
+  {{ partial "components/subsection-header.html" . }}
+  {{- range .faq }}
+  {{ partial "helpers/markdown.html" (dict "text" (partial "helpers/lookup.html" (dict "file" "faq" "id" .)).answer "block" true) }}
+  {{- end }}
+  {{- end }}
+{{ end }}

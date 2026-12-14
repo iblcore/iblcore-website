@@ -1,0 +1,43 @@
+{{- /* About landing page (/about/). Picked by layout: landing in
+   content/about/_index.md. Follows the AboutLandingSections mockup.
+
+   Top to bottom: the page header, then four sections, then the band above
+   the footer:
+
+   team        header fields, and count: how many staff faces to show
+               (data/people.yaml order), followed by every PI; photos
+               only, so anyone without one (photo: false) is left out
+   history     header fields; the milestones from data/milestones.yaml
+   priorities  header fields, and items: ids in data/priorities.yaml,
+               shown with their short text
+   pages       a row of headers side by side, each with its link
+               (Governance, Funding, Careers)
+   cta         the band: an id in data/ctas.yaml
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.team }}
+    {{- $people := slice }}
+    {{- $pictured := where hugo.Data.people "photo" "ne" false }}
+    {{- range (first .count (where $pictured "group" "staff")) | append (where $pictured "group" "pi") }}
+      {{- $people = $people | append (dict "name" .name "photo" (partial "helpers/person.html" .).photo) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/person-list.html" (dict "people" $people "photo_only" true))) }}
+  {{ end }}
+
+  {{ with .Params.history }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/timeline.html" hugo.Data.milestones)) }}
+  {{ end }}
+
+  {{ with .Params.priorities }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/numbered-list.html" (dict "items" (partial "helpers/short-priorities.html" .items)))) }}
+  {{ end }}
+
+  {{ with .Params.pages }}
+    {{ partial "page/section.html" (dict "layout" "row" "headers" .) }}
+  {{ end }}
+{{ end }}

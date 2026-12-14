@@ -1,0 +1,22 @@
+{{- /* A quote from a person: their round photo beside the words, their
+   name and role under them (case study).
+
+   {{ partial "components/quote.html" (dict
+       "text" "Working with the Core..."
+       "name" "Fanny Cazettes"
+       "role" "Lead PI, Cazettes Lab, Institut de Neurosciences de la Timone"
+       "photo" "img/people/fanny-cazettes.webp") }}
+
+   text   the words (required), Markdown
+   name   (required)
+   role   role, with the place after a comma
+   photo  path under assets/ or static/ (see components/avatar) */ -}}
+<figure class="quote">
+  {{- with .photo }}
+  {{ partial "components/avatar.html" (dict "src" .) }}
+  {{- end }}
+  <div class="quote__body">
+    <blockquote class="quote__text">{{ partial "helpers/markdown.html" (dict "text" .text) }}</blockquote>
+    <figcaption class="quote__by"><strong>{{ .name }}</strong>{{ with .role }}, {{ . }}{{ end }}</figcaption>
+  </div>
+</figure>

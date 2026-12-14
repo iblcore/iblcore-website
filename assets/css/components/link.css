@@ -1,0 +1,66 @@
+/* One link on its own line: bold navy text, pink arrow on the right.
+   Markup: partial components/link. Hover: the text turns pink (like every
+   link) and the arrow moves a little to the right.
+   large: the text at card-title size over a grey description, with more
+   space around the row (the routes on a dataset page). */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  padding-block: var(--space-3);
+  padding-right: var(--space-1);   /* room for the arrow to move on hover */
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  text-decoration-line: none;
+}
+
+.link__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.link.large {
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+
+.link.large .link__title {
+  font-size: var(--font-size-title);
+}
+
+/* The description and note stay grey when the link turns pink */
+.link__description,
+.link__note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+.link__note {
+  flex: none;
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-bold);
+}
+
+.link .icon {
+  flex: none;
+  color: var(--color-accent);
+  transition: transform var(--transition);
+}
+
+.link:hover .icon {
+  transform: translateX(var(--space-1));
+}
+
+/* ---------- The list of links ----------
+   <ul class="link-list">  navy text (Related box, a dataset's routes, Outputs)
+   Faint lines go between links, never above the first or below the last.
+   Each link goes in an <li>. */
+.link-list > li + li {
+  border-top: var(--border-width) solid var(--color-border-muted);
+}

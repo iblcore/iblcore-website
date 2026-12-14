@@ -1,0 +1,240 @@
+# Everyone named on the site, once: the IBL Core team, and the people of
+# partner and affiliate labs. Pages name people by id (a project's labs,
+# the case study quote).
+#
+# The team are those with a group: staff, the principal investigators
+# (PIs) of the scientific board, and the Scientific Advisory Board (SAB).
+# From the old site's data/team.yaml and data/governance.yaml. Shown on the
+# About landing page (staff and PIs, photos only, in this order), the Team
+# page (everyone with a group) and the Governance page (the SAB).
+#
+#   id           first-last, lower case (required). The photo is
+#                assets/img/people/<id>.webp (or .jpg, .png), cropped square
+#                around the face, so any shape works
+#   name         (required)
+#   photo        false when there is no photo (else leave it out)
+#   group        an id in data/tags.yaml (team-group): staff, pi or sab
+#                (the team only)
+#   role         job title (optional; else the group's role, if it has
+#                one, in data/tags.yaml (team-group)). A project can give
+#                someone a role of their own on it
+#   location     city and country (optional)
+#   institution  where an SAB member works (optional)
+#   url          an SAB member's profile page (optional)
+
+- id: christopher-black
+  name: Christopher Black
+  group: staff
+
+- id: gaelle-chapuis
+  name: Gaelle Chapuis
+  role: Director of Operations and Outreach
+  location: Geneva, CH
+  group: staff
+
+- id: mayo-faulkner
+  name: Mayo Faulkner
+  group: staff
+
+- id: bethan-jenkins
+  name: Bethan Jenkins
+  group: staff
+
+- id: sara-leite
+  name: Sara Leite
+  group: staff
+
+- id: vani-pariyadath
+  name: Vani Pariyadath
+  role: Executive Director
+  location: Rockville, US
+  group: staff
+
+- id: pranav-rai
+  name: Pranav Rai
+  group: staff
+
+- id: georg-raiser
+  name: Georg Raiser
+  group: staff
+
+- id: florian-rau
+  name: Florian Rau
+  group: staff
+
+- id: cyrille-rossant
+  name: Cyrille Rossant
+  group: staff
+
+- id: michael-schartner
+  name: Michael Schartner
+  group: staff
+
+- id: leslie-weekes
+  name: Leslie Weekes
+  group: staff
+
+- id: miles-wells
+  name: Miles Wells
+  group: staff
+
+- id: steven-west
+  name: Steven West
+  group: staff
+
+- id: matthew-whiteway
+  name: Matthew Whiteway
+  group: staff
+
+- id: olivier-winter
+  name: Olivier Winter
+  group: staff
+
+- id: anne-churchland
+  name: Anne Churchland
+  group: pi
+
+- id: tatiana-engel
+  name: Tatiana Engel
+  group: pi
+
+- id: kenneth-harris
+  name: Kenneth Harris
+  group: pi
+
+- id: tom-mrsic-flogel
+  name: Tom Mrsic-Flogel
+  group: pi
+
+- id: liam-paninski
+  name: Liam Paninski
+  group: pi
+
+- id: nick-steinmetz
+  name: Nick Steinmetz
+  group: pi
+
+
+- id: saskia-de-vries
+  name: Saskia de Vries
+  institution: "Allen Institute"
+  url: https://alleninstitute.org/person/saskia-de-vries
+  group: sab
+
+- id: michale-fee
+  name: Michale Fee
+  institution: "MIT Department of Brain and Cognitive Sciences; McGovern Institute"
+  url: https://mcgovern.mit.edu/profile/michale-fee/
+  group: sab
+
+- id: alexandre-pouget
+  name: Alexandre Pouget
+  institution: "University of Geneva"
+  url: https://www.unige.ch/medecine/synapsycentre/fr/membres/alexandre-pouget
+  group: sab
+
+- id: eva-dyer
+  name: Eva Dyer
+  institution: "Bioengineering and Computer and Information Science, University of Pennsylvania"
+  url: https://directory.engineering.upenn.edu/eva-dyer/
+  group: sab
+
+# ---------- Partner and affiliate labs ----------
+# By lab, as their pages list them. A project page names each by id, and
+# says there who leads and with what role.
+
+# Gonzalez group (/partners/projects/breathing-from-video)
+- { id: joaquin-gonzalez, name: Joaquin Gonzalez }
+
+# Sleep Neurobiology Research Group (/partners/projects/breathing-from-video)
+- { id: matias-cavelli, name: Matias Cavelli }
+- { id: diego-serantes, name: Diego Serantes }
+- { id: juan-castro, name: Juan Castro }
+- { id: andrew-liao, name: Andrew Liao }
+- { id: anttonela-garcia, name: Anttonela Garcia }
+- { id: tiziana-romani, name: Tiziana Romani }
+- { id: diego-gallo, name: Diego Gallo }
+
+# Hou Lab (/partners/projects/cheese3d)
+- { id: helen-hou, name: Helen Hou }
+- { id: linghua-zhang, name: Linghua Zhang }
+- { id: diana-naglic, name: Diana Naglič }
+- { id: kyle-daruwalla, name: Kyle Daruwalla }
+
+# Mahn Research Group (/partners/projects/cost-benefit-decisions)
+- { id: mathias-mahn, name: Mathias Mahn }
+- { id: andras-szonyi, name: Andras Szonyi }
+- { id: andres-devicente, name: Andrés DeVicente }
+
+# Cazettes Lab (/partners/projects/flexible-foraging)
+- { id: fanny-cazettes, name: Fanny Cazettes }
+- { id: antoine-courbi, name: Antoine Courbi }
+- { id: aurelien-aberlenc, name: Aurelien Aberlenc }
+
+# Tolias Lab (/partners/projects/primate-movement-model)
+- { id: andreas-tolias, name: Andreas Tolias }
+
+# Cotton Lab (/partners/projects/primate-movement-model)
+- { id: james-cotton, name: "R. James Cotton" }
+
+# Neuroinformatics Unit (/partners/projects/shared-neuroscience-software)
+- { id: adam-tyson, name: Adam Tyson }
+- { id: changhuan-lo, name: Changhuan Lo }
+- { id: igor-tatarnikov, name: Igor Tatarnikov }
+- { id: harry-carey, name: Harry Carey }
+- { id: niko-sirmpilatze, name: Niko Sirmpilatze }
+- { id: joseph-ziminski, name: Joseph Ziminski }
+- { id: laura-porta, name: Laura Porta }
+- { id: alessandro-felder, name: Alessandro Felder }
+- { id: sofia-minano, name: Sofia Minano }
+
+# Laboratory of Sensory Processing (/partners/projects/single-session-learning)
+- { id: carl-petersen, name: Carl Petersen }
+- { id: myriam-hamon, name: Myriam Hamon }
+- { id: axel-bisi, name: Axel Bisi }
+
+# African Computational Neuroscience Education Initiative (/partners/affiliates/acnei)
+- { id: alex-gideon, name: Alex Gideon }
+- { id: martina-anene-ogbe, name: Martina Anene-Ogbe }
+- { id: ronald-omolo-ouma, name: Ronald Omolo Ouma }
+- { id: tolulope-gbayisomore, name: Tolulope Gbayisomore }
+
+# Wilbrecht Lab (/partners/affiliates/adversity-and-resilience-consortium)
+- { id: linda-wilbrecht, name: Linda Wilbrecht }
+
+# Zuo Lab (/partners/affiliates/adversity-and-resilience-consortium)
+- { id: yi-zuo, name: Yi Zuo }
+
+# MacAskill Lab (/partners/affiliates/adversity-and-resilience-consortium)
+- { id: andrew-macaskill, name: Andrew MacAskill }
+
+# Gourley Lab (/partners/affiliates/adversity-and-resilience-consortium)
+- { id: shannon-gourley, name: Shannon Gourley }
+
+# Buffalo Lab (/partners/affiliates/buffalo-lab)
+- { id: elizabeth-buffalo, name: Elizabeth Buffalo }
+
+# Chini Lab (/partners/affiliates/chini-lab)
+- { id: mattia-chini, name: Mattia Chini }
+
+# Hantman Lab (/partners/affiliates/hantman-lab)
+- { id: adam-hantman, name: Adam Hantman }
+- { id: kevin-cross, name: Kevin Cross }
+
+# Li Lab (/partners/affiliates/li-lab)
+- { id: nuo-li, name: Nuo Li }
+
+# Masseck Lab (/partners/affiliates/masseck-lab)
+- { id: olivia-masseck, name: Olivia Masseck, photo: false }
+
+# Matho Lab (/partners/affiliates/matho-xia)
+- { id: katherine-matho, name: Katherine Matho }
+
+# Xia Lab (/partners/affiliates/matho-xia)
+- { id: fei-xia, name: Fei Xia }
+
+# Nedah Nemati (/partners/affiliates/nedah-nemati)
+- { id: nedah-nemati, name: Nedah Nemati }
+
+# Richards Lab (/partners/affiliates/richards-lab)
+- { id: linda-richards, name: Linda Richards }

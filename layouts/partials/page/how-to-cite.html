@@ -1,0 +1,18 @@
+{{- /* How to cite, the same on project, dataset and tool pages: the page's
+   papers first (papers:, DOIs of IBL papers in data/papers.json), each
+   with Read the paper, then its other citations (citations:, ids in
+   data/citations.yaml: registry entries, code, data releases), then its
+   citation_note. Left out when the page has neither.
+
+   {{ partial "page/how-to-cite.html" . }}
+
+   Takes the page. The title names its kind (helpers/page-kind): "Citing
+   this dataset". */ -}}
+{{- $page := . }}
+{{- if or $page.Params.papers $page.Params.citations }}
+{{ partial "components/subsection-header.html" (dict "label" "How to cite" "title" (print "Citing this " (partial "helpers/page-kind.html" $page))) }}
+{{ partial "components/citations.html" (dict "papers" $page.Params.papers "citations" $page.Params.citations) }}
+{{- with $page.Params.citation_note }}
+{{ partial "helpers/markdown.html" (dict "text" . "block" true) }}
+{{- end }}
+{{- end }}

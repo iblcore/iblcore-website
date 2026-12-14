@@ -1,290 +1,369 @@
-# IBL-Core Website
+# IBL Core website
 
-The source code and content for the IBL-Core website at
-[iblcore.org](https://iblcore.org/). The site is built with Hugo, vanilla HTML
-and CSS, and minimal JavaScript.
+The source and content of [iblcore.org](https://iblcore.org/), built with
+Hugo, plain HTML and CSS, and very little JavaScript.
 
 ## Start here
 
-Choose the guide that matches what you want to do:
-
 - **Update the website:** read
-  [How to update the IBL-Core website](docs/editing-guide.md). This is the
-  recommended starting point for IBL members and includes an agent-assisted
-  workflow that does not require web-development experience.
-- **Set up your computer:** follow the optional
-  [one-time setup details](docs/setup.md). The agent normally guides this setup
-  automatically.
-- **Contribute code or work manually:** read [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Maintain publishing and hosting:** read
-  [Deployment administration](docs/admin-deployment.md).
+  [How to update the IBL Core website](docs/editing-guide.md). This is the
+  starting point for IBL members: an agent does the technical work.
+- **Set up your computer:** the optional
+  [one-time setup](docs/setup.md). The agent normally guides it.
+- **Contribute code or work by hand:** [CONTRIBUTING.md](CONTRIBUTING.md),
+  then [AGENTS.md](AGENTS.md) and the how-tos in [docs/](docs/README.md).
+- **Publishing and hosting:** [Deployment administration](docs/admin-deployment.md).
 
-Website changes normally use a pull request. GitHub builds a complete temporary
-preview for review, and an approved merge automatically publishes the change.
-Contributors do not need Cloudflare credentials.
+Changes go through a pull request. GitHub builds a full preview of the
+site for each one and comments its link; merging to `main` publishes it.
+Contributors do not need Cloudflare access.
 
-## Developer quick start
+Hosting: Cloudflare Pages, deployed by GitHub Actions (`.github/workflows/`).
+Old addresses that moved redirect in `static/_redirects`. Analytics:
+Umami under `params.umami` in `hugo.yaml`, through the site's own proxy
+(`functions/`, `lib/`); `static/llms.txt` is the index for AI agents
+([docs/agent-readable-content.md](docs/agent-readable-content.md)).
 
-Requirements:
+Why things are the way they are, how each page differs from its mockup,
+and what is still to agree: `DECISIONS.md`.
 
-- Hugo Extended 0.164.0 or a compatible version
-- `just`
-- Node.js 20 or newer for the cross-platform preview helper and Playwright
-  tooling
+## Checking
 
-Start the development server:
+    just check
 
-```bash
-just serve
-```
+checks the data against `scripts/schema.yaml` (`docs/data-checks.md`),
+runs the scripts' tests (the analytics proxy's included), builds the site
+with every warning an error, checks that every internal link and anchor
+leads somewhere, and checks `static/llms.txt`. GitHub runs the same on
+every pull request (`.github/workflows/check.yml`).
 
-Open <http://localhost:1313/>. Validate the site with:
+## Preview
 
-```bash
-just check
-```
+    just serve                  # or: just preview "/about/team/" to open one page
 
-Run `just --list` to see the other available maintenance, content, screenshot,
-and administrator commands.
+then open http://localhost:1313/. If it keeps showing an error after a
+file is renamed or deleted, stop it and start it again.
 
-`just preview "/page/path/"` starts Hugo, prints a clickable URL, and attempts to
-open that local page. It is primarily used by agents during the website editing
-workflow.
+## Updating the list of papers
 
-## Repository map
+IBL's papers are listed in the
+[ibl-publications](https://github.com/int-brain-lab/ibl-publications)
+repository. To bring the site up to date with it:
 
-Umami analytics is configured under `params.umami` in `hugo.yaml` and rendered
-by the shared `layouts/partials/analytics.html` partial. Set `enabled: false`
-to disable tracking, or update `scriptURL`, `hostURL`, `websiteID`, and `domains` to change
-the tracker. Local Hugo servers omit the script; the domain allowlist limits
-tracking to `iblcore.org` and excludes deployed previews.
+    python3 scripts/fetch-publications.py
 
-`customEvents: true` enables `assets/js/analytics-events.js`, which records
-these click events, each with at most one property:
+then commit `data/papers.json`. The script downloads the list and, for
+each paper, its details from doi.org, and writes each paper's Harvard
+reference (doi.org's own formatted references drop the consortium as
+first author and add an empty "Edited by", so the script writes them). It takes
+about a minute. Never edit `data/papers.json` by hand.
 
-| Event | Property | Recorded for |
+## Papers on pages
+
+Projects, datasets and tools name their papers the same way:
+
+    papers:                    # DOIs of IBL papers (data/papers.json)
+      - 10.1038/s41586-025-09235-0
+    citations:                 # anything else to cite: ids in data/citations.yaml
+      - brainwide-map-registry
+    citation_note: ""          # optional, Markdown
+
+Each page shows them in one place, How to cite (`page/how-to-cite`): the
+papers first, each with Read the paper and Copy citation, then the other
+citations, then the note. The Publications page links each paper back to
+the pages that list it ("See project", "See dataset", "See tool",
+`helpers/paper-pages`). Related boxes link to pages only, not papers.
+
+## Links between pages
+
+Each link is written once, on one page; the other page shows its side
+by itself (`helpers/pages-pointing-to`). All are full site paths, and
+the data check makes sure each points to the right kind of page.
+
+The field says what it links to:
+
+| Linking to | Field | Written on | Shown on this page | Shown on the other page |
+| --- | --- | --- | --- | --- |
+| the project it came from | `project:` | dataset, tool, event (`data/events.yaml`) | Overview: Project (Made by on a tool) | the project's Outputs |
+| a tool it uses | `tools:` | project, dataset | first in Related, as Tool | the tool's Used in |
+| another project or dataset worth reading next | `related:` | project, dataset, tool | Related, after the tools (at most 4 in all) | nothing |
+| its papers | `papers:` | project, dataset, tool | How to cite | Publications ("See project") |
+| what it released with no page here | `outputs.links` | project | Outputs | (outside links) |
+
+Overview holds facts about the page, its project among them; Related,
+other pages to visit. A page is not listed twice: its own project in
+`related:`, or a tool in both, is a build warning. Why it is this way:
+DECISIONS.md.
+
+## How a page is built
+
+`layouts/baseof.html` draws what every page has: the site header, the
+page header, the band above the footer (when front matter names a `cta`)
+and the site footer. Between them, a page template says, top to bottom,
+what its page shows: a simple page (History, Careers, Contact...) fills
+only the `content` block, inside the default prose column; the others fill
+`main` with their own sections. The home page replaces the page header with
+its hero. The comment at the top of each template still lists the whole
+page, header and band included. Each part of the
+page is a section (`page/section`: a light blue area with a header and some
+content), and the content is drawn by a component. Detail pages (datasets,
+tools, projects) have one section, `page/section` with layout `aside`:
+their text beside a column of boxes. For example, from
+`layouts/home.html`:
+
+    {{ with .Params.research }}
+      {{ partial "page/section.html" (dict "layout" "split" "header" .
+          "content" (partial "components/numbered-list.html" .themes)) }}
+    {{ end }}
+
+The text comes from the page's front matter, in plainly named parts
+(`research:` in `content/_index.md`, with its label, title, description,
+link and `themes`).
+
+### The four kinds of page
+
+Every page is the site header, a page header (the hero on home), one or
+more sections, the band above the footer (cta) and the footer. A section
+is a light blue area with a layout (`stacked`, `split`, `row`, `aside`);
+what is in it is a header and one component, or the page's text.
+
+    Landing page (home, Partners)        several sections
+      section split    header | card list
+      section split    header | timeline, numbered list...
+      section row      header | header | header   (each with its link)
+      section split    header | questions
+
+    Catalogue (Datasets, Tools, Publications...)   one section
+      section stacked  filter bar, card list
+
+    Detail page (datasets, tools, projects)   one section
+      section aside    text subsections | Overview, Related
+
+    Information page (FAQ, How to apply) one section
+      section          text subsections
+
+Each kind is written as a plain template that calls these parts
+directly. Every landing page has its own template (DECISIONS.md says
+why). Detail pages (dataset, tool, project) use `page/section` with
+layout `aside`: the template works out the Overview rows, and its text
+column is an inline partial in the same file.
+
+## How it is organised
+
+| Folder | What is in it |
+| --- | --- |
+| `layouts/baseof.html` | The frame of every page: head, site header, page header, main, the band, footer (blocks `header`, `main`, `content`, `band`) |
+| `layouts/home.html` | The home page template |
+| `layouts/resources/datasets/page.html` | The dataset page template |
+| `layouts/resources/tools/page.html` | The tool page template: introduction, How to get started, Used in, How to cite, Overview (Made by: its `project:`) |
+| `layouts/catalogue.html` | A catalogue (`layout: catalogue`): a folder's pages as cards with a filter bar (Datasets, Tools, Research projects, Partner projects, Affiliates, News, Events, Publications). See Catalogues |
+| `layouts/project.html` | The project page (research, partner, affiliate), picked by a cascade in each folder's `_index.md` |
+| `layouts/partners/faq.html` | The FAQ page: its groups, each with its questions from `data/faq.yaml` |
+| `layouts/partners/landing.html` | The Partners landing page (`layout: landing`) |
+| `layouts/resources/landing.html` | The Resources landing page (`layout: landing`) |
+| `layouts/research/landing.html` | The Research landing page (`layout: landing`) |
+| `layouts/about/landing.html` | The About landing page (`layout: landing`) |
+| `layouts/partners/apply.html` | How to apply, drawn from named parts in its front matter (like the home page) |
+| `layouts/partners/case-study.html` | A case study: its Markdown, then a quote from someone on the partner project |
+| `layouts/about/team.html` | The Team page: everyone in `data/people.yaml` with a group, with a filter bar |
+| `layouts/about/priorities.html`, `governance.html`, `funding.html`, `careers.html`, `contact.html` | The other About pages, each drawn from named parts of its front matter (see Information pages) |
+| `layouts/page.html` | A text page: any page with no template of its own, its Markdown the page (History) |
+| `layouts/_markup/` | Render hooks: how a page's Markdown headings and pictures are drawn |
+| `layouts/partials/site/` | Head, header, mobile menu, footer |
+| `layouts/partials/page/` | Page parts: hero, page header, section |
+| `layouts/partials/components/` | The styled pieces (card, icon, timeline...) |
+| `layouts/partials/helpers/` | Partials that return values, not HTML |
+| `assets/css/` | One CSS file per partial, at the same path, plus `tokens.css` and `base.css` |
+| `assets/js/` | `menu.js` (header drop-downs and phone menu), `copy.js` (Copy citation), `filter.js` (the filter bar's search and chips) |
+| `assets/icons/` | One SVG per icon, drawn with `components/icon` |
+| `assets/img/` | Pictures, by kind (`datasets/`, `partners/`, `people/`, `tasks/`). Hugo resizes them (`helpers/image`), and portraits are cropped square, so supply them large. Write paths from here: `img/partners/cazettes-project.webp` |
+| `static/` | Files used exactly as they are: videos and their `.jpg` posters, the logo SVG, and files to download |
+| `archetypes/` | The starting point for a new page: `dataset`, `tool`, `research-project`, `partner-project` (`hugo new content <path> --kind <name>`) |
+| `scripts/` | The checks (`check-data.mjs` with `schema.yaml`, `check-links.mjs`), their tests, and `fetch-publications.py` |
+| `data/tags.yaml` | Every vocabulary of tags, one block each (see Tags) |
+| `data/dataset_contents.yaml` | The data items a dataset can contain, each described once |
+| `data/faq.yaml` | Every FAQ question and answer, written once; pages pick them by id |
+| `data/tasks.yaml` | The tasks datasets are recorded in |
+| `data/papers.json` | Every IBL paper, from ibl-publications, with its reference (`scripts/fetch-publications.py`; not edited by hand) |
+| `data/citations.yaml` | Citations that are not papers (registry entries, code, data releases), each written out once |
+| `data/people.yaml` | Everyone named on the site, once, by id. The team (those with a group) is on the Team page: staff, PIs and the Scientific Advisory Board, by group (`team-group` in `data/tags.yaml`, which also gives PIs and the SAB their role line) |
+| `data/milestones.yaml` | The story's milestones: home and About landing |
+| `data/priorities.yaml` | The strategic priorities, by group: the Strategic priorities page; the home and About landing pages pick themes by id, with their short text |
+| `data/funders.yaml` | The funders: logo (home page), name and what each funds (Funding page) |
+| `data/policies.yaml` | Policies to download (Governance page); the files are in `static/documents/` |
+| `data/roles.yaml` | Open positions (Careers page); empty for now |
+| `data/news.yaml` | News items: cards, not pages, each linking to an outside article, a page on this site, or nothing |
+| `data/events.yaml` | Events: cards, not pages, each linking to the event's own site if it has one |
+| `assets/js/when.js` | Marks each event Upcoming or Past from today's date, so events move to Past without a rebuild |
+| `data/site_menu.yaml` | The menu, footer links and our accounts elsewhere (`social`, Contact page) |
+
+## Tags
+
+Every kind of tag is a block of `data/tags.yaml` named after the front
+matter field it serves (`modality` for `modality:`, `project-type` for
+`project_type:`, `region` for the `region` of a lab's `locations`). Every tag has an `id`
+(what pages write; never change it once used) and a `name` (what readers
+see), and optionally a `description`; a block's comment names any extra
+keys. The order in a block is the order readers see. An id that is not in
+its block stops the build (`helpers/lookup`, which finds an entry by id in any list in `data/`). `helpers/tag-names`
+turns a page's ids into names (`dict "file" "modality" "ids" .Params.modality`).
+
+The bands above the footer are in `data/ctas.yaml`, each written once
+with an id; a page names one (`cta: build-on-this-work`), or a folder's
+`_index.md` names it for all its pages through `cascade`.
+A band can show an FAQ answer instead of a description (`answer:`), so
+the next round's date stays in one place.
+
+## Dataset pages
+
+Make one with `hugo new content resources/datasets/<name>.md --kind dataset`.
+
+- Front matter holds data: the card and Overview fields, stats, related
+  links, and ids that point into `data/` (modality, task, access routes,
+  contents, citations).
+- The Markdown body is the page's own text. Each `##` heading starts a
+  subsection, drawn by `_markup/render-heading.html` with its pink label
+  and optional description written as attributes:
+  `## Decision-making across the whole brain {label="The project"}`.
+  Its id is Hugo's, from the title (or `{#an-id}`); a `#` heading stops
+  the build. A dataset's task (`task:`) is drawn by the template after
+  the text, as the subsection "The task".
+- A picture on a line of its own is a figure, its quoted title the
+  caption (`_markup/render-image.html`); a `.mp4` is shown as a video.
+- The template then adds the parts every dataset has, from front matter:
+  What's in the dataset, Access the data and How to cite.
+
+Changed from the current site's dataset pages, for the move back:
+`lead` dropped (`description` is shown under the title); `card_image` is
+`image`; `about` entries are `##` subsections in the body; `access` and
+`access_guides` are one map, route to link; `contents` lists ids;
+the dataset's papers are `papers` (DOIs, from `data/papers.json`) and its
+other citations `citations` (ids from `data/citations.yaml`, where each
+has `type` (was `kind`) and `reference`); `citation_intro`
+is `citation_note`, shown under the citations, without the generated
+"please cite the paper" sentence; `data/access_routes.yaml` is
+`access` in `data/tags.yaml`, without `order` (file order) or `guide_action`
+(each route row is one link with an arrow). Pages live at `/resources/datasets/`.
+
+## Pages built so far
+
+| Page | Template | Content |
 | --- | --- | --- |
-| `resource_link_click` | `target`: destination hostname and path | Outbound links in the homepage Resources section, resource pages, and the GitHub shortcuts |
-| `download_click` | `file`: file name | Download links and common downloadable file types |
-| `contact_click` | none | Email, telephone, and the contact page/section |
-| `application_click`, `registration_click`, `event_link_click` | `event`: event card title | The corresponding Events card actions |
+| Home | `layouts/home.html` | `content/_index.md` |
+| Dataset pages (6) | `layouts/resources/datasets/page.html` | `content/resources/datasets/*.md` |
+| Resources landing | `layouts/resources/landing.html` (`layout: landing`) | `content/resources/_index.md` |
+| Research landing | `layouts/research/landing.html` (`layout: landing`) | `content/research/_index.md` |
+| About landing | `layouts/about/landing.html` (`layout: landing`) | `content/about/_index.md`; the team from `data/people.yaml`, the milestones from `data/milestones.yaml` and the themes by id from `data/priorities.yaml` (shared with the home page) |
+| Research projects catalogue and pages (9) | `layouts/catalogue.html`, `layouts/project.html` | `content/research/projects/` |
+| Datasets catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/datasets/_index.md` |
+| Tools catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/tools/_index.md`; tags in `data/tags.yaml` (`tool-category`, and `tool-status`, the card label) |
+| Tool pages (7) | `layouts/resources/tools/page.html` | `content/resources/tools/*.md` |
+| News and events landing | `layouts/news/landing.html` (`layout: landing`) | `content/news/_index.md`; the newest items from `data/news.yaml` and `data/events.yaml` |
+| News catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: news`) | `content/news/posts/_index.md`; items in `data/news.yaml`, tags in `data/tags.yaml` (`news-type`) |
+| Events catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: events`) | `content/news/events/_index.md`; items in `data/events.yaml`, tags in `data/tags.yaml` (`event-format`, `event-type`); Upcoming or Past by `assets/js/when.js` |
+| Partner projects (7) | `layouts/project.html` (by cascade) | `content/partners/projects/*.md` |
+| Partner projects catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/partners/projects/_index.md` |
+| Partners landing | `layouts/partners/landing.html` (`layout: landing`) | `content/partners/_index.md` |
+| Case study | `layouts/partners/case-study.html` (`layout: case-study`) | `content/partners/case-study.md`; the quote's person from the project page it names |
+| How to apply | `layouts/partners/apply.html` (`layout: apply`) | `content/partners/apply.md` |
+| FAQ | `layouts/partners/faq.html` (`layout: faq`) | `content/partners/faq.md` (groups), `data/faq.yaml` (questions) |
+| Affiliates catalogue and pages (10) | `layouts/catalogue.html`, `layouts/project.html` | `content/partners/affiliates/` |
+| Publications catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: papers`) | `content/research/publications/_index.md`; items in `data/papers.json` |
+| Team | `layouts/about/team.html` (`layout: team`) | `content/about/team.md`; everyone in `data/people.yaml` with a group |
+| Strategic priorities, Governance, Funding, Careers, Contact | `layouts/about/<name>.html` (`layout: <name>`) | `content/about/*.md`; `data/priorities.yaml`, `policies.yaml`, `funders.yaml`, `roles.yaml`, `site_menu.yaml` (`social`) |
+| History | `layouts/page.html` (no layout) | `content/about/history.md`, its Markdown the page |
 
-These measure link clicks, not completed downloads, applications, or
-registrations. Ordinary internal navigation uses pageviews only. Query strings,
-fragments, and email addresses are never sent. Umami Cloud bills the click and
-each stored property as one event, so a tracked click with a property adds two
-events to usage. Set `customEvents: false`
-to keep pageviews without click events. The click handler uses the same domain
-allowlist as the tracker and preserves normal link behavior.
+## Projects
 
-The tracker is served at `/t.js`, and `hostURL` directs collection to
-`https://iblcore.org/api/send`. Cloudflare Pages Functions proxy these requests
-to Umami Cloud. Ordinary website pages and assets remain static. See
-[Deployment administration](docs/admin-deployment.md#umami-proxy) for forwarding,
-limits, verification, and rollback. The shared proxy's approved production
-origins, website IDs, custom event names, and allowed event properties live in
-`lib/umami-sites.mjs`.
-Only `iblcore.org` is registered initially. The proxy tests enforce agreement
-with this site's Hugo settings and exercise a second site using test-only
-configuration. See the deployment guide to register another site and install
-its tracking snippet.
+Research projects, partner projects and affiliates all use the same
+project page template, `layouts/project.html`,
+picked by a cascade in each folder's `_index.md`, and are listed by the
+catalogue template: partners and affiliates with project cards
+(`helpers/project-card`), the Research projects catalogue with research
+cards (`helpers/research-card`). Make a page with the `partner-project`
+or `research-project` archetype.
 
-- `content/`: Markdown pages and their metadata
-- `content/news/posts/`: short news posts published through `/news/`
-- `content/publications/press/`: page bundles for press coverage, published through `/publications/press/`
-- `data/`: structured information such as projects, publications, and team data
-- `layouts/`: Hugo templates and reusable partials
-- `assets/css/`: tokens, base, component, and page styles
-- `assets/js/`: progressive JavaScript
-- `archetypes/`: templates for new content entries
-- `docs/`: editing, architecture, strategy, and administration guides
-- `.github/workflows/`: validation, preview, and production automation
-- `Justfile`: common local commands
+- A research project has no labs, so it names its lead researchers
+  (`leads:`, ids in `data/people.yaml`, or `IBL` for the whole
+  collaboration). Its dates are `started:` and `completed:` (shown once
+  the status is completed).
+- How to cite: see "Papers on pages" above. Projects list only their
+  papers; the code, data releases and registry entries are cited on the
+  dataset pages.
 
-## Project direction
+- **Written once.** The Research projects catalogue lists the partner
+  project pages from their own folder (`include: [/partners/projects]`),
+  not copies. Datasets and tools name their project (`project:`, see
+  Links between pages); the project page lists them under Outputs, and
+  the research card uses its dataset's picture when the project has none.
 
-[docs/sitemap-v1.md](docs/sitemap-v1.md) is the source of truth for navigation,
-page scope, content hierarchy, Hugo structure, and migration priorities.
-[docs/brainstorming.md](docs/brainstorming.md) provides strategy context.
+- What differs between research, partner and affiliate pages is set by
+  their folder's `_index.md` (`cascade`): the band (`cta`) and the label
+  above each lab (`lab_label`). The project type
+  (`project-type` in `data/tags.yaml`: platform, personal, partner, affiliate)
+  is only the tag, and must fit the folder (the data check). Platform
+  projects name IBL as their lead (`leads: [IBL]`).
+- A partner or affiliate card is titled by its lab, by the page title
+  when there are several labs, or by `card_title` when set (the two-lab
+  collaborations: "Gonzalez-Cavelli collaboration").
+- A project has a list of `labs`, so a collaboration or consortium shows
+  each lab with its own institution, place, people and links. Each link
+  is written as it should read ("Lab website", "CNRS profile").
+- Outputs is shown only once there is something in it; `outputs.links`
+  holds things with no page on this site.
+- A lab's people are ids in `data/people.yaml` (add anyone new there);
+  their portraits are `assets/img/people/<id>.webp`. Statuses, project types, cohorts
+  and regions in `data/tags.yaml`.
 
-The site exposes a curated agent-readable index at `/llms.txt`. See
-[Agent-readable website content](docs/agent-readable-content.md) for its scope
-and validation policy.
+The seven partner projects and ten affiliates come from the current
+site's `data/projects.yaml` and partner descriptions (before the redesign). Affiliates have
+their old lab summary, word for word, as their description; their two
+sections are still to write. Old group photos were not brought over.
 
-The About navigation includes the Strategic Priorities page at
-`/about/strategic-priorities/`, covering IBL Core's scientific themes,
-methodological commitments, and values for 2026-2029.
+The four research projects with text on the old site (Brain-wide Map,
+Neuromodulators, Mesoscope, Ephys atlas) have it word for word, its two
+paragraphs under new headings; Reproducible Ephys, Behavior, Autism and
+Aging have "To write" sections. Their descriptions, types and statuses
+come from the mockup.
 
-The Governance page at `/about/governance/` lists the Scientific Advisory Board
-and publishes public policy documents. Versioned PDFs live in
-`static/documents/policies/`, while their titles, versions, dates, descriptions,
-and file details are maintained once in `data/policies.yaml`. Keep this central
-metadata record with each PDF rather than adding a separate README for every
-document. Each policy record also owns its current URL, so an anchored
-Governance section can later move to a separate page without changing the
-download component.
+## Catalogues
 
-Scientific Advisory Board names, institutions, profile links, and local portrait
-paths are maintained in `data/governance.yaml`. Portraits live in
-`static/images/governance/sab/` and render through the `sab-members` shortcode.
+A catalogue lists a folder's pages as cards, under a filter bar: a
+search box, a row of chips per filter and the count (`layouts/catalogue.html`,
+`components/filter-bar`, `assets/js/filter.js`). The folder's `_index.md`
+says `layout: catalogue` and:
 
-Supporter logos are maintained in `data/supporters.yaml` and rendered through
-the shared `supporter-logos.html` partial on both the landing and Support pages.
+    cards: dataset            # helpers/<name>-card: dataset, project, research, tool, news, event, publication
+    include: [/partners/projects]   # optional: other folders listed too
+    stacked: true             # pictures on top, three columns
+    filter:
+      noun: dataset           # an s added: "6 datasets", "Search datasets"
+      groups:                 # a row of chips per block of data/tags.yaml
+        - { key: modality, label: Modality }
 
-Interior pages share one header, translucent dark introduction, and button-bar
-design. See [Shared page template](docs/page-template.md) for new pages and
-specialized layouts; change shared tokens and components instead of copying CSS.
+The card helper makes each card and gives it its tag names for the
+filter and its search text; a new kind of catalogue adds a helper.
+Catalogues of items that are not pages (news, events, papers) say which
+file they list (`data: news`). The chips are the tags some card has, in their tag
+file's order.
 
-Publication records and filter keywords are maintained in
-`data/publications.yaml`. The homepage and `/publications/` page render from this
-shared source.
+## Information pages
 
-Approved outreach events are maintained in `data/events.yaml`. The `/events/`
-page stacks Map, Calendar, and List sections, with one shared All/Upcoming/Past
-filter. Status uses the current date in `Europe/Paris`, independent of the
-visitor's time zone. Events remain Upcoming through their `end_date` and become
-Past at the following Paris midnight, including daylight-saving changes. The
-browser refreshes on page load, at that midnight, and on tab visibility/focus
-changes, updating list groups, badges, calendar counts and map markers without
-a deployment. JavaScript-disabled pages retain the Paris-date classification
-from their last Hugo build, so that fallback can age between deployments.
-GitHub Actions runs `scripts/check-events.mjs` on pull requests and pushes to
-`main`; browser-clock tests cover summer/winter midnight boundaries from other
-visitor time zones and stale build output. This is regression testing, not a
-scheduled status update or live monitoring service. Calendar starts at a month overview, and
-previous and next controls allow the user to navigate freely between calendar
-years. Selecting a month expands it into weeks and shows the event details
-below; the expanded view keeps the month and year centered between previous and
-next month controls. Multi-day events use one clickable bar across their dates within the
-week instead of repeating in every day cell. The map uses the locally pinned
-D3, TopoJSON, and world geometry assets already used
-by the project maps. Upcoming events use the global Partner blue and Past events
-use the global Affiliate pink across the calendar, map, and status labels.
-Online events are grouped in one clickable button within the map toolbar. Its
-map-marker-sized, status-colored count dot shows the number of filtered online
-events and remains visible at zero when none match; the button displays their
-cards below the map. Event records may define one or more labelled action links
-for applications, programme details, or other event resources. They may also define
-co-organisers with direct links to their Partner or Affiliate profiles on
-`/new-partner-projects/`, and each profile lists the events it co-organises
-with links back to the anchored event card on `/events/`.
+An information page is the page header, one section of subsections, and
+the band above the footer (`cta:` in front matter). Each has its own
+template drawing named parts of its front matter, like the home page:
+How to apply (a card, a bulleted list, a numbered list, paragraphs), the
+FAQ (groups of questions), and the About pages: Strategic priorities
+(numbered lists), Governance (policy cards, the Scientific Advisory
+Board), Funding (funder cards), Careers (role cards, or a card saying
+there are none) and Contact (text, social icons). History has no
+template of its own: it is Markdown, drawn by `layouts/page.html`, each
+`## Title {label="..."}` a subsection. There is no general template for
+the others; one may come once they show what they share.
 
-Project and affiliate records are maintained in `data/projects.yaml`. The
-`/new-partner-projects/` layout uses reusable profile and research-group
-partials; the record fields and layout variants are documented in
-`docs/project-record-schema.md`. Stable `issue-###` IDs come from the GitHub
-issue number in the Project Management export and are reused by List, Map, and
-accordion rendering. Partner records also store one or more city coordinates for the
-page's shared map and profile lists. The map and both lists are visible together by default; a compact
-Show/Hide map disclosure replaces the former view switch and remembers its state for the browser session.
-The map clusters Partner and Affiliate records by
-geographic proximity (within 175 km), uses IBL blue for Partners and the IBL Core logo pink for Affiliates, and draws connections between cities belonging
-to the same collaboration, and uses locally pinned D3,
-TopoJSON, and Natural Earth-derived world geometry under `static/vendor/` and
-`static/data/`. Map selections scroll to and open the canonical Partner or Affiliate accordion in the lists
-beneath the map, avoiding duplicate profile cards.
-The Partners and Affiliates heading is grouped with its shared introduction
-banner. The All/Partners/Affiliates filter updates the banner, map markers, and visible list sections together.
-The main banner supplies the active category title and introduction, so the
-Affiliate list does not repeat a separate introductory banner.
-The centered `IBL internal projects` CTA banner appears when All is selected;
-the button opens `/projects/` at the top of the internal-projects page.
-The responsive main banner reserves the height of its longest category copy so
-All, Partners, and Affiliates switch without a layout jump. Shared content-page copy is included with the reusable
-`shared-markdown` shortcode; the Partner overview lives at
-`content/projects/descriptions/partners-overview.md`, while the Partners-only
-filter copy lives at
-`content/projects/descriptions/partner-category-overview.md`.
-The Partners and Affiliates filters update the map and list sections together.
-Category selection updates the main page banner title and copy instead of
-adding another banner below the map; project choices appear only after a city
-marker is selected.
-Marker tooltips list one bullet per location and collaboration in the concise
-`City: project title` format. City names are emphasized, while each bullet uses
-the global Partner or Affiliate category color and exposes the category to
-screen readers. Cluster marker numbers count visible lab locations, matching
-the location entries shown in the tooltip.
-Affiliate map labels come from each record's concise `map_title`, using only a
-lab or collaboration name rather than an individual person's name.
-Partner hover labels follow the same convention, with optional location-level
-overrides when a multi-city project connects different labs. Map selection
-buttons use the lab associated with the selected city; full project titles remain
-in the expanded accordions.
-Partner and Affiliate colors are defined once as site-wide category tokens in
-`assets/css/tokens.css` and referenced by all map treatments.
-Keep the complete project title in the card heading, omit redundant
-prefixes such as `Project:`, and center lead portraits in the right-hand
-research-group column with names, institutions, and cities underneath. Partner
-rows omit a separate PI line when the portrait caption already identifies that
-person. Expanded Partner cards retain the `Research group` label without
-repeating the lab name and institution beneath it. The Affiliate section uses
-square lead-portrait tiles rather than repeating a lab heading; co-led
-collaborations may show both leads, and an open tile spans the grid for its
-summary, links, and team imagery. The title column ends where the expanded
-card's research-group divider begins.
-Affiliate reference buttons sit centered directly below the PI portrait area
-in expanded cards. One-to-one reference sets align to their corresponding PI
-portrait columns; a shared reference for a two-person collaboration remains
-centered between both portraits.
-Portrait and reference columns must use the same centralized Affiliate column
-width and gap variables so this alignment remains exact in both List and Map
-accordions.
-Profile grids derive their columns automatically from the available width,
-keeping two-person groups side by side without project-specific CSS.
-For the Hantman Lab, Adam Hantman is the lead portrait and Kevin Cross appears
-beside the lab image inside the expanded accordion as the IBL Core correspondent.
-Expanded cards keep the IBL collaboration copy separate from concise lab
-details, sources, and team imagery. Optimized project images are stored under
-`static/images/new-partners/`. Accordion typography uses normal title casing
-and a compact, consistent type scale across headings, body copy, and metadata.
-Affiliate portrait circles match the Partner portrait size, and expanded-card
-imagery uses a non-cropping fit so the complete supplied image remains visible.
-Multi-lead consortium tiles may use a 2-by-2 portrait arrangement. A single
-Partner expanded-card image fills the width of its content column.
-Affiliate team imagery uses one shared compact frame width and a non-cropping
-4:3 presentation so portrait and landscape source photos remain similarly sized
-without removing anyone near an image edge.
-When a consortium is better identified by its shared name, the closed tile may
-use that name as its main title and move member portraits into the expanded
-panel.
-Team portraits are assigned to their Partner group in `data/projects.yaml` and
-render in a centered grid above separately classified science and lab media.
-Consortium summaries and reference links should prefer authoritative funding or
-institutional project records when available.
-ARC keeps exactly one authoritative reference per consortium member, ordered to
-align with the four portrait columns.
-Closed accordion rows use compact vertical spacing, and Affiliate portrait
-tiles use a tighter five-column grid on wide screens.
-One-to-one Affiliate reference sets use the same automatic fixed-width grid as
-their PI portraits, keeping each button centered beneath its corresponding image.
-Partner rows share a consistent desktop height. Co-PI portraits have added
-horizontal separation, and institution-city captions remain on one line until
-the responsive layout stacks.
-Named team-member portraits inside expanded accordions use the same circular
-dimensions and pale-blue ring as lead PI portraits; project and lab images
-remain rectangular.
-
-Pages with a fixed image backdrop (`/projects/`, `/new-partner-projects/`,
-`/events/`, and the FAQ) set `backdrop_image` in their front matter. The base
-layout turns that into the `page-backdrop` body class and CSS variable, and the
-shared `partials/backdrop-hero.html` renders the transparent hero that lets the
-image show through, so no page-specific hero markup or CSS is needed.
-
-The `/projects/` page uses the single page title `IBL Core projects`,
-followed by a concise internal-projects overview banner and the project content.
-Its centered `New partner projects` CTA is presented in a matching banner at
-the bottom of the page.
-
-News posts are maintained in `content/news/posts/` and are published through
-`/news/`, newest first, with each post's date and body text rendered inline.
-
-Press coverage is maintained as page bundles in `content/publications/press/`
-and is published through `/publications/press/`, reached from the Press item in
-the Publications navigation dropdown.
-
-For landing-page visual work, use `docs/landing-prototype-mini.webp` as the
-temporary reference. Other `docs/landing*.*` files are obsolete unless a task
-explicitly says otherwise.
-
-See [AGENTS.md](AGENTS.md) for repository-specific instructions used by coding
-agents.
+The FAQ's questions are in `data/faq.yaml`, each written once with an
+`id` and the `group` it belongs to on the FAQ page, which shows the groups in
+the order of `faq-group` in `data/tags.yaml`. Other pages pick questions by id
+(`helpers/lookup`): the Partners landing page shows four
+(`components/question-list`, as on the FAQ), and How to apply uses six
+answers as its bullets and paragraphs.

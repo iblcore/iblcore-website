@@ -1,0 +1,26 @@
+{{- /* Funders, one under another: the logo on the left, straight on the
+   background (no box), then the name and what it funds (Funding page).
+   On phones the logo sits above the text.
+
+   {{ partial "components/funder-list.html" hugo.Data.funders }}
+
+   Each has image.src (the logo, under assets/, resized by helpers/image,
+   or static/), name and description. The logo is decoration (alt ""): the
+   name beside it says who it is. */ -}}
+{{- with . }}
+<ul class="funder-list">
+  {{- range . }}
+  <li class="funder-list__item">
+    {{- with partial "helpers/image.html" (dict "src" .image.src "height" 144) }}
+    <img class="funder-list__logo" src="{{ .src }}" width="{{ .width }}" height="{{ .height }}" alt="" loading="lazy">
+    {{- end }}
+    <div class="funder-list__text">
+      <h3 class="funder-list__name">{{ .name }}</h3>
+      {{- with .description }}
+      <p class="funder-list__description">{{ partial "helpers/markdown.html" (dict "text" . "inline" true "from" "data/funders.yaml") }}</p>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

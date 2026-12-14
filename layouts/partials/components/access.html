@@ -1,0 +1,20 @@
+{{- /* Access: the routes to a dataset's data, as a list of large links
+   (components/link), in the order of data/tags.yaml (access). Each shows the
+   route's name and description and links to its guide; a route with no
+   link yet says "Coming soon".
+
+   {{ partial "components/access.html" (dict "one" "https://..." "dandi" "") }}
+
+   Takes a map of route id to link. */ -}}
+{{- $links := slice }}
+{{- range $id, $url := . }}
+  {{- $check := partial "helpers/lookup.html" (dict "file" "tags/access" "id" $id) }}
+{{- end }}
+{{- range hugo.Data.tags.access }}
+  {{- if isset $ .id }}
+    {{- $links = $links | append (dict
+          "url" (index $ .id) "text" .name "description" .description
+          "large" true "note" "Coming soon") }}
+  {{- end }}
+{{- end }}
+{{ partial "components/link-list.html" (dict "links" $links) }}

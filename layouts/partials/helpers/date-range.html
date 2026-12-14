@@ -1,0 +1,22 @@
+{{- /* An event's dates in words, for a line of text (an event under a
+   project's Outputs). The calendar page on event cards is
+   components/calendar-date.
+
+   {{ partial "helpers/date-range.html" (dict "start" .date "end" .end) }}
+
+   start  the first day (required)
+   end    the last day, if it lasts more than one
+
+   23 November 2026; 23 to 26 November 2026; 30 June to 2 July 2026;
+   30 December 2026 to 2 January 2027. */ -}}
+{{- $start := time.AsTime .start }}
+{{- $end := time.AsTime (.end | default .start) }}
+{{- $text := $start.Format "2 January 2006" }}
+{{- if ne $start.Year $end.Year }}
+  {{- $text = printf "%s to %s" ($start.Format "2 January 2006") ($end.Format "2 January 2006") }}
+{{- else if ne $start.Month $end.Month }}
+  {{- $text = printf "%s to %s" ($start.Format "2 January") ($end.Format "2 January 2006") }}
+{{- else if ne $start.Day $end.Day }}
+  {{- $text = printf "%d to %s" $start.Day ($end.Format "2 January 2006") }}
+{{- end }}
+{{- return $text }}

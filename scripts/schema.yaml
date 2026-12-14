@@ -1,0 +1,336 @@
+# What the site's data looks like: every file in data/ and the front
+# matter of every page in content/. Read by scripts/check-data.mjs, which
+# stops on anything that does not fit: a missing field, a key not listed
+# here (a typo), a value of the wrong kind, a duplicate id, or a reference
+# to an id, tag, paper or page that does not exist.
+#
+# It lives in scripts/, not data/, so Hugo does not load it. How to read
+# and change it: docs/data-checks.md.
+#
+# ---------- How to read it ----------
+#
+# A field is written  name: type  ; a name ending in ? is optional (it may
+# be left out, empty or null). A YAML mapping is an object with exactly
+# those keys; [type] is a list of that type; a | b is either.
+# "$extends: name" in a mapping adds the fields of a named type (types:).
+#
+#   str        plain text                md     text, Markdown allowed (helpers/markdown)
+#   int        whole number              number any number
+#   bool       true or false             any    not checked (Hugo's own keys)
+#   date       YYYY-MM-DD
+#   url        a full web address, https:// (http:// is a warning)
+#   link       a url, a mailto:, or a path on this site that is a page or a
+#              file in static/ (/about/contact/, /documents/x.pdf). An
+#              #anchor is allowed; scripts/check-links.mjs checks it.
+#   page       a page of this site, written as its path: a leading slash
+#              and no trailing one (/research/projects/brainwide-map)
+#   page:/dir/ a page in that folder, by its site path; page:/a/ | page:/b/
+#              a page in one of them (project_page and the like, below)
+#   asset      a file under assets/ or static/, written without a leading
+#              slash (img/people/x.webp, images/nih.png, documents/x.pdf)
+#   icon       a file in assets/icons/, without .svg
+#   doi        a DOI of a paper in data/papers.json (any of its versions)
+#   card       a card helper: layouts/partials/helpers/<name>-card.html
+#   data       a file in data/, without its extension
+#   id         this entry's id: unique in its file
+#   ref:<file> the id of an entry in data/<file>.yaml
+#   tag:<name> the id of a value in data/tags.yaml, block <name>
+#   map<K, V>  a mapping whose keys are K and values V (V? may be empty)
+#   =value     exactly this value; with |, one of a few (=platform | =personal)
+
+# Words that mark text still to be written. Reported, not failed, until
+# launch (check-data.mjs --strict, `just check-launch`, fails on them).
+placeholders:
+  - PLACEHOLDER
+  - To write
+  - TO CONFIRM
+  - to be collected
+
+types:
+  # Links between pages, each to the kind of page it means. The field
+  # says what it links to: the project it came from (project:, datasets,
+  # tools and events), the tools it uses (tools:), any other project or
+  # dataset worth reading next (related:). The other page shows its side
+  # by itself.
+  project_page: page:/research/projects/ | page:/partners/projects/ | page:/partners/affiliates/
+  partner_page: page:/partners/projects/ | page:/partners/affiliates/
+  tool_page: page:/resources/tools/
+  related_page: project_page | page:/resources/datasets/
+  text_link: { text: str, url: link }   # a link written as its words and address
+  image: { src: asset, alt: str }
+  # A card's picture: decoration (alt ""), as the card's text says what it
+  # is about, so it has no alt text of its own
+  card_image: { src: asset }
+  header:                       # components/section-header
+    label?: str
+    title: str
+    description?: str
+    link?: text_link
+  subsection:                   # components/subsection-header
+    label?: str
+    title: str
+    description?: str
+  filter:                       # components/filter-bar
+    noun: str
+    plural?: str
+    search?: str
+    groups: [{ key: str, label: str, values?: [str] }]
+  lab:
+    name: str
+    institution: str
+    locations:
+      - { city: str, country: str, region: tag:region, latitude: number, longitude: number }
+    summary?: md
+    links?: [{ label: str, url: url }]
+    people: [{ person: ref:people, lead?: bool, lead_role?: tag:lead-role, role?: str }]
+  output_link: { label: str, text: str, url: link, description?: str }
+  # How to cite and Related, the same on projects, datasets and tools
+  cite_and_relate:
+    papers?: [doi]
+    citations?: [ref:citations]
+    citation_note?: md
+    related?: [related_page]   # tools go in tools:
+  project:
+    $extends: cite_and_relate
+    status: tag:status
+    project_type: tag:project-type
+    started?: date
+    completed?: date
+    modality?: [tag:modality]
+    tools?: [tool_page]
+    outputs?: { links?: [output_link] }
+  partner_project:
+    $extends: project
+    card_title?: str
+    cohort?: tag:cohort
+    labs: [lab]
+  catalogue:                    # layouts/catalogue.html
+    cards: card
+    data?: data
+    include?: [page]
+    stacked?: bool
+    wide?: bool
+    filter: filter
+
+# ---------- data/ ----------
+# Each file by its path under data/, without the extension. The first
+# entry that matches a file applies; a file that matches none is an error.
+
+data:
+  papers: generated             # scripts/fetch-publications.py; not checked
+  citations: [{ id: id, type: tag:citation-type, reference: md }]
+  ctas:
+    - id: id
+      title: str
+      description?: md
+      answer?: ref:faq          # an FAQ answer shown instead of a description
+      button: text_link
+  dataset_contents: [{ id: id, modality: tag:modality, name: str, description: str }]
+  events:
+    - id: id
+      title: str
+      date: date
+      end?: date
+      location: str
+      format: tag:event-format
+      type: tag:event-type
+      description: str
+      url?: link
+      project?: project_page
+  faq: [{ id: id, group: tag:faq-group, question: str, answer: md }]
+  milestones: [{ id: id, year: str, description: md }]
+  news:
+    - id: id
+      title: str
+      date: date
+      type: tag:news-type
+      from?: str
+      description: str
+      url?: link
+      image?: { src: asset, logo?: bool }
+  policies:
+    - { id: id, title: str, description: str, url: link, format?: str, version?: str, date?: date }
+  priorities: [{ id: id, group: tag:priority-group, title: str, short?: str, description: md }]
+  roles:
+    - { id: id, team?: str, title: str, description: str, tags?: [str], apply_by?: date, url?: link }
+  site_menu:
+    areas: [{ title: str, url: link, pages: [{ title: str, url: link }] }]
+    contact: { title: str, url: link }
+    footer: [{ title: str, url: link }]
+    social: [{ label: str, url: url, icon: icon }]
+  funders: [{ id: id, name: str, description: md, image: image }]
+  tasks:
+    - id: id
+      name: str
+      description: md
+      paper: doi
+      image: { $extends: image, caption: str }
+  people:
+    - id: id
+      name: str
+      photo?: =false
+      group?: tag:team-group
+      role?: str
+      location?: str
+      institution?: str
+      url?: url
+  tags/team-group: [{ id: id, name: str, role?: str }]
+  tags/lead-role: [{ id: id, name: str, plural: str }]
+  tags/priority-group: [{ id: id, name: str, label: str }]
+  tags/*: [{ id: id, name: str, description?: str }]
+
+# ---------- content/ ----------
+# Front matter, by file. The first entry whose files match applies; a
+# page that matches none is an error. archetype: names the file in
+# archetypes/ that makes such pages; it is checked against the same fields.
+# Every page also has these:
+
+common:
+  title: str
+  description: str
+  weight?: int
+  layout?: str
+  cta?: ref:ctas
+  draft?: bool
+  aliases?: [str]
+  cascade?: any
+  build?: any
+
+pages:
+  - files: [content/_index.md]
+    fields:
+      hero:
+        label?: str
+        title: str
+        description?: md
+        buttons?: [text_link]
+        image?: image
+      what_we_do:
+        $extends: header
+        cards: [{ title: str, description: str, url: link, icon: icon }]
+      research: { $extends: header, items: [ref:priorities] }
+      story: header
+      news: { $extends: header, count: int }
+      funders: header
+
+  - files: [content/about/_index.md]
+    fields:
+      team: { $extends: header, count: int }
+      history: header
+      priorities: { $extends: header, items: [ref:priorities] }
+      pages: [header]
+
+  - files: [content/news/_index.md]
+    fields:
+      news: { $extends: header, count: int }
+      events: { $extends: header, count: int }
+
+  - files: [content/partners/_index.md]
+    fields:
+      labs: header
+      pages: [header]
+      questions: { $extends: header, faq: [ref:faq] }
+
+  - files: [content/research/_index.md]
+    fields:
+      projects: { $extends: header, featured: [project_page] }
+      publications: { $extends: header, count: int }
+
+  - files: [content/resources/_index.md]
+    fields:
+      datasets:
+        $extends: header
+        featured: [{ path: page:/resources/datasets/, label?: str }]
+      tools:
+        $extends: header
+        featured: [page:/resources/tools/]
+
+  - files:
+      - content/news/events/_index.md
+      - content/news/posts/_index.md
+      - content/partners/affiliates/_index.md
+      - content/partners/projects/_index.md
+      - content/research/projects/_index.md
+      - content/research/publications/_index.md
+      - content/resources/datasets/_index.md
+      - content/resources/tools/_index.md
+    fields: catalogue
+
+  - files: [content/about/careers.md]
+    fields:
+      vacancies: { $extends: subsection, empty: { title: str, description: str } }
+      enquiries: { $extends: subsection, text: md }
+  - files: [content/about/contact.md]
+    fields:
+      write: { $extends: subsection, text: md }
+      online: subsection
+  - files: [content/about/funding.md]
+    fields:
+      funders: subsection
+      support: { $extends: subsection, text: md }
+  - files: [content/about/governance.md]
+    fields:
+      policies: subsection
+      board: subsection
+  - files: [content/about/history.md, content/about/strategic-priorities.md]
+    fields: {}
+  - files: [content/about/team.md]
+    fields:
+      filter: filter
+
+  - files: [content/partners/apply.md]
+    fields:
+      calls: { $extends: subsection, status: str, answer: ref:faq }
+      who: { $extends: subsection, faq: [ref:faq] }
+      process: { $extends: subsection, steps: [{ title: str, description: md }] }
+      support: { $extends: subsection, faq: [ref:faq] }
+  - files: [content/partners/case-study.md]
+    fields:
+      project: partner_page
+      quote: { $extends: subsection, person: ref:people, text: md }
+  - files: [content/partners/faq.md]
+    fields:
+      header: header
+
+  # A project's type must fit its folder: the folder's _index.md sets the
+  # band and lab wording for that type (cascade).
+  - files: [content/research/projects/*.md]
+    archetype: research-project            # archetypes/research-project.md makes these pages
+    fields:
+      $extends: project
+      project_type: =platform | =personal
+      leads?: [=IBL | ref:people]   # =IBL first: a ref is only resolved later
+      image?: card_image
+  - files: [content/partners/projects/*.md]
+    archetype: partner-project            # archetypes/partner-project.md makes these pages
+    fields: { $extends: partner_project, project_type: =partner }
+  - files: [content/partners/affiliates/*.md]
+    archetype: partner-project
+    fields: { $extends: partner_project, project_type: =affiliate }
+
+  - files: [content/resources/datasets/*.md]
+    archetype: dataset            # archetypes/dataset.md makes these pages
+    fields:
+      $extends: cite_and_relate
+      image: card_image
+      stats: [{ value: str, label: str }]
+      project?: project_page
+      tools?: [tool_page]
+      release_date?: date
+      modality: [tag:modality]
+      task?: ref:tasks
+      access: map<tag:access, url?>
+      contents: [ref:dataset_contents]
+
+  - files: [content/resources/tools/*.md]
+    archetype: tool            # archetypes/tool.md makes these pages
+    fields:
+      $extends: cite_and_relate
+      tool_category: [tag:tool-category]
+      tool_status?: tag:tool-status
+      project?: project_page
+      image?: card_image
+      works_with?: str
+      docs?: url
+      code?: url
+      tutorial?: url

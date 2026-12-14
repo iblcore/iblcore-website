@@ -1,0 +1,23 @@
+{{- /* Returns the card options for a dataset, for components/card (the
+   Datasets catalogue).
+
+   {{ $card := partial "helpers/dataset-card.html" . }}
+
+   Takes the dataset's page. Returns:
+   url, title, description
+   image        its picture (image in front matter)
+   tags         its modalities' names
+   filter       tag names by vocabulary, for the filter bar: modality, access
+   (search is card-list's default: title, description, tags) */ -}}
+{{- $modality := partial "helpers/tag-names.html" (dict "file" "modality" "ids" .Params.modality) }}
+{{- $ids := slice }}
+{{- range $id, $url := .Params.access }}{{ $ids = $ids | append $id }}{{ end }}
+{{- $access := partial "helpers/tag-names.html" (dict "file" "access" "ids" $ids) }}
+{{- $card := dict
+      "url" .RelPermalink
+      "title" .Title
+      "description" .Description
+      "tags" $modality
+      "filter" (dict "modality" $modality "access" $access) }}
+{{- with .Params.image }}{{ $card = merge $card (dict "image" .) }}{{ end }}
+{{- return $card }}

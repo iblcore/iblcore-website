@@ -1,0 +1,66 @@
+/* IBL Core buttons.
+
+   <a class="button accent" href="...">Contact</a>
+   <button class="button outline-inverse">Menu</button>
+
+   Every button is 44px tall (--tap-target), like filter chips. Add words to
+   the base class for variants: accent (pink, the main action), outline
+   (navy outline, a tool's How to get started), outline-inverse (white
+   outline on navy), block (full width). A row of buttons goes in a
+   .button-row. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-6);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  text-decoration-line: none;
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.button.accent {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.button.accent:hover {
+  background: var(--color-accent-hover);
+}
+
+.button.outline {
+  border-color: var(--color-primary);
+}
+
+.button.outline:hover {
+  border-color: var(--color-accent);
+}
+
+.button.outline-inverse {
+  border-color: var(--color-text-inverse-muted);
+  color: var(--color-text-inverse);
+}
+
+.button.outline-inverse:hover {
+  border-color: var(--color-text-inverse);
+}
+
+.button.block {
+  display: flex;
+  width: 100%;
+}
+
+/* Buttons side by side, wrapping onto more lines when they do not fit */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

@@ -1,0 +1,48 @@
+{{- /* Hero: the navy opening of the home page, in place of a page header.
+   Label, large title, description and buttons on the left, a picture on the
+   right (under the text on phones), then the gradient bar.
+
+   {{ partial "page/hero.html" (dict
+       "label" "International Brain Laboratory"
+       "title" "Advancing neuroscience through collaboration"
+       "description" "The **International Brain Laboratory** ... (Markdown)"
+       "buttons" (slice
+         (dict "text" "Browse resources" "url" "/resources/")
+         (dict "text" "Collaborate with us" "url" "/partners/"))
+       "image" (dict "src" "images/brainwide-map-insertions.jpg"
+                     "alt" "Neuropixels probe insertions drawn as lines through a mouse brain")) }}
+
+   label        light blue uppercase line above the title
+   title        (required)
+   description  Markdown, so a name can be bold
+   buttons      text and url of each button: the first is pink, the rest are
+                white outlines
+   image        src (path under static/) and alt. Its black background
+                disappears into the navy, so use a picture drawn on black.
+                It is the first thing on the page: loaded first, with its
+                size, so the text does not jump when it arrives. */ -}}
+<section class="hero">
+  <div class="hero__inner container">
+    <div class="hero__text">
+      {{- with .label }}
+      <p class="label">{{ . }}</p>
+      {{- end }}
+      <h1 class="hero__title">{{ .title }}</h1>
+      {{- with .description }}
+      <div class="hero__description">{{ partial "helpers/markdown.html" (dict "text" .) }}</div>
+      {{- end }}
+      {{- with .buttons }}
+      <div class="hero__buttons">
+        {{- range $i, $button := . }}
+        <a class="button {{ if eq $i 0 }}accent{{ else }}outline-inverse{{ end }}" href="{{ $button.url | relURL }}">{{ $button.text }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- with .image }}
+    {{- $image := partial "helpers/image.html" (dict "src" .src) }}
+    <img class="hero__image" src="{{ $image.src }}" width="{{ $image.width }}" height="{{ $image.height }}" alt="{{ .alt }}" fetchpriority="high">
+    {{- end }}
+  </div>
+</section>
+<div class="gradient-bar" aria-hidden="true"></div>

@@ -1,0 +1,19 @@
+/* Subsection: a header (label, title, description) and what follows it,
+   up to the next header. Only the header is drawn (from a ## heading, or by
+   the template). The line between subsections, and their spacing in page
+   text, are set by .prose (base.css). Markup: partial components/subsection-header. */
+.subsection-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-7);
+}
+
+.subsection-header__title {
+  font-size: var(--font-size-heading);
+}
+
+.subsection-header__description {
+  max-width: var(--width-lead);
+  color: var(--color-text-muted);
+}

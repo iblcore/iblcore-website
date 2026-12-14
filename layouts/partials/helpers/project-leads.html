@@ -1,0 +1,35 @@
+{{- /* Returns the leads and the places of a project's labs, in the order
+   the page lists them, for the project page (Overview, the labs), the
+   project cards and the case study. The one place a lead's role is worked
+   out.
+
+   {{ $p := partial "helpers/project-leads.html" .Params.labs }}
+   {{ range $p.leads }}{{ .name }}, {{ .role }}{{ end }}
+   {{ range $p.locations }}{{ .city }}, {{ .country }}{{ end }}
+
+   Takes the page's labs, whose people are ids in data/people.yaml
+   (helpers/person). Returns:
+   people     everyone, as id, name, photo, lead (true or false), lab and
+              institution; a lead also has role and lead_role, as below
+   leads      the people with lead: true, with role (the line under their
+              name: role if the page sets it, else their lead role's
+              name) and lead_role (their entry in data/tags.yaml
+              (lead-role), Lead PI unless the page sets lead_role;
+              Overview's row)
+   locations  every place of every lab (city, country, region, coordinates) */ -}}
+{{- $people := slice }}
+{{- $locations := slice }}
+{{- range $lab := . }}
+  {{- with .locations }}{{ $locations = $locations | append . }}{{ end }}
+  {{- range .people }}
+    {{- $person := partial "helpers/person.html" .person }}
+    {{- $entry := dict "id" $person.id "name" $person.name "photo" $person.photo
+          "lead" (.lead | default false) "lab" $lab.name "institution" $lab.institution }}
+    {{- if .lead }}
+      {{- $leadRole := partial "helpers/lookup.html" (dict "file" "tags/lead-role" "id" (.lead_role | default "lead-pi")) }}
+      {{- $entry = merge $entry (dict "role" (.role | default $leadRole.name) "lead_role" $leadRole) }}
+    {{- end }}
+    {{- $people = $people | append $entry }}
+  {{- end }}
+{{- end }}
+{{- return dict "people" $people "leads" (where $people "lead" true) "locations" $locations }}

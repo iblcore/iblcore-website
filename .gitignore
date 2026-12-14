@@ -1,13 +1,8 @@
-/public*/
+/public/
 /resources/
 /.hugo_build.lock
-/.hugo_build_cache/
 /node_modules/
-/reports/
+__pycache__/
+/.hugo_build_cache/
 /.wrangler/
-docs/*.png
-docs/*.jpg
-docs/*.webp
-docs/*.svg
-docs/*.txt
-_old
+/reports/

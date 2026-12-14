@@ -1,0 +1,50 @@
+/* Funder list: a logo, then the name and a sentence, straight on the
+   background with no box. The logos share one column and one height, so
+   the names line up. Logo above the text on phones, beside it from 700px.
+   Markup: partial components/funder-list. */
+.funder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.funder-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.funder-list__logo {
+  width: auto;
+  max-width: var(--logo-list-width);
+  height: var(--logo-list-height);
+  object-fit: contain;
+  object-position: left center;
+}
+
+.funder-list__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.funder-list__name {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+}
+
+.funder-list__description {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 700px) {
+  .funder-list__item {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .funder-list__logo {
+    flex: 0 0 var(--logo-list-width);
+  }
+}

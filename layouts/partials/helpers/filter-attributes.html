@@ -1,0 +1,18 @@
+{{- /* The attributes that let the filter bar (components/filter-bar) filter an
+   item of a list: card-list and person-list write them on each <li>.
+
+   <li{{ partial "helpers/filter-attributes.html" . }}>
+
+   Takes the item's options; uses
+   filter  values per filter group, e.g. (dict "modality" (slice "Neuropixels"))
+   search  the text the search box looks in
+   end     an event's last day, for assets/js/when.js
+   Values are written in lower case with hyphens for spaces (urlize). */ -}}
+{{- $attributes := " data-filter-item" }}
+{{- with .search }}{{ $attributes = printf `%s data-filter-search="%s"` $attributes (htmlEscape .) }}{{ end }}
+{{- with .end }}{{ $attributes = printf `%s data-end="%s"` $attributes . }}{{ end }}
+{{- /* Written as one string: Go's escaper replaces a built attribute name ending in "type" with ZgotmplZ */}}
+{{- range $group, $values := .filter }}
+  {{- $attributes = printf `%s data-filter-%s="%s"` $attributes (urlize $group) (delimit (apply $values "urlize" ".") " ") }}
+{{- end }}
+{{- return ($attributes | safeHTMLAttr) }}

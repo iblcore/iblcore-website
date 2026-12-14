@@ -1,0 +1,23 @@
+{{- /* Task: a task's description and picture (image) from data/tasks.yaml. The first
+   mention of the task's name in the description links to the paper that
+   describes it. On a dataset page it is the subsection "The task", after
+   the page's own text (layouts/resources/datasets/page.html).
+
+   {{ partial "components/task.html" "ibl" }}
+
+   Takes the task's id. */ -}}
+{{- $id := . }}
+{{- $task := partial "helpers/lookup.html" (dict "file" "tasks" "id" $id) }}
+{{- $text := $task.description }}
+{{- with $task.paper }}
+  {{- $paper := partial "helpers/paper-by-doi.html" . }}
+  {{- if not (strings.Contains $text $task.name) }}
+    {{- errorf "data/tasks.yaml: the description of %q must mention %q, which links to its paper" $task.id $task.name }}
+  {{- end }}
+  {{- $text = replace $text $task.name (printf "[%s](%s)" $task.name $paper.url) 1 }}
+{{- end }}
+<div class="task">
+  {{ partial "components/text.html" (dict
+       "text" $text
+       "image" $task.image) }}
+</div>

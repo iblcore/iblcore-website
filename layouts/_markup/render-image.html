@@ -1,0 +1,18 @@
+{{- /* Every picture written in a page's Markdown goes through this template.
+
+   A picture on a line of its own is a figure (components/figure), and its
+   quoted title is the caption. Pictures are under assets/, so they can be
+   resized; a .mp4 video is under static/, with the picture of the same
+   name (.jpg) as its poster:
+
+     ![What it shows](img/partners/cazettes-project.webp "The caption.")
+     ![What it shows](images/brainwide-map-insertions.mp4 "The caption.")
+
+   A picture inside a sentence stays a plain picture. */ -}}
+{{- if .IsBlock }}
+  {{- partial "components/figure.html" (dict "src" .Destination "alt" .Text "caption" .Title) }}
+{{- else }}
+  {{- /* Resized like a figure when it is under assets/ */}}
+  {{- $image := partial "helpers/image.html" (dict "src" .Destination) -}}
+  <img src="{{ $image.src }}" alt="{{ .Text }}" loading="lazy">
+{{- end }}

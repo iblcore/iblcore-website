@@ -1,0 +1,12 @@
+{{- /* Returns what kind of page a page is: dataset, tool or project, from
+   page_kind, which each folder sets for its pages (cascade in its
+   _index.md). Stops the build for a page with none, so a new folder is
+   given its kind there and not guessed from its path. Used for the label
+   of a link to it, Outputs, How to cite and the Publications catalogue.
+
+   {{ partial "helpers/page-kind.html" $page }}   -> "dataset"
+
+   Takes a page. */ -}}
+{{- $kind := .Params.page_kind }}
+{{- if not $kind }}{{ errorf "%s: the page has no page_kind: set it for its folder (cascade in the folder's _index.md)" .File.Path }}{{ end }}
+{{- return $kind }}

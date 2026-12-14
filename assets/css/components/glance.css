@@ -1,0 +1,17 @@
+/* Glance: the rows of the Overview box, a pink label over its value,
+   faint lines between rows.
+   Markup: partial components/glance, inside a panel. */
+.glance__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+.glance__row + .glance__row {
+  border-top: var(--border-width) solid var(--color-border-muted);
+}
+
+.glance dd {
+  margin: 0;
+}

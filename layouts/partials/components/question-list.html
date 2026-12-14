@@ -1,0 +1,18 @@
+{{- /* Questions and their answers, with faint lines between them (FAQ page,
+   Partners landing page).
+
+   {{ partial "components/question-list.html" (slice
+       (dict "question" "Do you work with human data?" "answer" "At present, ...")) }}
+
+   Takes a list of entries of data/faq.yaml (question, answer); an answer
+   may hold a Markdown link. */ -}}
+{{- with . }}
+<dl class="question-list">
+  {{- range . }}
+  <div class="question-list__item" id="{{ .id }}">
+    <dt class="question-list__question">{{ .question }}</dt>
+    <dd class="question-list__answer">{{ partial "helpers/markdown.html" (dict "text" .answer) }}</dd>
+  </div>
+  {{- end }}
+</dl>
+{{- end }}

@@ -1,0 +1,18 @@
+{{- /* Breadcrumbs: the pages above this page, then the page itself.
+   Sits at the top of the page header, on navy. Not used on the home page or
+   the area landing pages (a page with no ancestors but home shows nothing).
+
+   {{ partial "components/breadcrumbs.html" . }}
+
+   Takes the page. The home page is left out of the trail. */ -}}
+{{- $trail := where .Ancestors.Reverse "IsHome" false }}
+{{- with $trail }}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+    {{- range . }}
+    <li><a class="breadcrumbs__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+    <li class="breadcrumbs__current" aria-current="page">{{ $.LinkTitle }}</li>
+  </ol>
+</nav>
+{{- end }}

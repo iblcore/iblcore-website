@@ -1,0 +1,24 @@
+{{- /* Page header: navy band at the top of every page but home, then the
+   gradient bar. Breadcrumbs, the title and the description. A page with
+   stats gets a second navy band under it holding them (components/stats),
+   with its own gradient bar.
+
+   {{ partial "page/page-header.html" . }}
+
+   Takes the page. */ -}}
+<section class="page-header">
+  <div class="page-header__inner container">
+    {{ partial "components/breadcrumbs.html" . }}
+    <h1 class="page-header__title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-header__description">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+<div class="gradient-bar" aria-hidden="true"></div>
+{{- with .Params.stats }}
+<section class="page-header__stats" aria-label="Key figures">
+  <div class="container">{{ partial "components/stats.html" . }}</div>
+</section>
+<div class="gradient-bar" aria-hidden="true"></div>
+{{- end }}

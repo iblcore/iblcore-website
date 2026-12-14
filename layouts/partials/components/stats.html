@@ -1,0 +1,18 @@
+{{- /* Stats: a row of headline figures, white on navy. Drawn by the page
+   header, in a band of its own, when a page has stats.
+
+   {{ partial "components/stats.html" (slice
+       (dict "value" "699" "label" "Probe insertions")
+       (dict "value" "241" "label" "Brain regions")) }}
+
+   Each figure has a value (text, as readers see it: "138,545", "4.2M") and a
+   label. The label comes first in the markup so a screen reader hears
+   "Probe insertions, 699"; on screen the figure is on top. */ -}}
+<dl class="stats">
+  {{- range . }}
+  <div class="stats__item">
+    <dt class="stats__label">{{ .label }}</dt>
+    <dd class="stats__value">{{ .value }}</dd>
+  </div>
+  {{- end }}
+</dl>

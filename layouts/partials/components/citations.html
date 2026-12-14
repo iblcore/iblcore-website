@@ -1,0 +1,32 @@
+{{- /* Citations, in the order given. Each is its type, its reference, and
+   a Copy citation button (assets/js/copy.js; it stays hidden without
+   JavaScript); a paper also has Read the paper.
+
+   {{ partial "components/citations.html" (dict "papers" (slice "10.1038/s41586-025-09235-0") "citations" (slice "brainwide-map-registry")) }}
+
+   papers     DOIs of IBL's papers: their reference from data/papers.json
+              (helpers/paper-by-doi), type Paper. Shown first.
+   citations  ids in data/citations.yaml: anything else (registry
+              entries, code, data releases), written out there */ -}}
+{{- $all := slice }}
+{{- range .papers }}
+  {{- $paper := partial "helpers/paper-by-doi.html" . }}
+  {{- $all = $all | append (dict "type" "paper" "reference" $paper.reference "url" $paper.url) }}
+{{- end }}
+{{- range .citations }}{{ $all = $all | append (partial "helpers/lookup.html" (dict "file" "citations" "id" .)) }}{{ end }}
+<div class="citations">
+  {{- range $citation := $all }}
+  {{- $type := partial "helpers/lookup.html" (dict "file" "tags/citation-type" "id" $citation.type) }}
+  {{- $reference := partial "helpers/markdown.html" (dict "text" $citation.reference "inline" true "from" "a citation") }}
+  <div class="citation">
+    <p class="citation__type">{{ $type.name }}</p>
+    <p class="citation__reference">{{ $reference }}</p>
+    <p class="citation__actions">
+      {{- with $citation.url }}
+      <a class="text-link" href="{{ . }}">Read the paper</a>
+      {{- end }}
+      <button class="text-link" type="button" data-copy="{{ $reference | plainify | htmlUnescape }}" hidden>Copy citation</button>
+    </p>
+  </div>
+  {{- end }}
+</div>

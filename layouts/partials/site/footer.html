@@ -1,0 +1,19 @@
+{{- /* Site footer: gradient bar, logo, Contact plus the footer links (data/site_menu.yaml), copyright.
+   Usage: {{ partial "site/footer.html" . }} */ -}}
+<footer class="site-footer">
+  <div class="gradient-bar" aria-hidden="true"></div>
+  <div class="site-footer__top container">
+    <a class="site-footer__logo" href="{{ "/" | relURL }}">
+      <img class="logo" src="{{ "images/ibl-core-logo.svg" | relURL }}" alt="IBL Core home" width="64" height="56">
+    </a>
+    <nav class="site-footer__nav" aria-label="Footer">
+      {{- $menu := hugo.Data.site_menu }}
+      {{- range slice $menu.contact | append $menu.footer }}
+      <a href="{{ .url | relURL }}">{{ .title }}</a>
+      {{- end }}
+    </nav>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="container">&copy; {{ now.Year }} IBL Core, part of the International Brain Laboratory. Website licensed under CC BY-NC 4.0.</p>
+  </div>
+</footer>

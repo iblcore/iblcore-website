@@ -1,0 +1,53 @@
+{{- /* Returns the card options for a partner or affiliate project, for
+   components/card: the project catalogues show them all, the Partners
+   landing page leaves out the description and tags.
+
+   {{ $card := partial "helpers/project-card.html" . }}
+
+   Takes the project's page. Returns:
+   url          the page, unless it has none (build: render: never)
+   media        the lead PIs' photos, at most two
+   label        the place: "Marseille, France", or "Stanford and Chicago"
+   title        card_title from front matter if set ("Gonzalez-Cavelli
+                collaboration"); otherwise the lab's name for one lab, or the
+                page title for several
+   subtitle     the lead PIs: "A, B and C"
+   description  the project's description
+   tags         its regions (data/tags.yaml (region))
+   filter       tag names by vocabulary, for the filter bar: region
+   search       the text the search box looks in */ -}}
+{{- $labs := .Params.labs }}
+{{- $people := partial "helpers/project-leads.html" $labs }}
+{{- $leads := $people.leads }}
+
+{{- $photos := "" }}
+{{- range first 2 (where $leads "photo" "!=" "") }}
+  {{- $photos = printf "%s%s" $photos (partial "components/avatar.html" (dict "src" .photo)) }}
+{{- end }}
+
+{{- $cities := slice }}
+{{- $ids := slice }}
+{{- range $people.locations }}
+  {{- $cities = $cities | append .city }}
+  {{- with .region }}{{ $ids = $ids | append . }}{{ end }}
+{{- end }}
+{{- $regions := partial "helpers/tag-names.html" (dict "file" "region" "ids" (uniq $ids)) }}
+{{- $place := delimit $cities ", " " and " }}
+{{- if eq (len $cities) 1 }}{{ with index $people.locations 0 }}{{ $place = printf "%s, %s" .city .country }}{{ end }}{{ end }}
+
+{{- $names := slice }}
+{{- range $leads }}{{ $names = $names | append .name }}{{ end }}
+{{- $title := .Title }}
+{{- if eq (len $labs) 1 }}{{ $title = (index $labs 0).name }}{{ end }}
+{{- with .Params.card_title }}{{ $title = . }}{{ end }}
+
+{{- return dict
+      "url" .RelPermalink
+      "media" ($photos | safeHTML)
+      "label" $place
+      "title" $title
+      "subtitle" (delimit $names ", " " and ")
+      "description" .Description
+      "tags" $regions
+      "filter" (dict "region" $regions)
+      "search" (delimit (slice $title (delimit $names " ") $place .Description) " ") }}

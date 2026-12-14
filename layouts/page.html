@@ -1,0 +1,10 @@
+{{- /* A text page: any page with no template of its own (History). Its
+   Markdown is the page.
+
+   Top to bottom: the page header, then one section with the Markdown,
+   each ## heading starting a subsection (render-heading.html: label and
+   description as attributes), then the band above the footer (cta: an id
+   in data/ctas.yaml). */ -}}
+{{ define "content" }}
+  {{ .Content }}
+{{ end }}

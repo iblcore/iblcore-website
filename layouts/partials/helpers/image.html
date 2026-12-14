@@ -1,0 +1,53 @@
+{{- /* Finds a picture and returns what an <img> needs: src, srcset (empty
+   when there is one size), width and height (0 for an SVG). The one place
+   pictures are looked up: cards, figures, the hero, avatars, logos and
+   pictures in Markdown. A path in neither assets/ nor static/ stops the
+   build.
+
+   {{ with partial "helpers/image.html" (dict "src" "img/partners/cazettes-project.webp") }}
+     <img src="{{ .src }}" srcset="{{ .srcset }}" sizes="..." width="{{ .width }}" height="{{ .height }}" alt="...">
+   {{ end }}
+
+   src     the path, under assets/ (resized here) or static/ (used as it
+           is, with its own size)
+   fill    for a picture under assets/: crop to this size, centred on what
+           matters ("144x144", avatars)
+   height  for a picture under assets/: at most this tall, keeping
+           transparency (144, logos)
+   Neither: copies 480, 720, 960 and 1280px wide, never wider than the
+   picture, plus one at its own width when it is narrower than 1280px, so
+   its full detail is there on large screens; the browser picks one from
+   sizes. All as WebP. */ -}}
+{{- $image := dict }}
+{{- with resources.Get .src }}
+  {{- $source := . }}
+  {{- if $.fill }}
+    {{- $one := .Fill (printf "%s Smart webp q85" $.fill) }}
+    {{- $image = dict "src" $one.RelPermalink "srcset" "" "width" $one.Width "height" $one.Height }}
+  {{- else if $.height }}
+    {{- $one := . }}
+    {{- if gt .Height $.height }}{{ $one = .Resize (printf "x%d webp q90" $.height) }}{{ end }}
+    {{- $image = dict "src" $one.RelPermalink "srcset" "" "width" $one.Width "height" $one.Height }}
+  {{- else }}
+    {{- $copies := slice }}
+    {{- range slice 480 720 960 1280 }}
+      {{- if le . $source.Width }}{{ $copies = $copies | append ($source.Resize (printf "%dx webp q85" .)) }}{{ end }}
+    {{- end }}
+    {{- if and (lt $source.Width 1280) (not (in (slice 480 720 960) $source.Width)) }}
+      {{- $copies = $copies | append ($source.Resize (printf "%dx webp q85" $source.Width)) }}
+    {{- end }}
+    {{- $widest := index $copies (sub (len $copies) 1) }}
+    {{- $srcset := slice }}
+    {{- range $copies }}{{ $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+    {{- $image = dict "src" $widest.RelPermalink "srcset" (delimit $srcset ", ") "width" $widest.Width "height" $widest.Height }}
+  {{- end }}
+{{- else }}
+  {{- $file := path.Join "static" .src }}
+  {{- if not (os.FileExists $file) }}{{ errorf "there is no picture %s under assets/ or static/" .src }}{{ end }}
+  {{- $width := 0 }}{{ $height := 0 }}
+  {{- if not (strings.HasSuffix .src ".svg") }}
+    {{- $size := images.Config $file }}{{ $width = $size.Width }}{{ $height = $size.Height }}
+  {{- end }}
+  {{- $image = dict "src" (relURL .src) "srcset" "" "width" $width "height" $height }}
+{{- end }}
+{{- return $image }}

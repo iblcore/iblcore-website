@@ -1,0 +1,87 @@
+# The site menu (header drop-downs, phone menu panel, footer).
+# Paths are the proposals from the planning doc's page list; whether to move
+# to them or keep the current paths is still an open question.
+
+# The five areas of the site, in menu order: each has a landing page (url)
+# and the pages listed in its drop-down.
+areas:
+  - title: Resources
+    url: /resources/
+    pages:
+      - title: Datasets
+        url: /resources/datasets/
+      - title: Tools
+        url: /resources/tools/
+  - title: Partners
+    url: /partners/
+    pages:
+      - title: Partner projects
+        url: /partners/projects/
+      - title: Affiliates
+        url: /partners/affiliates/
+      - title: Case study
+        url: /partners/case-study/
+      - title: How to apply
+        url: /partners/apply/
+      - title: FAQ
+        url: /partners/faq/
+  - title: Research
+    url: /research/
+    pages:
+      - title: Projects
+        url: /research/projects/
+      - title: Publications
+        url: /research/publications/
+  - title: News and events
+    url: /news/
+    pages:
+      - title: News
+        url: /news/posts/
+      - title: Events
+        url: /news/events/
+  - title: About
+    url: /about/
+    pages:
+      - title: Team
+        url: /about/team/
+      - title: History
+        url: /about/history/
+      - title: Strategic priorities
+        url: /about/strategic-priorities/
+      - title: Governance
+        url: /about/governance/
+      - title: Funding
+        url: /about/funding/
+      - title: Careers
+        url: /about/careers/
+      - title: Contact
+        url: /about/contact/
+
+# Contact: the pink button in the header and the phone menu, and the first
+# footer link.
+contact:
+  title: Contact
+  url: /about/contact/
+
+# The other footer links, also shown under the Contact button in the phone menu.
+footer:
+  - title: Careers
+    url: /about/careers/
+  - title: Funding
+    url: /about/funding/
+
+# Our accounts elsewhere, as icons (Contact page). icon: a file in
+# assets/icons/; label: what a screen reader hears.
+social:
+  - label: GitHub
+    url: https://github.com/int-brain-lab/
+    icon: github
+  - label: YouTube
+    url: https://www.youtube.com/@internationalbrainlaborato2811
+    icon: youtube
+  - label: X
+    url: https://x.com/IntlBrainLab
+    icon: x
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/international-brain-lab/
+    icon: linkedin

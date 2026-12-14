@@ -1,0 +1,31 @@
+{{- /* Returns the card options for an event (data/events.yaml), for
+   components/card (the Events catalogue, the News and events landing).
+
+   {{ $card := partial "helpers/event-card.html" $event }}
+
+   Takes one event. Returns:
+   url          the event's own site, if it has one
+   label        where it is
+   title, description (its text)
+   media        its dates, like a calendar page (components/calendar-date)
+   tags         its format and type
+   filter       tag names by vocabulary, for the filter bar: event-format,
+                event-type
+   end          its last day: assets/js/when.js compares it with today and
+                adds Upcoming or Past (tag and filter) in the browser
+   search       the text the search box looks in */ -}}
+{{- $end := (time.AsTime (.end | default .date)).Format "2006-01-02" }}
+{{- if lt $end ((time.AsTime .date).Format "2006-01-02") }}{{ errorf "data/events.yaml: %q ends (%s) before it starts (%s)" .id $end .date }}{{ end }}
+{{- $format := partial "helpers/tag-names.html" (dict "file" "event-format" "ids" .format) }}
+{{- $type := partial "helpers/tag-names.html" (dict "file" "event-type" "ids" .type) }}
+{{- $card := dict
+      "label" .location
+      "title" .title
+      "description" .description
+      "media" (partial "components/calendar-date.html" (dict "start" .date "end" .end))
+      "tags" ($format | append $type)
+      "filter" (dict "event-format" $format "event-type" $type)
+      "end" $end
+      "search" (delimit (slice .title .location .description) " ") }}
+{{- with .url }}{{ $card = merge $card (dict "url" .) }}{{ end }}
+{{- return $card }}

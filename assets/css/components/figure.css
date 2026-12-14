@@ -1,0 +1,6 @@
+/* Figure: a picture or video, full width. Its rounded corners and caption
+   are those of every figure (base.css). Markup: partial components/figure. */
+.figure img,
+.figure video {
+  width: 100%;
+}
