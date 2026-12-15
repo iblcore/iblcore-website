@@ -1,6 +1,7 @@
 /* IBL Core site footer. Markup: partial site/footer.
-   Phone: logo centred, links in two centred columns, copyright underneath.
-   Tablet: logo and links side by side. Desktop: logo left, links centred. */
+   Phone: logo centered, links in two centered columns, the icons, copyright
+   underneath. Tablet: logo, wrapping links and icons side by side.
+   Desktop: logo left, links centered, icons right. */
 
 .site-footer {
   background: var(--gradient-glow);
@@ -31,6 +32,18 @@
   text-align: center;
 }
 
+/* The icons sit right on wide screens, under the links on phones */
+.site-footer .social-links {
+  --icon-circle: 2.75rem;   /* smaller than on the Contact page */
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: var(--space-3);
+}
+
+.site-footer__logo {
+  flex-shrink: 0;
+}
+
 .site-footer__nav a {
   padding-block: var(--space-3);
   font-weight: var(--font-weight-bold);
@@ -46,14 +59,18 @@
 }
 
 @media (min-width: 700px) {
+  /* Tablet: logo, links and icons on one row, the links wrapping */
   .site-footer__top {
     flex-direction: row;
     justify-content: space-between;
+    gap: var(--space-6);
   }
 
   .site-footer__nav {
     display: flex;
-    gap: var(--space-8);
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--space-6);
     width: auto;
     max-width: none;
   }
@@ -63,11 +80,21 @@
   }
 }
 
+/* Desktop: logo left, links centered on one line, icons right */
 @media (min-width: 1100px) {
   .site-footer__top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     padding-block: var(--space-8) var(--space-6);
+  }
+
+  .site-footer__nav {
+    flex-wrap: nowrap;
+    column-gap: var(--space-8);
+  }
+
+  .site-footer .social-links {
+    justify-self: end;
   }
 
   .site-footer__bottom {

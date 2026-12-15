@@ -1,4 +1,6 @@
-{{- /* Site footer: gradient bar, logo, Contact plus the footer links (data/site_menu.yaml), copyright.
+{{- /* Site footer: gradient bar, logo, Contact plus the footer links
+   (data/site_menu.yaml), our accounts elsewhere as round icons (social),
+   copyright.
    Usage: {{ partial "site/footer.html" . }} */ -}}
 <footer class="site-footer">
   <div class="gradient-bar" aria-hidden="true"></div>
@@ -12,6 +14,7 @@
       <a href="{{ .url | relURL }}">{{ .title }}</a>
       {{- end }}
     </nav>
+    {{ partial "components/social-links.html" $menu.social }}
   </div>
   <div class="site-footer__bottom">
     <p class="container">&copy; {{ now.Year }} IBL Core, part of the International Brain Laboratory. Website licensed under CC BY-NC 4.0.</p>

@@ -16,10 +16,10 @@ parts:
 
 | Part | Shown on every page | Shown elsewhere |
 | --- | --- | --- |
-| `areas` | **Header, from 1100px wide:** each area's `title`, a link to its `url`, with a chevron beside it that opens a drop-down of its `pages`. **Phone menu, below 1100px** (the Menu button): the same areas and pages; the area the reader is in starts open | The "Page not found" page: Home, then each area's landing page |
+| `areas` | **Header, from 1100px wide:** each area's `title`, a link to its `url`, with a chevron beside it that opens a drop-down of its `pages`. **Phone menu, below 1100px** (the Menu button): the same areas and pages; the area the reader is in starts open. | The "Page not found" page: Home, then each area's landing page |
 | `contact` | The pink button in the header and in the phone menu; the first link in the footer | none |
 | `footer` | In the footer after Contact; in the phone menu, under the Contact button | none |
-| `social` | none | The Contact page (`/about/contact/`), under "Follow us": a round icon each |
+| `social` | The footer, on the right: a small round icon each | The Contact page (`/about/contact/`), under "Follow us": a round icon each |
 
 The current area (the reader's page address starts with the area's
 `url`) and the current page in a drop-down are marked.

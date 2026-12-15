@@ -1,4 +1,4 @@
-/* The 4px gradient bar under the header, above the footer and under page headers.
+/* The 4px gradient bar under the header, above the band and the footer, and under page headers.
    CSS only, no partial: <div class="gradient-bar" aria-hidden="true"></div> */
 
 .gradient-bar {

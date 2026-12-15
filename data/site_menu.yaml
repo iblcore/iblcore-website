@@ -63,12 +63,16 @@ contact:
 
 # The other footer links, also shown under the Contact button in the phone menu.
 footer:
+  - title: How to apply
+    url: /partners/apply/
+  - title: Publications
+    url: /research/publications/
   - title: Careers
     url: /about/careers/
   - title: Funding
     url: /about/funding/
 
-# Our accounts elsewhere, as icons (Contact page). icon: a file in
+# Our accounts elsewhere, as icons (the footer and the Contact page). icon: a file in
 # assets/icons/; label: what a screen reader hears.
 social:
   - label: GitHub
