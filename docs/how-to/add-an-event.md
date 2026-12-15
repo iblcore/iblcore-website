@@ -63,21 +63,21 @@ the wrong place and mark it Upcoming or Past wrongly.
    date anyway:
 
    ```yaml
-   - id: bwm-analysis-workshop-2027
-     title: Analysing the Brain-wide Map data
+   - id: bwm-analysis-workshop-2027-03
+     title: Analyzing the Brain-wide Map data
      date: 2027-03-15
      end: 2027-03-17
      location: Geneva, Switzerland
      format: in-person
      type: workshop
-     description: A three-day hands-on workshop on loading and analysing the Brain-wide Map data with ONE, for students and postdocs new to the dataset.
+     description: A three-day hands-on workshop on loading and analyzing the Brain-wide Map data with ONE, for students and postdocs new to the dataset.
      url: https://example.org/bwm-workshop-2027
      project: /research/projects/brainwide-map
    ```
 
    | Field | Value |
    | --- | --- |
-   | `id` | A short, unique name, lower case with hyphens, usually with the year (`pre-cosyne-brainhack`, `bwm-analysis-workshop-2027`). Never changed later |
+   | `id` | A short, unique name, lower case with hyphens, ending with the year and month of its first day (`bwm-analysis-workshop-2027-03`), so next year's edition has its own. Never changed later |
    | `title` | The event's name. Put it in quotes if it contains a colon |
    | `date` | The first day, `YYYY-MM-DD` |
    | `end` | Only if it lasts more than one day: the last day, `YYYY-MM-DD`. Leave it out for a one-day event |

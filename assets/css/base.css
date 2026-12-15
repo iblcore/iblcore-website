@@ -151,6 +151,33 @@ p {
   margin-top: var(--space-4);
 }
 
+/* Under a header, running text (a paragraph, a plain list, the task's
+   text and picture) follows closely; anything else, a component with
+   blocks of its own (cards, people, columns, links, citations, buttons),
+   gets more room, or it looks cramped. A new component is covered without
+   naming it here. */
+.prose > .subsection-header + :not(p:not([class]), ul:not([class]), ol:not([class]), .task) {
+  margin-top: var(--space-7);
+}
+
+/* A picture or video written straight after a ## heading sits beside
+   that subsection's text, on the right from 700px (two fifths, as the
+   task on a dataset page), and above it on phones. Anywhere else a
+   figure is full width. */
+@media (min-width: 700px) {
+  /* figure.figure: to outweigh the 32px under a header above, so its
+     top is level with the text beside it (space-4 under the heading) */
+  .prose > .subsection-header + figure.figure {
+    float: right;
+    width: 40%;
+    margin: var(--space-4) 0 var(--space-4) var(--space-7);
+  }
+
+  .prose > .subsection-header {
+    clear: both;
+  }
+}
+
 /* A picture at the top of the text belongs to the first subsection, so no
    line between them (the illustration on a partner project page) */
 .prose > .figure:first-child + .subsection-header {

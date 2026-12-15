@@ -3,7 +3,8 @@
 
    Top to bottom: the page header, then one section with two subsections,
    their headers (label, title) from front matter: the policies in
-   data/policies.yaml, a card each that downloads the file; and the
+   data/policies.yaml, a card each that opens the file, marked as a
+   download (download icon, "Download PDF"); and the
    Scientific Advisory Board, the sab group of data/people.yaml, each a box
    linking to their page. Then the band above the footer (cta). */ -}}
 {{ define "content" }}
@@ -11,12 +12,12 @@
   {{ partial "components/subsection-header.html" . }}
   {{- $cards := slice }}
   {{- range hugo.Data.policies }}
-    {{- /* Format, version and date, on one line: "PDF, version 2.1, 1 October 2026" */}}
+    {{- /* Format, version and date, on one line: "Download PDF, version 2.1, 1 October 2026" */}}
     {{- $details := slice }}
-    {{- with .format }}{{ $details = $details | append . }}{{ end }}
+    {{- with .format }}{{ $details = $details | append (printf "Download %s" .) }}{{ end }}
     {{- with .version }}{{ $details = $details | append (printf "version %s" .) }}{{ end }}
     {{- with .date }}{{ $details = $details | append (time.Format "2 January 2006" .) }}{{ end }}
-    {{- $cards = $cards | append (dict "url" .url "icon" "document" "title" .title
+    {{- $cards = $cards | append (dict "url" .url "icon" "download" "title" .title
           "subtitle" (delimit $details ", ") "description" .description) }}
   {{- end }}
   {{ partial "components/card-list.html" (dict "cards" $cards "wide" true) }}

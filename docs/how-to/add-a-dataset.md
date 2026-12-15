@@ -32,7 +32,6 @@ the page's own text.
 | Where to get it | A link per route: ONE, DANDI, the Data Explorer… |
 | What it contains | The kinds of data, to match against `data/dataset_contents.yaml` |
 | Its papers | DOIs |
-| Release date | Optional |
 | Text | Two or three sections: why it was collected and what was found, what was particular about the experiment |
 
 ## Steps
@@ -44,8 +43,7 @@ the page's own text.
    `<name>` is lower case with hyphens (`ephys-autism`); it becomes the
    address. The new file is full of comments: each field says what it is
    for. Fill it in top to bottom (step 3). When it is done, delete the
-   archetype's comments and every field left empty (`tools: []`,
-   `release_date: ""`…), as the existing dataset pages do; keep a comment
+   archetype's comments and every field left empty (`tools: []`…), as the existing dataset pages do; keep a comment
    only where it says something about this dataset (a `# PLACEHOLDER`).
 
 2. **Add the card picture** as `assets/img/datasets/<name>.png` (or
@@ -64,8 +62,7 @@ the page's own text.
    | `project` | The project's site path: `/research/projects/autism`. Its page lists this dataset under Outputs by itself. A new project: [add-a-research-project.md](add-a-research-project.md) |
    | `modality` | Ids from `modality` in `data/tags.yaml`; they are the card's tags and the catalogue's filter |
    | `task` | An id from `data/tasks.yaml`, or leave it out and describe the task in the text |
-   | `tools` | Site paths of tools used on the data that have a page here: `[/resources/tools/spike-sorting]`. They lead the Related box, and each tool lists this page under Used in. A tool with no page (suite2p) is named in the text instead, where it matters; there is no field for it. A new tool page: [add-a-tool.md](add-a-tool.md) |
-   | `release_date` | `YYYY-MM-DD`, optional: when the data was first made public, by any route. A later upload elsewhere (now on DANDI too) does not change it |
+   | `tools` | Site paths of tools used on the data that have a page here: `[/resources/tools/iblsorter]`. They lead the Related box, and each tool lists this page under Used in. A tool with no page (suite2p) is named in the text instead, where it matters; there is no field for it. A new tool page: [add-a-tool.md](add-a-tool.md) |
    | `access` | Route id from `access` in `data/tags.yaml`, then its link: `one: https://…`. An empty link shows "Coming soon" |
    | `contents` | Ids from `data/dataset_contents.yaml`, grouped on the page by modality |
    | `papers` | DOIs. Each must be in `data/papers.json` (step 5) |
@@ -90,7 +87,9 @@ the page's own text.
 
    A picture on a line of its own becomes a figure with a caption; the
    bracketed text is its alt text (what it shows, for someone who cannot
-   see it), the quoted text its caption:
+   see it), the quoted text its caption. Written straight after a `##`
+   heading, it sits beside that section's text, on the right (above it on
+   phones); anywhere else it is full width:
 
    ```markdown
    ![Probe tracks through a mouse brain](img/datasets/ephys-autism-probes.png "Every insertion in the dataset.")

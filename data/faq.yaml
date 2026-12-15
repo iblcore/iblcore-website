@@ -10,12 +10,12 @@
 - id: who-can-apply
   group: applying
   question: "Who can apply to work with the IBL Core?"
-  answer: "We welcome applications from neuroscience researchers and teams who would benefit from collaboration with the IBL Core. Projects can involve new data collection, existing datasets, or reuse of data from the IBL repository."
+  answer: "We welcome applications from neuroscience researchers and teams who would benefit from collaboration with the IBL Core. Projects can involve new data collection, existing datasets or reuse of data from the IBL repository."
 
 - id: kinds-of-project
   group: applying
   question: "What kind of projects are you looking for?"
-  answer: "We support projects that align with our expertise in data infrastructure, analysis pipelines, and scalable neuroscience workflows. We are particularly interested in collaborations where our engineering capabilities can enable new or more efficient scientific approaches."
+  answer: "We support projects that align with our expertise in data infrastructure, analysis pipelines and scalable neuroscience workflows. We are particularly interested in collaborations where our engineering capabilities can enable new or more efficient scientific approaches."
 
 - id: human-data
   group: applying
@@ -24,18 +24,18 @@
 
 - id: next-round
   group: applying
-  question: "When is the next round of application?"
-  answer: "We will likely open a new round of calls in March 2027. The whole process of selecting new partners takes 5 months."
+  question: "When is the next round of applications?"
+  answer: "We will likely open a new round of calls in March 2027. The whole process of selecting new partners takes around five months."
 
 - id: what-to-expect
   group: support
   question: "What should I expect if my project is selected?"
-  answer: "Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines, and milestones. The collaboration is guided by transparency, mutual respect, and shared scientific goals."
+  answer: "Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines and milestones. The collaboration is guided by transparency, mutual respect and shared scientific goals."
 
 - id: level-of-support
   group: support
   question: "What level of support will I receive?"
-  answer: "Before starting, we agree on the level of support and division of work between teams. Resources are reviewed regularly, and support includes engineering expertise, data processing, and access to shared infrastructure."
+  answer: "Before starting, we agree on the level of support and division of work between teams. Resources are reviewed regularly, and support includes engineering expertise, data processing and access to shared infrastructure."
 
 - id: part-of-pipeline
   group: support
@@ -50,7 +50,7 @@
 - id: open-science
   group: data-and-open-science
   question: "How does open science affect my project?"
-  answer: "We follow an open science model. Project summaries may be publicly listed, and tools or data products developed with the IBL Core are shared with the community on an agreed timeline."
+  answer: "We follow an open-science model. Project summaries may be publicly listed, and tools or data products developed with the IBL Core are shared with the community on an agreed timeline."
 
 - id: sharing-tools
   group: data-and-open-science
@@ -65,7 +65,7 @@
 - id: ibl-as-author
   group: authorship-and-credit
   question: "Will the IBL be included as an author?"
-  answer: "This is to be discussed at the onset of the project, but generally yes, the IBL is included as a group author on outputs arising from the collaboration."
+  answer: "This is to be discussed at the start of the project, but generally yes, the IBL is included as a group author on outputs arising from the collaboration."
 
 - id: cost
   group: funding
@@ -80,9 +80,9 @@
 - id: what-makes-us-different
   group: working-with-us
   question: "What makes the IBL Core different?"
-  answer: "The IBL Core combines engineering, data, and neuroscience expertise to support collaborative, large-scale research. It is a worldwide initiative: we welcome projects from research teams anywhere, and apply experience from the IBL's Brain-wide Map and subsequent projects to a broad range of collaborations across neuroscience."
+  answer: "The IBL Core combines engineering, data and neuroscience expertise to support collaborative, large-scale research. It is a worldwide initiative: we welcome projects from research teams anywhere, and apply experience from the IBL's Brain-wide Map and subsequent projects to a broad range of collaborations across neuroscience."
 
 - id: relationship
   group: working-with-us
   question: "What kind of relationship should I expect?"
-  answer: "We see collaboration as a partnership. We work closely with research teams to co-develop solutions, share knowledge, and contribute to a broader open scientific community."
+  answer: "We see collaboration as a partnership. We work closely with research teams to co-develop solutions, share knowledge and contribute to a broader open scientific community."

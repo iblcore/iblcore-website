@@ -1,6 +1,6 @@
 ---
 title: Behavior
-description: The full training history of 170 mice learning one standardized decision-making task, recorded across 9 laboratories.
+description: The full training history of 170 mice learning the standardized IBL decision-making task, recorded across nine laboratories.
 weight: 3
 image:
   src: img/datasets/behavior.jpg
@@ -10,7 +10,6 @@ stats:
   - { value: "9", label: Laboratories }
   - { value: "4.2M", label: Trials }
 project: /research/projects/behavior
-release_date: 2021-05-20   # PLACEHOLDER: made up, to replace
 modality:
 - behavior
 task: ibl
@@ -31,13 +30,14 @@ papers:
 - 10.7554/eLife.63711
 citations:
 - behavior-registry
-citation_note: "The data is also listed in the AWS Open Data Registry as *IBL Behavioral Data on AWS*, managed by the International Brain Laboratory under CC BY 4.0; cite the registry entry as well if you reach the data that way."
+citation_note: "If you reach the data through the AWS Open Data Registry, cite the registry entry as well, with the date you accessed it in place of [date]."
+related: [/resources/datasets/brainwide-map]
 ---
 
 ## One task, run the same way in nine labs {label="The project"}
 
-Can a behavioral experiment give the same results in different laboratories? To find out, IBL standardized every part of a decision-making task for head-fixed mice, including the training protocol, hardware, software and procedures, and ran it in 9 labs. Every session was recorded from each mouse's first day of training, so the dataset captures not only expert performance but how each mouse learned.
+The [Behavior project](/research/projects/behavior) asked whether a decision-making task, standardized down to the hardware, gives the same results in every lab. This dataset is its full release: 6,488 sessions from 170 mice in nine laboratories. Every session was recorded from each mouse's first day of training, so it captures not only expert performance but how each mouse learned.
 
 ## Every session, from the first day of training {label="The experiment"}
 
-Behavior was recorded through the mouse's wheel movements, choices, response times and rewards. Each mouse was followed through every stage of training, from early sessions with high-contrast stimuli, through the full range of contrasts, to the biased blocks.
+Behavior was recorded through the mouse's wheel movements, choices, response times and rewards. Each mouse was followed through every stage of training: from early sessions with high-contrast stimuli, through the full range of contrasts, to the full task, where the stimulus appears more often on one side in blocks that switch without warning.

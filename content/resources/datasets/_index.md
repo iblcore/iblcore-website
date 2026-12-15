@@ -1,7 +1,7 @@
 ---
 title: Datasets
-description: Browse the datasets IBL Core has released, free to download and reuse.
-# A catalogue (layouts/catalogue.html). Wording from the mockup.
+description: Publicly available datasets from the IBL and its partners.
+# A catalogue (layouts/catalogue.html).
 layout: catalogue
 cards: dataset
 stacked: true

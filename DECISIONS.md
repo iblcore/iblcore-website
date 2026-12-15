@@ -6,6 +6,13 @@ The README says how the site works; this file says why it is that way.
 
 ## Settled
 
+- **US spelling throughout** (decided December 2026): organize,
+  behavior, color, center, in all text and tag names, except in names
+  and quotes ("Sainsbury Wellcome Centre"). This replaces the earlier
+  British rule; text still in British spelling is changed page by page.
+- **"the IBL Core" in running text** (decided December 2026), as "the
+  IBL"; "IBL Core" alone only as a name: titles, headings, the logo, or
+  where the name is introduced. Older text is changed page by page.
 - **One template per landing page** . Home, Research,
   Resources, Partners, About and News each have their own template,
   20 to 40 lines calling `page/section` for each part. One landing
@@ -52,18 +59,61 @@ The README says how the site works; this file says why it is that way.
   featured pages all go through `helpers/get-page` and
   `helpers/page-kind`; one tag's name is `helpers/tag-name`. A partial
   is added only when it removes real repetition or fixes something.
-- **Placeholders** (before the switch). Made-up values show how the boxes
-  look, each marked `# PLACEHOLDER` (`grep -rn PLACEHOLDER content data`):
-  every research project's start date, the completed projects' end
-  dates, every dataset's release date, and the lead researchers of
-  Autism and Aging, still to give. `just check-launch` fails on them;
+- **Placeholders** (before the switch). A made-up value that shows how a
+  box looks is marked `# PLACEHOLDER` (`grep -rn PLACEHOLDER content data`);
+  none is left in content or data. `just check-launch` fails on them;
   CI should run it before launch.
+- **Spacing under a header** (base.css). Running text (a paragraph, a
+  plain list, the task) sits 16px under its header; any component with
+  blocks of its own (cards, people, funders, columns, links, citations,
+  buttons) sits 32px under it, without being named, so a new one is
+  covered. Lists (link lists, Overview rows) keep space and lines between
+  their items only, never above the first or below the last.
+- **A project's papers are Outputs too** (2026-12-15): Outputs lists
+  them first, linked to the article, and How to cite keeps their
+  references. One says what came out, the other how to credit it.
+- **A figure beside its text** (2026-12-15): a picture or video written
+  straight after a `##` heading floats right, two fifths wide, beside
+  that section's text (base.css), as the task does on dataset pages.
+  Anywhere else a figure is full width.
+- **No dates on research projects** (2026-12-15): Started and Completed
+  show only on partner projects and affiliates; the research projects'
+  made-up dates were removed. **Cohort is shown as "Call"**, its value the
+  quarter ("Q2 2026"); the field and tag ids stay `cohort`, `cohort-1`.
+- **Dated ids.** A news item, an event and a job opening end their id
+  with a year and month (`swc-summer-course-2026-08`,
+  `research-program-manager-2027-01`), so a later item, next year's
+  edition or a new call for the same role has its own. Pages and lasting
+  things (datasets, tools, projects, people, funders, tags) do not.
 
 ## Page by page
 
 Wording marked "still to agree" is the mockup's, used as it is until
 agreed.
 
+- **About landing.** The team shows every staff member and PI with a
+  photo, in two labelled rows (`groups: [staff, pi]`), photos only, not a
+  first few. Strategic priorities shows the three priority groups (what
+  we study, how we work, what we value), not the three themes the home
+  page already shows; each group's one-line summary is its `description`
+  in `priority-group` (`data/tags.yaml`), a block that took none before.
+  **To look into later:** whether a group's text belongs in
+  `tags.yaml` at all. The whole strategy could live in
+  `data/priorities.yaml`, items nested under their groups, but the data
+  check only finds ids at the top level of a file (the home page picks
+  themes by id), so it needs a check feature, and the FAQ (`faq-group`)
+  should then change the same way to stay alike.
+- **Home.** Wording agreed in December 2026, reworked from the mockup's:
+  What we do links to /resources/ ("Explore our resources") and its four
+  card texts are kept to two lines each so the cards line up; the news
+  section is "What's new"; the funders line says "these organizations".
+  The 2025 and 2026 milestones were rewritten and confirmed (the end of
+  IBL's first phase, then the move to IBL Core). The hero shows a copy of
+  the Brain-wide Map picture cropped close to the brain
+  (`images/brainwide-map-insertions-hero.jpg`), capped at 35rem wide;
+  the uncropped picture stays for link previews and its thumbnail. The
+  crop is only 573px wide, so a larger export would be sharper on
+  high-resolution screens.
 - **Breathing from video's labs.** Neither has a website link: the old
   data only had a faculty home page and an article for the Sleep
   Neurobiology Research Group, and nothing for Joaquin Gonzalez's group at
@@ -82,6 +132,9 @@ agreed.
   decisions does not list Andreas Lüthi, whom the old title names.
 - **Affiliate text to write.** Each affiliate page has two placeholder
   sections ("To write"): The project, and With the IBL Core.
+  To look into in the Partners pass: list affiliates in the Research
+  projects catalogue too (`include:`), once each card line describes its
+  project rather than the lab.
 - **Partners landing.** Wording from the mockup, still to agree. Its four
   questions are the FAQ's (the mockup had shorter answers).
 - **How to apply and FAQ.** Both pages' text is the mockups', which is
@@ -112,13 +165,14 @@ agreed.
   Tools catalogue, not the mockup's pink task label.
 - **Research.** Wording from the mockup, still to agree, and the new
   headings over the old project text. Four projects need their text
-  written (Reproducible Ephys, Behavior, Autism, Aging). No research
-  project has its start or completion date yet, and Autism and Aging
-  (personal projects) need their lead researchers' names. The mockup also
+  written (Behavior, Autism, Aging; Reproducible Ephys drafted from its
+  paper's abstract). Autism and Aging (researcher-led projects) need their lead researchers' names. The mockup also
   has a second type "IBL 1.0" on
   Brain-wide Map, Reproducible Ephys and Behavior (a project has one type
-  here; IBL 1.0 could be a tag of its own). Partner projects have no card
-  picture (their picture is in their text). Modalities "Two-photon
+  here; IBL 1.0 could be a tag of its own). Partner projects may have a card
+  picture (`image:`, as research projects do; agreed 2026-12-15, so the
+  Research landing can feature one): Flexible foraging uses the
+  illustration that is also in its text. Modalities "Two-photon
   imaging" and "Fiber photometry" are new (US spelling, like Behavior).
   IBL BrainWideBench came from the old benchmark page: its suite pictures
   and its own "Submit your model" band were left out, and its lead
@@ -153,30 +207,40 @@ agreed.
   - Used in: only Spike sorting has it (from the mockup's list, now
     written as `tools:` on those four pages).
   - No tool lists a paper of its own yet.
-  - The mockup's Brainbox and Ephys atlas are not tools here: Brainbox
-    was dropped and Ephys atlas is a research project. The Resources
+  - The mockup's Brainbox and Ephys Atlas are not tools here: Brainbox
+    was dropped and Ephys Atlas is a research project. The Resources
     landing shows three tools, not the mockup's four. No tool is about
     Imaging yet, so that chip does not show.
 - **About.** The landing and its seven pages are built from the mockups
   (AboutLandingSections, TeamCatalogue and the Info* boards), their
-  wording word for word, still to agree. The 2026 milestone is marked
-  "[TO CONFIRM]" in the mockup and shows that way (home page too). The
+  wording word for word, still to agree. The milestones are shared with
+  the home page, where they were rewritten and confirmed (see Home). The
   team (`data/people.yaml`) is the old site's: roles and places only for
-  two staff; photos are cropped by Hugo around the face, not by the old
-  crop positions. The landing shows photos only, without the mockup's
-  names, the first 6 staff and all 6 PIs (`staff: 6`), not the mockup's
-  16 staff; it leaves out the mockup's line on the PIs and SAB, and its
-  link reads "Meet the full team". Where the pages differ from the
+  one staff member (to collect); photos are cropped by Hugo around the
+  face, not by the old crop positions, and shown in black and white
+  (CSS), whatever the photo. The landing shows photos only, without the
+  mockup's names (see About landing); it leaves out the mockup's line on
+  the PIs and SAB, and its link reads "Meet the full team". Where the pages differ from the
   mockups:
   - The breadcrumb says "About IBL Core" (the landing's title), not
     "About".
-  - Team: the search says "Search people", not "Search by name". An SAB
-    member's institution is the old site's full one (as on Governance),
-    not the Team board's shorter one ("MIT and McGovern Institute").
-  - Governance: the policy is a card like any other, its format, version
-    and date under the title, with no download arrow.
+  - Team: the search says "Search people", not "Search by name". PIs
+    and SAB members show their institution, shortened ("MIT", not the
+    old site's "MIT Department of Brain and Cognitive Sciences; McGovern
+    Institute"), with no role line: their tag names the group. The PI
+    group is "Principal investigator" (was "PI board"), singular as it tags one person. Former members
+    are an `alumni` group, in a section of their own below the filter
+    (Gaëlle Chapuis, December 2026), not on the About landing.
+  - Governance: the policy is a card like any other, with a download icon
+    and "Download PDF", its version and date under the title. It opens
+    the PDF in the browser rather than forcing a download.
   - Careers: roles (`data/roles.yaml`) are cards with "Apply by" under
-    the title; there are none, so it shows the mockup's empty card.
+    the title; with none, the mockup's empty card shows. A role's full
+    advert is a text page under `content/about/careers/` (Careers became
+    a folder for it), which the card links to: an exception, agreed on
+    2026-12-15, to "things that come in numbers are never pages", because
+    an advert is long, shared and found through search, which a PDF or
+    a card does badly. The page goes when the role closes.
   - Bands: "Collaborate with us" (Strategic priorities) goes to
     /partners/, as on project pages.
 - **Dataset cards on the Resources landing.** They drop their tags and
@@ -217,7 +281,7 @@ agreed.
   news cards here show only their picture, label and title (no date,
   text or tags), unlike the mockup, which has the date beside the label
   and a short text. On the home page the news and paper cards are text
-  only: news shows its label and title, a paper its usual text, and
+  only: news shows its label, title and description, a paper its usual text, and
   neither has a picture or date block. The event cards are the
   catalogue's own, so they keep their full text where the mockup has
   shorter ones, and drop their tags, as in the mockup (as the dataset

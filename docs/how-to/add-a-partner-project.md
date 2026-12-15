@@ -6,7 +6,7 @@ as research projects. Only the folder and `project_type` differ:
 
 | It is | File | `project_type` |
 | --- | --- | --- |
-| A partner project: an outside group on a defined project with sustained support from the Core, selected in an application round | `content/partners/projects/<name>.md` | `partner` |
+| A partner project: an outside group on a defined project with sustained support from the IBL Core, selected in an application round | `content/partners/projects/<name>.md` | `partner` |
 | An affiliate: a group with light-touch guidance and access to the IBL community | `content/partners/affiliates/<name>.md` | `affiliate` |
 
 If the request does not say which, ask. Front matter holds the facts
@@ -29,7 +29,7 @@ the page: each is an id in `data/people.yaml`
   over each when there are several; the leads' photos, larger, each with
   a role line; the other members' photos and names; the summary; the
   links.
-- Overview: Status, Project type, Cohort (if set), Modality, then a row
+- Overview: Status, Project type, Call (`cohort`, if set), Modality, then a row
   per lead role across all the labs ("Lead PI", "Lead PIs", "Project
   lead", "Point of contact"), Started, and Completed (only when the
   status is `completed`). A row with no value is left out.
@@ -47,18 +47,19 @@ the page: each is an id in `data/people.yaml`
   - on the Partners landing page (`/partners/`), as a card without the
     description and tags;
   - in the Research projects catalogue (`/research/projects/`), after
-    the research projects, labelled "Partner project", with its
-    modality tags, and the picture of a dataset whose `project:` names
-    it, if there is one (partner projects have no card picture of their
-    own).
+    the research projects, labeled "Partner project", with its
+    status and modality tags and its card picture: `image: { src: img/partners/<file> }`
+    in its front matter (Flexible foraging has one), or else the picture
+    of a dataset whose `project:` names it. Without either, the card has
+    no picture.
 - On the Research landing page (`/research/`) only if its path is in
   `projects.featured` in `content/research/_index.md`. The case study
   (`/partners/case-study/`) is about one partner project, named in its
   front matter (`project:`); today Flexible foraging.
 - On the Publications page, "See project" under each of its papers; on
   each tool's page in `tools:`, a link under Used in.
-- Its Outputs list every dataset and tool whose `project:` names it,
-  and every event in `data/events.yaml` whose `project:` does.
+- Its Outputs list its papers (`papers:`), then every dataset and tool
+  whose `project:` names it, and every event in `data/events.yaml` whose `project:` does.
 - The lab's coordinates (`latitude`, `longitude`) are required, but no
   page shows a map yet: they are kept for one.
 
@@ -69,14 +70,14 @@ the page: each is an id in `data/people.yaml`
 | Partner project or affiliate | Decides the folder |
 | Title and one-sentence description | The title names the project; for an affiliate, often the lab ("Hantman Lab") or the person |
 | A card title | Only for a collaboration of several labs, when the page title is not what the card should say ("Gonzalez-Cavelli collaboration") |
-| Status, and when it started | Ongoing or completed; a date, shown as month and year |
-| Cohort | The application round ("Cohort 1"). Optional: affiliates usually have none |
+| Status | Ongoing or completed; when completed, the date, shown as month and year |
+| Call | The call (application round) it was selected in ("Q2 2026"), stored as `cohort`. Optional: affiliates usually have none |
 | What is recorded | Modalities: Neuropixels, video, behaviour… |
 | Each lab | Name, institution, city and country (one or several places), one or two sentences on what it studies, its links ("Lab website") |
 | Each lab's people | Full names, photos, who leads, and each lead's role: Lead PI (the usual), Project lead or Point of contact |
 | Tools it uses | Only tools with a page under `/resources/tools/` |
 | Its papers | DOIs |
-| Text | Two sections. Partner: the question, and what the Core is doing. Affiliate: the project, and how it works with the Core |
+| Text | Two sections. Partner: the question, and what the IBL Core is doing. Affiliate: the project, and how it works with the IBL Core |
 | A picture | Optional, in the text |
 
 ## Steps
@@ -94,8 +95,7 @@ the page: each is an id in `data/people.yaml`
    title in title case ("Whisker Touch"): change it to sentence case,
    except a name ("Hantman Lab"). For an affiliate, change
    `project_type: partner` to `project_type: affiliate`. The archetype's
-   `cohort: cohort-1` and `started: 2026-03-01` are examples: keep them
-   only if they are true. When it is done, delete the archetype's
+   `cohort: cohort-1` is an example: keep it only if it is true. When it is done, delete the archetype's
    comments and every field left empty (`card_title: ""`, `tools: []`,
    `lead_role: ""`…), as the existing pages do.
 
@@ -125,9 +125,8 @@ the page: each is an id in `data/people.yaml`
    status: ongoing
    project_type: partner
    cohort: cohort-1
-   started: 2027-03-01
    modality: [neuropixels, video]
-   tools: [/resources/tools/spike-sorting]
+   tools: [/resources/tools/iblsorter]
    labs:
      - name: Moreau Lab
        institution: Institut de la Vision, Paris
@@ -150,8 +149,7 @@ the page: each is an id in `data/people.yaml`
    | `weight` | Order in its catalogue, lower first: the next number after the folder's existing pages' (today 7 for partner projects, 10 for affiliates), unless asked to place it elsewhere |
    | `status` | `ongoing` or `completed` (`status` in `data/tags.yaml`) |
    | `project_type` | `partner` in `partners/projects/`, `affiliate` in `partners/affiliates/`; the check refuses any other |
-   | `cohort` | Optional: an id from `cohort` in `data/tags.yaml` (`cohort-1`). Leave it out when there is none; Overview then has no Cohort row |
-   | `started` | `YYYY-MM-DD`, shown as month and year. Never guess: leave it out if no one says |
+   | `cohort` | Optional: an id from `cohort` in `data/tags.yaml` (`cohort-1`). Overview shows its name as "Call: Q2 2026". Leave it out when there is none; Overview then has no Call row |
    | `completed` | `YYYY-MM-DD`; shown only when `status` is `completed` |
    | `modality` | Ids from `modality` in `data/tags.yaml`. On a partner project they are its tags and filter in the Research projects catalogue; affiliates show them in Overview only |
    | `tools` | Site paths of the tools it uses. They lead the Related box, and each tool lists this page under Used in by itself |
@@ -195,7 +193,7 @@ the page: each is an id in `data/people.yaml`
 
 4. **Write the text** under the front matter. Each `##` heading starts
    a section, with its pink label in braces. The archetype suggests
-   "The question" and "What the Core is doing" (partner projects use
+   "The question" and "What the IBL Core is doing" (partner projects use
    these); affiliates use "The project" and "With the IBL Core". Other
    labels are fine if they fit better:
 
@@ -204,7 +202,7 @@ the page: each is an id in `data/people.yaml`
 
    What the project asks and how it goes about it, in two short paragraphs.
 
-   ## Pipelines for a new task {label="What the Core is doing"}
+   ## Pipelines for a new task {label="What the IBL Core is doing"}
 
    - Spike sorting and quality control for the lab's recordings.
    - A video pipeline for whisker tracking.
@@ -213,8 +211,9 @@ the page: each is an id in `data/people.yaml`
    A picture on a line of its own becomes a figure: the bracketed text
    is its alt text, the quoted text its caption. Put it under
    `assets/img/partners/`, named after the lab
-   (`assets/img/partners/moreau-project.webp`); a page usually opens
-   with it, before the first `##`:
+   (`assets/img/partners/moreau-project.webp`); write it straight
+   after the first `##` heading, so it sits beside that section's text,
+   on the right:
 
    ```markdown
    ![A mouse touches a pole with its whiskers while probes record from its brain.](img/partners/moreau-project.webp "Illustration from the Moreau Lab partner project.")
@@ -222,8 +221,8 @@ the page: each is an id in `data/people.yaml`
 
 5. **Bring in anything new the page names:**
    - **People:** step 2.
-   - **A new cohort** (a second application round): add
-     `{ id: cohort-2, name: Cohort 2 }` to `cohort` in `data/tags.yaml`,
+   - **A new call** (a second application round): add
+     `{ id: cohort-2, name: Q1 2027 }` (its quarter) to `cohort` in `data/tags.yaml`,
      only when the requester says the project is from that round.
    - **Its datasets, tools and events:** they are written on their own
      pages, with `project: /partners/projects/<name>`, and appear under
@@ -308,7 +307,7 @@ partner project its card on `/partners/` and in `/research/projects/`.
 - **The wrong folder for its type.** `project_type: affiliate` in
   `partners/projects/`, or the archetype's `partner` left on an
   affiliate: the check names the file.
-- **Leaving the archetype's example `cohort` or `started` date** on a
+- **Leaving the archetype's example `cohort`** on a
   page they are not true of. The check does not catch them.
 - **No lead in a lab.** Overview then has no lead row for it, and the
   card has no photo or names: mark who leads with `lead: true`.

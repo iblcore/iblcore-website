@@ -43,9 +43,12 @@
 }
 
 /* The picture is drawn on black: screen blending drops the black so the
-   picture sits straight on the navy */
+   picture sits straight on the navy. Capped and centered in its column, so
+   it does not outweigh the title on wide screens */
 .hero__image {
   width: 100%;
+  max-width: 35rem;
+  justify-self: center;
   mix-blend-mode: screen;
 }
 

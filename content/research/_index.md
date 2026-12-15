@@ -1,18 +1,18 @@
 ---
 title: Research
-description: Large collaborations, single-lab projects and partner projects, and the papers that came out of them.
-layout: landing   # layouts/research/landing.html. Wording from the mockup.
-# Projects shown, by their path, each labelled by its project type.
+description: The IBL Core supports a diverse portfolio of projects spanning its original scientific mission and new collaborative efforts.
+layout: landing   # layouts/research/landing.html
+# Projects shown, by their path, each labeled by its project type.
 projects:
   label: Projects
   title: Our projects
-  description: Large collaborations, single-lab projects and partner projects, each tagged by type and status.
+  description: Collaboration-wide, researcher-led and partner projects.
   link: { text: Browse all projects, url: /research/projects/ }
   featured: [/research/projects/brainwide-map, /research/projects/autism, /partners/projects/flexible-foraging]
 publications:
   label: Publications
   title: Latest papers
-  description: Our latest papers, newest first. Each links to the article.
+  description: Papers by the IBL and its members.
   link: { text: All publications, url: /research/publications/ }
   count: 4   # the newest papers in data/papers.json
 cta: build-on-this-work   # the band, from data/ctas.yaml

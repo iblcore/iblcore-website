@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: IBL's own projects and the partner projects we support, each tagged by type and status.
+description: The IBL's own projects and the partner projects we support.
 # A catalogue (layouts/catalogue.html) of research cards. Every project in
 # this folder uses layouts/project.html. The partner projects are listed
 # from their own folder (include), not copied.

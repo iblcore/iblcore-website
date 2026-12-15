@@ -1,6 +1,6 @@
 ---
 title: Partner projects
-description: Partner projects reflect collaborations developed through the IBL Core model, extending our tools and expertise to external groups.
+description: Partner labs working with the IBL Core on defined research projects.
 # A catalogue (layouts/catalogue.html) of project cards; every project in
 # the folder uses layouts/project.html.
 layout: catalogue

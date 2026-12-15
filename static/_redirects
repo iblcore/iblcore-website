@@ -30,8 +30,8 @@
 /projects/descriptions/partners-overview/ /partners/ 301
 /projects/descriptions/partner-category-overview /partners/projects/ 301
 /projects/descriptions/partner-category-overview/ /partners/projects/ 301
-/projects/descriptions/ibl-research/alignment-gui /resources/tools/alignment-gui/ 301
-/projects/descriptions/ibl-research/alignment-gui/ /resources/tools/alignment-gui/ 301
+/projects/descriptions/ibl-research/alignment-gui /resources/tools/ibl-alignment-gui/ 301
+/projects/descriptions/ibl-research/alignment-gui/ /resources/tools/ibl-alignment-gui/ 301
 /projects/descriptions/ibl-research/brainwide-map /research/projects/brainwide-map/ 301
 /projects/descriptions/ibl-research/brainwide-map/ /research/projects/brainwide-map/ 301
 /projects/descriptions/ibl-research/ephys-atlas /research/projects/ephys-atlas/ 301
@@ -42,8 +42,8 @@
 /projects/descriptions/ibl-research/mesoscope/ /research/projects/mesoscope/ 301
 /projects/descriptions/ibl-research/neuromodulator /research/projects/neuromodulators/ 301
 /projects/descriptions/ibl-research/neuromodulator/ /research/projects/neuromodulators/ 301
-/projects/descriptions/ibl-research/spike-sorting-pipeline /resources/tools/spike-sorting/ 301
-/projects/descriptions/ibl-research/spike-sorting-pipeline/ /resources/tools/spike-sorting/ 301
+/projects/descriptions/ibl-research/spike-sorting-pipeline /resources/tools/iblsorter/ 301
+/projects/descriptions/ibl-research/spike-sorting-pipeline/ /resources/tools/iblsorter/ 301
 /projects/descriptions/partner/cazettes /partners/projects/flexible-foraging/ 301
 /projects/descriptions/partner/cazettes/ /partners/projects/flexible-foraging/ 301
 /projects/descriptions/partner/gonzalez /partners/projects/breathing-from-video/ 301

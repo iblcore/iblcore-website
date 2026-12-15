@@ -59,8 +59,17 @@
 
 /* ---------- The list of links ----------
    <ul class="link-list">  navy text (Related box, a dataset's routes, Outputs)
-   Faint lines go between links, never above the first or below the last.
-   Each link goes in an <li>. */
+   Faint lines and space go between links, never above the first or below
+   the last: the space around the list is its container's. Each link goes
+   in an <li>. */
 .link-list > li + li {
   border-top: var(--border-width) solid var(--color-border-muted);
+}
+
+.link-list > li:first-child > .link {
+  padding-top: 0;
+}
+
+.link-list > li:last-child > .link {
+  padding-bottom: 0;
 }

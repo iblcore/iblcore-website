@@ -25,10 +25,6 @@
     {{- $rows = $rows | append (dict "label" "Task" "text" $task.name) }}
   {{- end }}
 
-  {{- with .Params.release_date }}
-    {{- $rows = $rows | append (dict "label" "Released" "text" (time.Format "January 2006" .)) }}
-  {{- end }}
-
   {{- $routes := slice }}
   {{- range hugo.Data.tags.access }}
     {{- if isset $.Params.access .id }}{{ $routes = $routes | append .name }}{{ end }}

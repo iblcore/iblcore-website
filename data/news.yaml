@@ -2,7 +2,8 @@
 # page. It links to an outside article or a page on this site, or to
 # nothing, so its text says it all. Newest first is worked out from date.
 #
-#   id           a short name for the item (required)
+#   id           a short name for the item, ending with the year and month
+#                of its date (required)
 #   title        (required)
 #   date         (required) YYYY-MM-DD
 #   type         (required) an id in data/tags.yaml (news-type)
@@ -17,26 +18,38 @@
 #                src (under assets/), and logo: true for a logo, shown
 #                whole with space around it rather than cropped
 
-- id: ibl-brainwidebench-live
+- id: hiring-research-program-manager-2026-12
+  title: "We are hiring a research program manager"
+  date: 2026-12-15
+  type: ibl
+  description: >-
+    The IBL Core is looking for a research program manager to keep its
+    distributed, multi-institution collaboration running well. The
+    full-time role can be based in New York, London or Lisbon, and
+    applications close on 15 January 2027.
+  url: /about/careers/research-program-manager-2027-01
+  image: { src: img/news/ibl-core.png, logo: true }
+
+- id: ibl-brainwidebench-live-2026-10
   title: "IBL BrainWideBench is live: bring your model, join the leaderboard"
   date: 2026-10-07
   type: ibl
   description: >-
-    A standardised benchmark for models pretrained on brain-wide neural
+    A standardized benchmark for models pretrained on brain-wide neural
     recordings, with three task suites and a public leaderboard open to any
     submission. As of 7 October, the leaderboard has 53 submissions,
     including runs of open-source models such as CEBRA.
   url: /research/projects/ibl-brainwidebench
   image: { src: img/news/ibl-brainwidebench.png, logo: true }
 
-- id: science-of-team-science
+- id: science-of-team-science-2026-06
   title: "The Science of Team Science: Lessons Learned from the International Brain Laboratory"
   date: 2026-06-16
   type: media
   from: Simons Foundation
   description: >-
-    The Simons Foundation explores what IBL has learned about governance,
-    scientific credit, engineering, standardisation and quality control in
+    The Simons Foundation explores what the IBL has learned about governance,
+    scientific credit, engineering, standardization and quality control in
     large collaborations.
   url: https://www.simonsfoundation.org/2026/06/16/the-science-of-team-science-lessons-learned-from-the-international-brain-laboratory/
   image: { src: img/news/simons-foundation.png, logo: true }

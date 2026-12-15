@@ -1,8 +1,9 @@
-# Events we run or co-organise: each is a card (Events catalogue, News and
+# Events we run or co-organize: each is a card (Events catalogue, News and
 # events landing), not a page, linking to the event's own site if it has
 # one. Newest first is worked out from date; Upcoming or Past from end.
 #
-#   id           a short name for the event (required)
+#   id           a short name for the event, ending with the year and month
+#                of its first day (required)
 #   title        (required)
 #   date         (required) the first day, YYYY-MM-DD
 #   end          the last day, if it lasts more than one
@@ -15,38 +16,57 @@
 #                (/partners/affiliates/acnei), which lists it under
 #                Outputs
 
-- id: acnei-neural-modelling
-  title: Neural Modelling Using the IBL Brain-Wide Map Dataset
+- id: cosyne-llm-agents-tutorial-2027-03
+  title: LLM Agents for Neural Data Analysis
+  date: 2027-03-11
+  location: Montréal, Canada
+  format: in-person
+  type: workshop
+  description: A COSYNE 2027 tutorial on analyzing open neuroscience data with LLM agents, including the IBL's Brain-wide Map, ending with a hands-on session in which participants direct an analysis agent on IBL data.
+  url: https://www.cosyne.org/tutorials
+
+- id: u-can-school-2027-01
+  title: Uruguayan Computational Neuroscience School (U-CAN)
+  date: 2027-01-25
+  end: 2027-01-30
+  location: Montevideo, Uruguay
+  format: in-person
+  type: course
+  description: A six-day school for advanced undergraduate and graduate students, analyzing large electrophysiology datasets with a focus on the IBL ecosystem.
+  url: https://sites.google.com/view/u-can-school-2027/main
+
+- id: acnei-neural-modeling-2026-11
+  title: ACNEI-IBL Neural Modelling Workshop
   date: 2026-11-23
   end: 2026-11-26
   location: Online
   format: online
   type: workshop
-  description: An intensive online workshop on behavioural, electrophysiological and brain-wide data analysis with IBL methods and tools.
+  description: An intensive online workshop on behavioral, electrophysiological and brain-wide data analysis with IBL methods and tools.
   url: https://www.acnei.org/programs/ibl
   project: /partners/affiliates/acnei
 
-- id: swc-summer-course
-  title: SWC summer course
+- id: swc-summer-course-2026-08
+  title: Open Software Summer School
   date: 2026-08-24
   end: 2026-08-28
   location: London, United Kingdom
   format: in-person
   type: course
-  description: Summer course at the Sainsbury Wellcome Centre.
+  description: The extracellular electrophysiology track of the Open Software Summer School, run by the Neuroinformatics Unit at the Sainsbury Wellcome Centre.
   url: https://neuroinformatics.dev/open-software-summer-school/2026/extracellular-electrophysiology.html#track-extracellular-ephys
 
-- id: neurodatarehack
+- id: neurodatarehack-2026-07
   title: NeuroDataReHack
   date: 2026-07-13
   end: 2026-07-17
-  location: Janelia Research Campus, United States
+  location: Ashburn, United States
   format: in-person
   type: hackathon
   description: New discoveries in neurophysiology through secondary analysis of open neuroscience datasets.
   url: https://nwb.org/events/hck26-2026-janelia-ndrh/
 
-- id: spikeinterface-hackathon
+- id: spikeinterface-hackathon-2026-07
   title: SpikeInterface hackathon
   date: 2026-07-06
   end: 2026-07-10
@@ -55,16 +75,17 @@
   type: hackathon
   description: New spike-sorting components, a better user experience and the long-term direction of SpikeInterface.
 
-- id: pre-fens-brainhack
-  title: Pre FENS Brainhack
+- id: pre-fens-brainhack-2026-07
+  title: Pre-FENS Brainhack
   date: 2026-07-05
   location: Barcelona, Spain
   format: in-person
   type: hackathon
   description: Reproducibility in systems neuroscience data analysis, working together on a shared electrophysiology dataset.
   url: https://pre-fens-brainhack.github.io/brainhack2026/posts/about/
+  project: /partners/affiliates/chini-lab
 
-- id: rse-romandie
+- id: rse-romandie-2026-06
   title: RSE Romandie
   date: 2026-06-02
   location: Lausanne, Switzerland
@@ -73,12 +94,13 @@
   description: Growing the research software engineering network in Switzerland and advocating for the RSE core model.
   url: https://rse.swiss/events/2026_06_02_rse_suisse_romand_meetup/
 
-- id: pre-cosyne-brainhack
-  title: Pre COSYNE Brainhack
+- id: pre-cosyne-brainhack-2026-03
+  title: Pre-COSYNE Brainhack
   date: 2026-03-10
   end: 2026-03-11
   location: Lisbon, Portugal
   format: in-person
   type: hackathon
-  description: A hackathon before the COSYNE meeting.
+  description: Two days of analysis on a shared electrophysiology dataset, as a pilot of the CON²PHYS study.
   url: https://pre-cosyne-brainhack.github.io/hackathon2026/posts/about/
+  project: /partners/affiliates/chini-lab

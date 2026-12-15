@@ -33,9 +33,14 @@ status: ongoing                 # id in data/tags.yaml (status)
 project_type: partner           # partner here, affiliate in partners/affiliates/
 cohort: cohort-1                # optional: id in data/tags.yaml (cohort), the
                                 # application round; an affiliate may have none
-started: 2026-03-01             # when it started, YYYY-MM-DD; shown as month and year
 completed:                      # when it was completed; shown once status is completed
 modality: []                    # ids in data/tags.yaml (modality)
+# Optional: the card's picture, under assets/img/partners/ (no alt
+# text: a card's picture is decoration). Shown on a partner project's
+# card; an affiliate's card has none, so leave it empty there. Without
+# one the card shows the picture of the project's dataset, if any.
+#   image: { src: img/partners/<name>.webp }
+image:
 # The tools it uses: site paths in /resources/tools/. Shown first in the
 # Related box, and each tool lists this page under its Used in.
 tools: []
@@ -91,6 +96,6 @@ related: []
 
 What the project asks and how it goes about it, in two short paragraphs.
 
-## Write a title {label="What the Core is doing"}
+## Write a title {label="What the IBL Core is doing"}
 
 - What IBL Core contributes, one item per line.

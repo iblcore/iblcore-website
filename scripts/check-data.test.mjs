@@ -128,7 +128,7 @@ test("a picture that is not there", () => {
 
 test("a link to a page that does not exist", () => {
   const errors = errorsAfter((root) => edit(root, "data/site_menu.yaml", "url: /partners/faq/", "url: /partners/questions/"));
-  assertOneError(errors, "data/site_menu.yaml: areas[1].pages[4].url", "not a page on this site");
+  assertOneError(errors, "data/site_menu.yaml: areas[1].pages[3].url", "not a page on this site");
 });
 
 test("an FAQ question in a group that does not exist", () => {
@@ -187,13 +187,13 @@ test("a link to the wrong kind of page", () => {
 
 test("a tool in related: (it goes in tools:)", () => {
   const errors = errorsAfter((root) => edit(root, "content/research/projects/ibl-brainwidebench.md",
-    "related: [/research/projects/brainwide-map]", "related: [/resources/tools/spike-sorting]"));
+    "related: [/research/projects/brainwide-map]", "related: [/resources/tools/iblsorter]"));
   assertOneError(errors, "ibl-brainwidebench.md: related[0]", "should be a page in /research/projects/, /partners/projects/, /partners/affiliates/, /resources/datasets/");
 });
 
 test("a tool in tools: that is not a tool", () => {
   const errors = errorsAfter((root) => edit(root, "content/resources/datasets/brainwide-map.md",
-    "tools: [/resources/tools/spike-sorting]", "tools: [/resources/datasets/behavior]"));
+    "tools: [/resources/tools/iblsorter]", "tools: [/resources/datasets/behavior]"));
   assertOneError(errors, "datasets/brainwide-map.md: tools[0]", "should be a page in /resources/tools/");
 });
 

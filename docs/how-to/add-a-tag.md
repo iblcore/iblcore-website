@@ -21,17 +21,17 @@ it**.
 | --- | --- | --- | --- |
 | `access` | the keys of a dataset's `access:` | Access the data on the dataset page (name and description, a link each); Overview, Access | Datasets: Access route |
 | `citation-type` | `type:` in `data/citations.yaml` | The small label above each citation in How to cite | none |
-| `cohort` | `cohort:` on a partner project or affiliate | Overview, Cohort | none |
+| `cohort` | `cohort:` on a partner project or affiliate | Overview, Call ("Q2 2026") | none |
 | `event-format` | `format:` in `data/events.yaml` | A tag on the event's card (Events page) | Events: Format |
 | `event-type` | `type:` in `data/events.yaml` | A tag on the event's card (Events page); the label of the event in its project's Outputs | Events: Type |
 | `faq-group` | `group:` in `data/faq.yaml` | The FAQ page's subsections: the name is the heading, the id its anchor (`/partners/faq/#applying`) | none |
 | `lead-role` | `lead_role:` of a lab member on a project page | Overview, one row per role ("Lead PI", or `plural` for several: "Lead PIs") | none |
 | `modality` | `modality:` on datasets and projects; `modality:` in `data/dataset_contents.yaml` | Tags on dataset cards (Datasets) and research cards (Research projects); Overview, Modality, on datasets and projects; the column headings of What's in the dataset | Datasets: Modality; Research projects: Modality |
 | `news-type` | `type:` in `data/news.yaml` | A tag on the news card (News page); the card's label when the item has no `from:` ("IBL news"), on the News page, News and events and the home page | News: Type |
-| `priority-group` | `group:` in `data/priorities.yaml` | The Strategic priorities page's subsections: `label` above, `name` as the title | none |
-| `project-type` | `project_type:` on projects | Overview, Project type; the label on research cards ("Platform project": Research projects, Research landing); the label of a project in Related boxes and a tool's Used in | Research projects: Project type |
+| `priority-group` | `group:` in `data/priorities.yaml`; `priorities.groups` on the About page | The Strategic priorities page's subsections: `label` above, `name` as the title; the About page's numbered list: `label` and `description` | none |
+| `project-type` | `project_type:` on projects | Overview, Project type; the label on research cards ("Collaboration-wide project": Research projects, Research landing); the label of a project in Related boxes and a tool's Used in | Research projects: Project type |
 | `region` | `region:` in each of a lab's `locations` | Tags on partner and affiliate cards | Partner projects and Affiliates: Region |
-| `status` | `status:` on projects | Overview, Status | Research projects: Status |
+| `status` | `status:` on projects | Overview, Status; the first tag on research cards (Research projects) | Research projects: Status |
 | `team-group` | `group:` in `data/people.yaml` | The Team page: a tag on each person, and the role line of anyone without a `role` | Team: Group |
 | `tool-category` | `tool_category:` on tools | Tags on tool cards (Tools, Resources landing); Overview, Category | Tools: Category |
 | `tool-status` | `tool_status:` on tools | The label above the tool card's title; Overview, Status | none |
@@ -82,20 +82,22 @@ end. Moving a value changes nothing but this order.
 
 | Block | Extra key | Meaning |
 | --- | --- | --- |
-| `team-group` | `role` (optional) | The role line of anyone in the group without a `role` of their own ("Principal investigator") |
+| `team-group` | `plural` (optional) | The group's name over several people, when `name` is singular: the label above its faces on the About page ("Principal investigators") |
+| `team-group` | `role` (optional) | The role line of anyone in the group without a `role` of their own; none has one today |
 | `lead-role` | `plural` (required) | The Overview label when a project has several leads with this role ("Points of contact") |
-| `priority-group` | `label` (required) | The pink line above the group's title on Strategic priorities ("What we study") |
+| `priority-group` | `label` (required) | The pink line above the group's title on Strategic priorities ("What we study"), and the item's title on the About page |
+| `priority-group` | `description` (required) | One sentence summing up the group, shown under its label on the About page |
 
-These three blocks take no `description`: the check refuses it. Every
-other block takes `id`, `name` and an optional `description`, nothing
-more.
+`team-group` and `lead-role` take no `description`: the check refuses
+it. `priority-group` requires one. Every other block takes `id`, `name`
+and an optional `description`, nothing more.
 
 ## What to ask for
 
 | Needed | Notes |
 | --- | --- |
 | Which block | Usually clear from the request ("tag this dataset as calcium imaging" is `modality`). If it could be two, ask |
-| The name | As readers should see it, sentence case. Existing names in US spelling ("Behavior") stay unless the requester asks |
+| The name | As readers should see it, sentence case. US spelling, like the rest of the site ("Behavior") |
 | Where it goes among the others | For the order of chips; if they do not say, put it after the values it is most like |
 | The page or entry that uses it | A value nothing uses shows nowhere |
 
@@ -150,7 +152,7 @@ added it.
    | --- | --- |
    | `id` | Lower case with hyphens, from the name: `calcium-imaging`. Unique in its block. Never changed later |
    | `name` | Plain text. Put it in quotes if it has a comma, colon or `&`: `name: "DANDI & NWB"`. In the one-line form, a comma without quotes ends the value |
-   | `description` | Optional, one plain sentence. Not allowed in `team-group`, `lead-role`, `priority-group` |
+   | `description` | Optional, one plain sentence. Not allowed in `team-group` or `lead-role`; required in `priority-group` |
 
 2. **Use it** where it was asked for: the page's front matter or the
    data entry (the "Written in" column above).
@@ -195,8 +197,8 @@ that use the value (the tag, the label, Overview).
   imaging") without asking. It splits the filter in two.
 - **Expecting a new value to show** before anything uses it. A chip
   appears only when some card has the tag.
-- **A `description` in `team-group`, `lead-role` or `priority-group`.**
-  The check refuses it; those blocks have their own keys.
+- **A `description` in `team-group` or `lead-role`.** The check refuses
+  it; those blocks have their own keys.
 - **A name with a comma, unquoted, in the one-line form**
   (`{ id: x, name: Data, tools }`). Quote it.
 - **Making a new block** for a value that belongs in an existing one.

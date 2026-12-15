@@ -1,12 +1,14 @@
 /* Funder list: a logo, then the name and a sentence, straight on the
-   background with no box. The logos share one column and one height, so
-   the names line up. Logo above the text on phones, beside it from 700px.
+   background with no box. The logos share one column and are sized to
+   about the same area (components/funder-list), centered in it, so the
+   names line up and no logo outweighs another. Logo above the text on phones, beside it from 700px.
    Markup: partial components/funder-list. */
 .funder-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-9);
 }
+
 
 .funder-list__item {
   display: flex;
@@ -14,12 +16,17 @@
   gap: var(--space-3);
 }
 
+/* One column for every logo, the logo centered in it */
+.funder-list__media {
+  display: flex;
+  justify-content: center;
+  width: var(--logo-list-width);
+}
+
 .funder-list__logo {
   width: auto;
-  max-width: var(--logo-list-width);
-  height: var(--logo-list-height);
+  max-width: 100%;
   object-fit: contain;
-  object-position: left center;
 }
 
 .funder-list__text {
@@ -44,7 +51,7 @@
     gap: var(--space-6);
   }
 
-  .funder-list__logo {
-    flex: 0 0 var(--logo-list-width);
+  .funder-list__media {
+    flex: none;
   }
 }

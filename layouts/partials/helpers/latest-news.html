@@ -2,7 +2,7 @@
    (data/papers.json) together, newest first, as card options for
    components/card-list (the home page), all text, without a picture or
    date block: each news item as on the News page (helpers/news-card)
-   but with only its label and title, each paper as on the Publications
+   but with only its label, title and description, each paper as on the Publications
    page (helpers/latest-publications).
 
    {{ $cards := partial "helpers/latest-news.html" 2 }}
@@ -10,7 +10,7 @@
    Takes how many to return. */ -}}
 {{- $items := partial "helpers/latest-publications.html" . }}
 {{- range hugo.Data.news }}
-  {{- $items = $items | append (merge (partial "helpers/news-card.html" .) (dict "date" (time.AsTime .date) "subtitle" "" "description" "" "tags" slice)) }}
+  {{- $items = $items | append (merge (partial "helpers/news-card.html" .) (dict "date" (time.AsTime .date) "subtitle" "" "tags" slice)) }}
 {{- end }}
 {{- $cards := slice }}
 {{- range first . (sort $items "date" "desc") }}

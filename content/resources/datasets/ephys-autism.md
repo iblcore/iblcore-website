@@ -1,6 +1,6 @@
 ---
 title: Ephys Autism
-description: Neuropixels recordings and complete training histories from 3 genetic mouse models of autism and wild-type controls, all performing one standardized decision-making task.
+description: Neuropixels recordings and complete training histories from three genetic mouse models of autism and wild-type controls, all performing the standardized IBL decision-making task.
 weight: 6
 image:
   src: img/datasets/ephys-autism.png
@@ -10,7 +10,6 @@ stats:
   - { value: "4", label: Genotypes }
   - { value: "129,313", label: Units }
 project: /research/projects/autism
-release_date: 2025-12-01   # PLACEHOLDER: made up, to replace
 modality:
 - neuropixels
 - behavior
@@ -34,13 +33,14 @@ citations:
 - ephys-autism-data-release
 citation_note: "Cite the data release itself as well when you reach the data through ONE."
 # Related: pages worth reading next (site paths), at most 4
-tools: [/resources/tools/spike-sorting]
+tools: [/resources/tools/iblsorter]
+related: [/resources/datasets/brainwide-map]
 ---
 
 ## Shared changes across autism models {label="The project"}
 
-Many different genes are linked to autism. Do they lead to shared changes in how the brain processes information, or does each work differently? To study this, the Angelaki lab trained 3 genetic mouse models of autism and wild-type controls on the standardized IBL task, recording their behavior throughout learning and their neural activity with Neuropixels.
+The [Autism project](/research/projects/autism) asked whether mice carrying different autism-linked mutations share a common difference in how they update their expectations, and in the brain activity behind it. This dataset is its full release: 364 Neuropixels insertions in 62 mice, from wild-type controls and three autism models, with every mouse's complete training history.
 
 ## Three autism models and wild-type controls {label="The experiment"}
 
-Spiking activity was recorded with Neuropixels probes in wild-type mice and 3 autism models: Fmr1 (B6.129P2-Fmr1tm1Cgr/J; JAX 003025), Cntnap2 (B6.129(Cg)-Cntnap2tm2Pele/J; JAX 028635) and Shank3B (B6.129-Shank3tm2Gfng/J; JAX 017688). Three cameras filmed the mouse throughout each session, two capturing the face and one the body.
+Spiking activity was recorded with Neuropixels probes in wild-type mice and three autism models: Fmr1 (B6.129P2-Fmr1tm1Cgr/J; JAX 003025), Cntnap2 (B6.129(Cg)-Cntnap2tm2Pele/J; JAX 028635) and Shank3B (B6.129-Shank3tm2Gfng/J; JAX 017688). Before recording, every mouse completed 15 sessions of the full task, with no performance requirement, unlike the broader IBL dataset. Each mouse was recorded on up to four consecutive days, usually with two probes at once, for at most eight insertions through four craniotomies.

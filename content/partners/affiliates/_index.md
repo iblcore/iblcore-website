@@ -1,6 +1,6 @@
 ---
 title: Affiliates
-description: The IBL Core Affiliate Programme enables us to engage a broader community of scientists while maintaining a sustainable level of support.
+description: Research groups using IBL tools with lighter-touch support from the IBL Core.
 # A catalogue (layouts/catalogue.html) of project cards; each affiliate
 # uses layouts/project.html. An affiliate that should be a card
 # only, with no page of its own, sets build: { render: never }.

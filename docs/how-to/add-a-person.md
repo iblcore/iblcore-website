@@ -9,17 +9,18 @@ First work out which of these the person is:
 
 | The person is | Steps |
 | --- | --- |
-| IBL Core staff, a PI on the scientific board, or on the Scientific Advisory Board | 1, 2, 3 |
+| IBL Core staff, a PI on the scientific board, on the Scientific Advisory Board, or a former team member (alumni) | 1, 2, 3 |
 | Someone in a partner or affiliate lab | 1, 2, 4 |
 | Both (a PI who also leads a partner lab) | 1, 2, 3, 4: one entry, named in both places |
 
 ## What you get
 
 - **The team** (staff, PIs, Advisory Board) appear on the Team page
-  (`/about/team/`), in file order, by group. The first 6 staff with a
-  photo and every PI with one also appear as photos on the About page
-  (`/about/`). The Advisory Board also appears on Governance
-  (`/about/governance/`).
+  (`/about/team/`), in file order, by group. Every staff member and PI
+  with a photo also appears as a photo on the About page (`/about/`). The
+  Advisory Board also appears on Governance (`/about/governance/`).
+- **Alumni** (former team members) appear in their own section at the
+  bottom of the Team page, with the role they held, and nowhere else.
 - **Lab members** appear under their lab on the project page, with their
   photo and name only. A lead is on the first line, larger, with a role
   line under the name, and is named in the page's Overview (Lead PI, Project
@@ -31,10 +32,10 @@ First work out which of these the person is:
 | --- | --- |
 | Full name | As they write it, accents included (Diana Naglič) |
 | A photo | Head and shoulders. Optional, but a missing photo must be said |
-| Team: which group | Staff, PI board, or Advisory Board |
-| Team: job title and place | Optional for staff ("Executive Director", "Rockville, US") |
+| Team: which group | Staff, Principal investigator, Advisory Board, or Alumni |
+| Team: job title and place | Optional for staff and alumni ("Executive Director", "Rockville, United States"); for alumni, the role they held |
 | Lab member: their title on the project | Optional ("Postdoc"): the line under their name |
-| Advisory Board: institution and profile link | Both shown on Team and Governance; no title or place (their group gives the role line) |
+| PI or Advisory Board: institution | Their role line on Team (Governance too, for the Advisory Board); no title or place. The Advisory Board also has a profile link |
 | Lab member: which lab, and whether they lead it | A lead's role: Lead PI (the default), Project lead or Point of contact |
 
 ## Steps
@@ -48,20 +49,20 @@ The id is their name, lower case, hyphens for spaces, no accents:
 **Team member:** in the team part at the top, among their group. The
 file's order is the order on the Team page: staff and PIs are in order
 of surname (Black, Chapuis, Faulkner…), so put a new one in their place;
-the Advisory Board is not, so add a new member at the end of it. The About page shows only the first 6 staff with a photo, so
-a new name early in the alphabet pushes the sixth off it: say so in your
-hand-back.
+the Advisory Board is not, so add a new member at the end of it.
+Alumni have a part of their own, after the Advisory Board.
 
 ```yaml
 - id: jane-smith
   name: Jane Smith
-  role: Data Engineer          # optional; PIs and the Advisory Board get their group's role
-  location: Geneva, CH         # optional: city, two-letter country code
-  group: staff                 # staff, pi or sab (team-group in data/tags.yaml)
+  role: Data Engineer          # optional
+  location: Geneva, Switzerland   # optional: city, country in full
+  group: staff                 # staff, pi, sab or alumni (team-group in data/tags.yaml)
 ```
 
-An Advisory Board member also has `institution:` and `url:` (their
-profile page), and `group: sab`.
+A PI has `institution:` (UCL) in place of `role` and `location`, and
+`group: pi`. An Advisory Board member has `institution:` and `url:`
+(their profile page), and `group: sab`.
 
 **Lab member:** in the part headed "Partner and affiliate labs", under the
 comment naming their lab and page, one line each. A new lab gets a new
@@ -149,6 +150,8 @@ says Postdoc, and Overview names her as Project lead.
   case study changes too. Never pick a replacement yourself.
 - **Move someone between groups** (staff to PI): change `group` and move
   the entry to its place in the order.
+- **Someone leaves the team:** move their entry to the Alumni part and
+  set `group: alumni`. Keep `role` as the role they held.
 
 ## Check
 

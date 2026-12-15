@@ -2,18 +2,26 @@
 # newest first. A role stays until it is deleted, after apply_by too. With none, the page
 # says "No open positions right now".
 #
-#   id           a short name for the role (required)
+#   id           a short name for the role, ending with the year and month
+#                the call closes (required)
 #   team         pink line above the title (Engineering, Science)
 #   title, description  (required)
 #   tags         list of words (Full time, the place)
 #   apply_by     the closing date, YYYY-MM-DD (shown "Apply by 31 January 2027")
-#   url          the full advert
+#   url          the full advert: its text page under content/about/careers/
+#                (/about/careers/<id>), or an outside address or a PDF
 #
-# - id: research-software-engineer
+# - id: research-software-engineer-2027-01
 #   team: Engineering
 #   title: Research software engineer
 #   description: Build and maintain the pipelines and tools behind IBL data.
 #   tags: [Full time, Geneva]
 #   apply_by: 2027-01-31
 #   url: https://jobs.example.org/research-software-engineer
-[]
+
+- id: research-program-manager-2027-01
+  title: Research program manager
+  description: We are looking for an experienced program manager fluent in both neuroscience and software engineering, who enjoys making other people's work easier.
+  tags: [Full time, New York, London, Lisbon]
+  apply_by: 2027-01-15
+  url: /about/careers/research-program-manager-2027-01

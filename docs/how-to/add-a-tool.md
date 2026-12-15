@@ -23,10 +23,9 @@ tool's Used in lists them by itself.
     order;
   - Used in: the projects and datasets whose `tools:` names this tool;
   - How to cite: its `papers` and `citations`.
-- Overview: Category (`tool_category`), Status (`tool_status`, if it has
-  one), Works with (`works_with`, if set), Made by (its `project:`, a
+- Overview: Category (`tool_category`), Status (`tool_status`), Works with (`works_with`, if set), Made by (its `project:`, a
   link to the project).
-- Related: the pages in its `related:`, each labelled by its kind. Left
+- Related: the pages in its `related:`, each labeled by its kind. Left
   out when there are none.
 - A card in the Tools catalogue (`/resources/tools/`), in `weight`
   order: its status as the pink label (if it has one), title,
@@ -45,8 +44,8 @@ tool's Used in lists them by itself.
 | Needed | Notes |
 | --- | --- |
 | Name and one-sentence description | What the tool does, for whom |
-| Categories | One or more of `tool-category` in `data/tags.yaml`: Electrophysiology, Imaging, Video, Hardware, Data management, Compression, Analysis, Visualisation |
-| Status | Only if it is not a released IBL tool: In development, or Community tool. Most tools have none |
+| Categories | One or more of `tool-category` in `data/tags.yaml`: Electrophysiology, Imaging, Video, Hardware, Data management, Compression, Analysis, Visualization |
+| Status | Stable, In development or Community tool. Every tool has one; a released IBL tool is Stable |
 | Links | Documentation, code (GitHub), a tutorial: those it has |
 | The project that made it | A page under Research or Partners, if there is one |
 | What it works with | Optional, a few words ("Neuropixels recordings") |
@@ -103,7 +102,7 @@ tool's Used in lists them by itself.
    | `description` | One plain sentence, in quotes |
    | `weight` | Order in the catalogue, lower first: the next number after the existing tools' (look at their `weight:`), unless asked to place it elsewhere |
    | `tool_category` | One or more ids from `tool-category` in `data/tags.yaml`: the card's tags, Overview's Category and the catalogue's filter. Never leave it empty (see Common mistakes) |
-   | `tool_status` | Optional: `in-development` or `community` (`tool-status`). Leave it out for a released IBL tool |
+   | `tool_status` | `stable`, `in-development` or `community` (`tool-status`). Every tool has one; a released IBL tool is `stable` |
    | `project` | Optional: the site path of the project that made it (`/research/projects/behavior`). Overview shows it as Made by, and the project lists the tool under Outputs by itself |
    | `image` | Optional: step 2 |
    | `works_with` | Optional: a few words, shown in Overview |
@@ -127,7 +126,9 @@ tool's Used in lists them by itself.
    A picture on a line of its own becomes a figure with a caption; the
    bracketed text is its alt text (what it shows, for someone who cannot
    see it), the quoted text its caption. Pictures go under
-   `assets/img/tools/`:
+   `assets/img/tools/`. Written straight after a `##` heading, it sits
+   beside that section's text, on the right (above it on phones);
+   anywhere else it is full width:
 
    ```markdown
    ![Wheel position over one trial, with movement onsets marked](img/tools/wheel-tracker-trace.png "Movements found in one trial.")
@@ -153,7 +154,7 @@ tool's Used in lists them by itself.
 
 6. **Where it is used.** For each project or dataset that uses the tool,
    add the tool's site path to **that page's** `tools:`
-   (`tools: [/resources/tools/spike-sorting, /resources/tools/wheel-tracker]`).
+   (`tools: [/resources/tools/iblsorter, /resources/tools/wheel-tracker]`).
    The tool's Used in then lists the page, and the page shows the tool
    first in its Related box. Only projects and datasets have `tools:`.
    Change only the pages you were told use it; if you think another

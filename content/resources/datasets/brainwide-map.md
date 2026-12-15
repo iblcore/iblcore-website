@@ -1,6 +1,6 @@
 ---
 title: Brain-wide Map
-description: A brain-wide map of neural activity recorded while mice make decisions, collected by 12 laboratories running one standardized task.
+description: A brain-wide map of neural activity, recorded by 12 laboratories while mice perform the standardized IBL decision-making task.
 weight: 1
 image:
   src: img/datasets/brainwide-map.png
@@ -10,7 +10,6 @@ stats:
   - { value: "139", label: Subjects }
   - { value: "12", label: Laboratories }
 project: /research/projects/brainwide-map
-release_date: 2025-09-03   # PLACEHOLDER: made up, to replace
 modality:
 - neuropixels
 - behavior
@@ -34,17 +33,18 @@ papers:
 - 10.1038/s41586-025-09235-0
 citations:
 - brainwide-map-registry
-citation_note: "The dataset is also listed in the AWS Open Data Registry as *IBL Neuropixels Brainwide Map on AWS*, managed by the International Brain Laboratory under CC BY 4.0; cite the registry entry as well if you reach the data that way."
+citation_note: "If you reach the data through the AWS Open Data Registry, cite the registry entry as well, with the date you accessed it in place of [date]."
 # Related: pages worth reading next (site paths), at most 4
-tools: [/resources/tools/spike-sorting]
+tools: [/resources/tools/iblsorter]
+related: [/research/projects/ibl-brainwidebench, /resources/datasets/reproducible-ephys]
 ---
 
 ## Decision-making across the whole brain {label="The project"}
 
-The Brain-wide Map project aimed to study decision-making across the entire mouse brain. To achieve this, 12 laboratories followed shared protocols to record neural activity from 139 mice performing a single, standardized task. The resulting dataset covers 241 regions across 699 Neuropixels insertions and is openly available with standardized processing, ready for exploring how neural activity relates to perception, expectation, and action.
-
 ![A translucent three-dimensional mouse brain, its regions shaded by color, crossed by the tracks of hundreds of probe insertions.](images/brainwide-map-insertions.mp4 "Probe insertions from across the lab network, shown in a common anatomical reference frame.")
 
-## Probes on a grid across the brain {label="The experiment"}
+The [Brain-wide Map project](/research/projects/brainwide-map) studied decision-making across the entire mouse brain: 12 laboratories followed shared protocols to record from 139 mice performing one standardized task. This dataset is its full release: 699 Neuropixels insertions covering 241 brain regions. It comes with standardized processing, ready for exploring how neural activity relates to perception, expectation and action.
 
-Spiking activity was recorded with Neuropixels probes inserted at a grid of target locations, with each target sampled by multiple laboratories. Three cameras filmed the mouse throughout each session, two capturing the face and one the body.
+## The recording strategy {label="The experiment"}
+
+Spiking activity was recorded with Neuropixels probes targeted on a grid of insertions, spaced 500 µm apart, across a single hemisphere (the left). The grid was designed to cover the hemisphere evenly while favoring areas that share anatomical connections, which is why the cerebellum and medulla were sampled in the right hemisphere instead. Every site was recorded in at least two laboratories. A repeated site, targeted in many mice, tested how reproducible recordings are across mice and labs, and bilateral sites captured interactions between the two hemispheres.

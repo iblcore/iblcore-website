@@ -16,9 +16,8 @@ title: "{{ replace .File.ContentBaseName "-" " " | humanize }}"
 description: ""                  # one sentence: the header and the tool's card
 weight: 10                       # order in the Tools catalogue
 tool_category: []                # ids in data/tags.yaml (tool-category); also the catalogue's filter
-tool_status: ""                  # optional: an id in data/tags.yaml (tool-status)
-                                 # (in-development, community); none for a
-                                 # released IBL tool
+tool_status: ""                  # an id in data/tags.yaml (tool-status):
+                                 # stable, in-development or community
 # Optional: the project that made the tool, the site path of its page.
 # Overview shows it as Made by, and the project lists the tool under Outputs.
 project: ""

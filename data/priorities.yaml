@@ -22,13 +22,13 @@
   group: themes
   title: How the brain builds and uses internal models
   short: "How the brain represents uncertainty, anticipates what comes next and plans actions."
-  description: "This theme asks how the brain constructs models of the world to guide decisions, representing uncertainty, anticipating what comes next, weighing possible actions, and planning sequences of behavior. We combine decoding analyses with computational modelling to connect brain-wide measurements to these internal states."
+  description: "This theme asks how the brain constructs models of the world to guide decisions, representing uncertainty, anticipating what comes next, weighing possible actions, and planning sequences of behavior. We combine decoding analyses with computational modeling to connect brain-wide measurements to these internal states."
 
 - id: real-world-relevance
   group: themes
   title: Rigorous basic science with real-world relevance
   short: "Decision-making, motivation, flexibility, learning and affect, studied with an eye to their broader significance."
-  description: "We study fundamental questions about brain and behavior in rodents, decision-making, motivation, cognitive flexibility, learning, affect regulation, with an eye to their broader significance. IBL does not conduct human research, but we aim to establish circuit-level mechanisms with enough rigor and generalizability to inform human neuroscience."
+  description: "We study fundamental questions about brain and behavior in rodents, decision-making, motivation, cognitive flexibility, learning, affect regulation, with an eye to their broader significance. The IBL does not conduct human research, but we aim to establish circuit-level mechanisms with enough rigor and generalizability to inform human neuroscience."
 
 - id: ai-accelerated-science
   group: methods
@@ -38,7 +38,7 @@
 - id: longitudinal-recording
   group: methods
   title: Longitudinal and chronic recording
-  description: "We track neural and behavioral change across sessions, contexts, and significant portions of an animal's life, through chronic electrophysiology and imaging, cross-session neuron tracking, home-cage and freely-moving behavior, sleep and physiological monitoring, and alignment across timescales. Stable neural identity and shared reference measurements let us distinguish genuine biological change from drift in instrumentation or behavior."
+  description: "We track neural and behavioral change across sessions, contexts, and significant portions of an animal's life, through chronic electrophysiology and imaging, cross-session neuron tracking, home-cage and freely moving behavior, sleep and physiological monitoring, and alignment across timescales. Stable neural identity and shared reference measurements let us distinguish genuine biological change from drift in instrumentation or behavior."
 
 - id: behavioral-video
   group: methods
@@ -48,7 +48,7 @@
 - id: lasting-resources
   group: ethos
   title: Building resources that last
-  description: "Software, analytical methods, and datasets are scientific outputs in their own right, not by-products. We prioritise modularity, reliability, stable interfaces, tested workflows, and clear documentation so that resources remain usable well beyond their original context, and so that past analyses can be revisited as methods improve."
+  description: "Software, analytical methods, and datasets are scientific outputs in their own right, not by-products. We prioritize modularity, reliability, stable interfaces, tested workflows, and clear documentation so that resources remain usable well beyond their original context, and so that past analyses can be revisited as methods improve."
 
 - id: quality-control
   group: ethos
@@ -58,4 +58,4 @@
 - id: collaboration-at-scale
   group: ethos
   title: Collaboration at scale
-  description: "Multi-site collaboration is central to how IBL works, it's what makes our findings generalizable and lets us pool expertise, procedures, and quality standards across labs. It also lets us build tools and infrastructure that serve the broader neuroscience community, not just our own network. We're growing this collaborative model deliberately: deepening partnerships and building shared expertise in our current priority directions as the foundation for an expanding network in the years ahead."
+  description: "Multi-site collaboration is central to how the IBL works, it's what makes our findings generalizable and lets us pool expertise, procedures, and quality standards across labs. It also lets us build tools and infrastructure that serve the broader neuroscience community, not just our own network. We're growing this collaborative model deliberately: deepening partnerships and building shared expertise in our current priority directions as the foundation for an expanding network in the years ahead."

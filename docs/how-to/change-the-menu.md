@@ -10,7 +10,7 @@ parts:
 | `areas` | The five areas of the site (Resources, Partners, Research, News and events, About), each with its landing page and the pages in its drop-down |
 | `contact` | The Contact link |
 | `footer` | The other footer links |
-| `social` | Our accounts elsewhere (GitHub, YouTube, X, LinkedIn) |
+| `social` | Our accounts elsewhere (GitHub, YouTube, LinkedIn) |
 
 ## What you get
 

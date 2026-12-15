@@ -1,6 +1,6 @@
 {{- /* Returns the links for a detail page's Related box, for
    components/link-list: the tools it uses (tools:), then the projects and
-   datasets in its related:, each labelled by its kind (helpers/page-link). A page's
+   datasets in its related:, each labeled by its kind (helpers/page-link). A page's
    own papers are in How to cite (papers:). At most 4 in all; more are
    left out, with a warning. A page listed twice (in tools: and related:,
    or the page itself, or its project:, which Overview shows) is a
@@ -8,7 +8,7 @@
 
    {{ with partial "helpers/related.html" . }}...{{ end }}
 
-   Takes the page. A project is labelled by its type: "Platform project". */ -}}
+   Takes the page. A project is labeled by its type: "Collaboration-wide project". */ -}}
 {{- $page := . }}
 {{- /* The tools it uses first (tools:), then the pages in related: */}}
 {{- $paths := slice }}

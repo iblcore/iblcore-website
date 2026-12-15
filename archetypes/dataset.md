@@ -48,7 +48,6 @@ task: ibl
 # The tools it uses: site paths in /resources/tools/. Shown first in the
 # Related box, and each tool lists this page under its Used in.
 tools: []
-release_date: ""                         # optional, YYYY-MM-DD; shown as month and year
 
 # Where the data can be reached: route -> link, with the routes as ids from
 # data/tags.yaml (access). Also the catalogue's filter and the Access the

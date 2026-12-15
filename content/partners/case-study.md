@@ -1,17 +1,15 @@
 ---
 title: "Case study: Cazettes Lab"
-description: "Bringing a foraging study into the IBL ecosystem: how IBL Core helped a partner lab in Marseille turn a new decision-making experiment into data that others can reuse."
+description: "Bringing a foraging study into the IBL ecosystem: how the IBL Core helped a partner lab in Marseille turn a new decision-making experiment into data that others can reuse."
 weight: 3
+draft: true   # hidden for now; to bring it back, delete this line and restore its block on the Partners page and its menu entry
 layout: case-study   # layouts/partners/case-study.html. Wording from the mockup (CaseStudy).
 # The partner project this case study is about: the quote's person is
 # looked up there (name, photo, lab, institution).
 project: /partners/projects/flexible-foraging
-# A quote from someone on the project (person: an id in data/people.yaml, someone on the project page)
-quote:
-  label: In their words
-  title: What working with the Core was like
-  person: fanny-cazettes
-  text: "[Quote from Fanny Cazettes about working with IBL Core, to be collected.]"
+# Optional: a quote from someone on the project, once there is one:
+# quote: { label: In their words, title: What working with the IBL Core was like,
+#          person: fanny-cazettes, text: "..." }   (person: an id in data/people.yaml, someone on the project page)
 cta: could-your-lab-be-next   # the band, from data/ctas.yaml
 ---
 
@@ -29,10 +27,10 @@ Read more on the [Flexible foraging project page](/partners/projects/flexible-fo
 
 Answering the question means comparing neural activity across many animals and tasks. That needs large datasets that are processed the same way, checked for quality, and easy for others to reuse, which is hard for a single lab to build on its own.
 
-## Engineering support, step by step {label="What the Core did"}
+## Engineering support, step by step {label="What the IBL Core did"}
 
-- **Project starts (2026):** the lab and IBL Core agree scope, responsibilities and milestones. [DATE TO CONFIRM]
+- **Project starts (2026):** the lab and the IBL Core agree scope, responsibilities and milestones.
 - **Data formatting:** guidance on formatting the recordings so they fit the IBL data ecosystem.
 - **Pipelines and quality control:** automated processing for electrophysiology and video, with quality control at every stage.
-- **Linking behaviour and neural data:** behavioural data from the foraging task joined with the recordings.
+- **Linking behavior and neural data:** behavioral data from the foraging task joined with the recordings.
 - **Public release (next):** curated datasets and documentation prepared for release to the community.

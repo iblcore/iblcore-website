@@ -46,6 +46,9 @@ shown as a card or a row, never a page: news (`news.yaml`), events
 (`events.yaml`), people (`people.yaml`), papers (`papers.json`, generated),
 other citations, FAQ answers, funders, policies, job openings, milestones,
 tags. "Add a news page" means adding an entry to `data/news.yaml`.
+The one exception: a job opening too long for its card may have a text
+page for its full advert, under `content/about/careers/`
+(`docs/how-to/update-site-lists.md`, "Job openings").
 
 ## Rules that are never broken
 
@@ -88,10 +91,20 @@ tags. "Add a news page" means adding an entry to `data/news.yaml`.
 
 ## Writing
 
-- British spelling (organise, behaviour, colour, centre) in what you
-  write, except in names and quotes. Some existing text and tag names are
-  in US spelling ("Behavior"); leave them unless asked, as tag names are
-  also filter chips.
+- US spelling (organize, behavior, color, center) in what you write,
+  except in names and quotes ("Sainsbury Wellcome Centre"). Tag names are
+  also filter chips: rename one only as `docs/how-to/add-a-tag.md` says.
+- "the IBL Core" and "the IBL" in running text ("works with the IBL
+  Core"); "IBL Core" alone where it stands as a name: a title or heading
+  ("About IBL Core"), the logo, or introducing the name ("the
+  International Brain Laboratory Core (IBL Core)"). Never "the Core"
+  on its own, not even in a label ("What the IBL Core is doing").
+- Numbers under 10 in words, 10 and over in numerals ("three labs",
+  "12 labs"), except measurements (500 µm, 15°), ranges that end at 10
+  or more ("3 to 20 months") and millions ("5 million"). Stats strips
+  are numerals.
+- No comma before the last "and" or "or" of a list ("perception,
+  expectation and action"), unless the sentence is unclear without one.
 - Titles and headings in sentence case: "Open datasets", not "Open
   Datasets".
 - A page's or item's `description` is one plain sentence (two or three

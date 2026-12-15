@@ -1,8 +1,7 @@
 ---
 title: Tools
-description: Open-source software built for IBL recordings and ready for yours. Search by name or filter by category.
-# A catalogue (layouts/catalogue.html). Wording from the mockup
-# (ToolsCatalogue). Each tool page is drawn by
+description: Open-source tools developed and used by the IBL.
+# A catalogue (layouts/catalogue.html). Each tool page is drawn by
 # layouts/resources/tools/page.html; see archetypes/tool.md.
 layout: catalogue
 cards: tool

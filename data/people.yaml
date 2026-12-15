@@ -13,23 +13,17 @@
 #                around the face, so any shape works
 #   name         (required)
 #   photo        false when there is no photo (else leave it out)
-#   group        an id in data/tags.yaml (team-group): staff, pi or sab
-#                (the team only)
+#   group        an id in data/tags.yaml (team-group): staff, pi, sab or
+#                alumni (the team only)
 #   role         job title (optional; else the group's role, if it has
 #                one, in data/tags.yaml (team-group)). A project can give
 #                someone a role of their own on it
 #   location     city and country (optional)
-#   institution  where an SAB member works (optional)
+#   institution  where a PI or SAB member works (optional)
 #   url          an SAB member's profile page (optional)
 
 - id: christopher-black
   name: Christopher Black
-  group: staff
-
-- id: gaelle-chapuis
-  name: Gaelle Chapuis
-  role: Director of Operations and Outreach
-  location: Geneva, CH
   group: staff
 
 - id: mayo-faulkner
@@ -47,7 +41,7 @@
 - id: vani-pariyadath
   name: Vani Pariyadath
   role: Executive Director
-  location: Rockville, US
+  location: Rockville, United States
   group: staff
 
 - id: pranav-rai
@@ -92,26 +86,32 @@
 
 - id: anne-churchland
   name: Anne Churchland
+  institution: UCLA
   group: pi
 
 - id: tatiana-engel
   name: Tatiana Engel
+  institution: Princeton University
   group: pi
 
 - id: kenneth-harris
   name: Kenneth Harris
+  institution: UCL
   group: pi
 
 - id: tom-mrsic-flogel
   name: Tom Mrsic-Flogel
+  institution: UCL
   group: pi
 
 - id: liam-paninski
   name: Liam Paninski
+  institution: Columbia University
   group: pi
 
 - id: nick-steinmetz
   name: Nick Steinmetz
+  institution: University of Washington
   group: pi
 
 
@@ -123,7 +123,7 @@
 
 - id: michale-fee
   name: Michale Fee
-  institution: "MIT Department of Brain and Cognitive Sciences; McGovern Institute"
+  institution: "MIT"
   url: https://mcgovern.mit.edu/profile/michale-fee/
   group: sab
 
@@ -135,9 +135,34 @@
 
 - id: eva-dyer
   name: Eva Dyer
-  institution: "Bioengineering and Computer and Information Science, University of Pennsylvania"
+  institution: "University of Pennsylvania"
   url: https://directory.engineering.upenn.edu/eva-dyer/
   group: sab
+
+# ---------- Alumni ----------
+# Former members of the team: the Alumni section of the Team page, with
+# the role they held.
+
+- id: gaelle-chapuis
+  name: Gaëlle Chapuis
+  role: Director of Operations and Outreach
+  location: Geneva, Switzerland
+  group: alumni
+
+# ---------- Research project leads ----------
+# Researchers who lead a research project (its leads:) and are not on the
+# team: names only, shown in its Overview.
+
+# IBL BrainWideBench (/research/projects/ibl-brainwidebench)
+- { id: alexandre-andre, name: Alexandre Andre, photo: false }
+- { id: shivashriganesh-mahato, name: Shivashriganesh P. Mahato, photo: false }
+
+# Autism (/research/projects/autism)
+- { id: jean-paul-noel, name: Jean-Paul Noel, photo: false }
+
+# Aging (/research/projects/aging)
+- { id: fenying-zang, name: Fenying Zang, photo: false }
+- { id: anne-urai, name: Anne Urai, photo: false }
 
 # ---------- Partner and affiliate labs ----------
 # By lab, as their pages list them. A project page names each by id, and

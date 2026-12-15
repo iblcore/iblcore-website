@@ -1,10 +1,10 @@
 ---
 title: Li Lab
 description: The lab studies how distributed circuits plan and generate voluntary movement using large-scale recordings, imaging, circuit mapping and causal manipulation.
-weight: 6
+weight: 8
 status: ongoing
 project_type: affiliate
-started: 2026-03-01
+build: { render: never }   # a card only, with no page of its own
 labs:
   - name: Li Lab
     institution: Duke University
@@ -15,11 +15,3 @@ labs:
     people:
       - { person: nuo-li, lead: true }
 ---
-
-## To write {label="The project"}
-
-To write: what the group is working on, and the question it asks.
-
-## To write {label="With the IBL Core"}
-
-To write: how the group works with the IBL Core, and what the Core provides.

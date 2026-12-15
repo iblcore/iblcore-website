@@ -188,10 +188,10 @@ column is an inline partial in the same file.
 | `data/citations.yaml` | Citations that are not papers (registry entries, code, data releases), each written out once |
 | `data/people.yaml` | Everyone named on the site, once, by id. The team (those with a group) is on the Team page: staff, PIs and the Scientific Advisory Board, by group (`team-group` in `data/tags.yaml`, which also gives PIs and the SAB their role line) |
 | `data/milestones.yaml` | The story's milestones: home and About landing |
-| `data/priorities.yaml` | The strategic priorities, by group: the Strategic priorities page; the home and About landing pages pick themes by id, with their short text |
+| `data/priorities.yaml` | The strategic priorities, by group: the Strategic priorities page; the home page picks themes by id, with their short text; the About landing shows the groups (`priority-group` in `data/tags.yaml`, with their descriptions) |
 | `data/funders.yaml` | The funders: logo (home page), name and what each funds (Funding page) |
 | `data/policies.yaml` | Policies to download (Governance page); the files are in `static/documents/` |
-| `data/roles.yaml` | Open positions (Careers page); empty for now |
+| `data/roles.yaml` | Open positions (Careers page); each may link to its full advert, a text page in `content/about/careers/` |
 | `data/news.yaml` | News items: cards, not pages, each linking to an outside article, a page on this site, or nothing |
 | `data/events.yaml` | Events: cards, not pages, each linking to the event's own site if it has one |
 | `assets/js/when.js` | Marks each event Upcoming or Past from today's date, so events move to Past without a rebuild |
@@ -253,7 +253,7 @@ is `citation_note`, shown under the citations, without the generated
 | Dataset pages (6) | `layouts/resources/datasets/page.html` | `content/resources/datasets/*.md` |
 | Resources landing | `layouts/resources/landing.html` (`layout: landing`) | `content/resources/_index.md` |
 | Research landing | `layouts/research/landing.html` (`layout: landing`) | `content/research/_index.md` |
-| About landing | `layouts/about/landing.html` (`layout: landing`) | `content/about/_index.md`; the team from `data/people.yaml`, the milestones from `data/milestones.yaml` and the themes by id from `data/priorities.yaml` (shared with the home page) |
+| About landing | `layouts/about/landing.html` (`layout: landing`) | `content/about/_index.md`; the team from `data/people.yaml`, the milestones from `data/milestones.yaml` (shared with the home page) and the priority groups from `data/tags.yaml` |
 | Research projects catalogue and pages (9) | `layouts/catalogue.html`, `layouts/project.html` | `content/research/projects/` |
 | Datasets catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/datasets/_index.md` |
 | Tools catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/tools/_index.md`; tags in `data/tags.yaml` (`tool-category`, and `tool-status`, the card label) |
@@ -285,8 +285,7 @@ or `research-project` archetype.
 
 - A research project has no labs, so it names its lead researchers
   (`leads:`, ids in `data/people.yaml`, or `IBL` for the whole
-  collaboration). Its dates are `started:` and `completed:` (shown once
-  the status is completed).
+  collaboration). It shows no dates.
 - How to cite: see "Papers on pages" above. Projects list only their
   papers; the code, data releases and registry entries are cited on the
   dataset pages.
@@ -321,7 +320,7 @@ their old lab summary, word for word, as their description; their two
 sections are still to write. Old group photos were not brought over.
 
 The four research projects with text on the old site (Brain-wide Map,
-Neuromodulators, Mesoscope, Ephys atlas) have it word for word, its two
+Neuromodulators, Mesoscope, Ephys Atlas) have it word for word, its two
 paragraphs under new headings; Reproducible Ephys, Behavior, Autism and
 Aging have "To write" sections. Their descriptions, types and statuses
 come from the mockup.

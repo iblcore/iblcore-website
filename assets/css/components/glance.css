@@ -12,6 +12,17 @@
   border-top: var(--border-width) solid var(--color-border-muted);
 }
 
+/* Space and lines between rows only: the space around the list is its
+   container's (as in a link list) */
+.glance__row:first-child {
+  padding-top: 0;
+}
+
+.glance__row:last-child {
+  padding-bottom: 0;
+}
+
 .glance dd {
   margin: 0;
+  font-size: var(--font-size-small);   /* plain values and links; tags keep their own size */
 }

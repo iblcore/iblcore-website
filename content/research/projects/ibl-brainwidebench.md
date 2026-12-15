@@ -1,11 +1,10 @@
 ---
 title: IBL BrainWideBench
-description: A standard benchmark for models pretrained on brain-wide recordings.
+description: A standardized benchmark for models pretrained on brain-wide recordings.
 weight: 2
-status: ongoing
-project_type: platform
-started: 2024-09-01   # PLACEHOLDER: made up, to replace
-leads: [IBL]
+status: completed
+project_type: personal
+leads: [alexandre-andre, shivashriganesh-mahato]
 modality: [neuropixels, behavior]
 # The logo, on a white band so the card's frame does not crop it
 image: { src: img/projects/ibl-brainwidebench.png }
@@ -13,11 +12,7 @@ image: { src: img/projects/ibl-brainwidebench.png }
 outputs:
   links:
     - { label: Website, text: Project page, url: "https://brainbench-org.github.io/ibl-bwb-project" }
-    - { label: Website, text: Leaderboard, url: "https://bwb.iblcore.org", description: Current standings and model submissions. }
-    - { label: Documentation, text: Documentation, url: "https://brainbench-org.github.io/ibl-bwb", description: "Setup, data, task suites and submission." }
-    - { label: Code, text: Code, url: "https://github.com/brainbench-org/ibl-bwb", description: "Pretraining, evaluation and scoring code." }
-    - { label: Models, text: Checkpoints, url: "https://huggingface.co/collections/nerdslab/ibl-bwb", description: Pretrained models on Hugging Face. }
-    - { label: Logs, text: Training runs, url: "https://wandb.ai/ibl-bwb/projects", description: Public Weights & Biases logs for the baselines. }
+    - { label: Website, text: Leaderboard, url: "https://bwb.iblcore.org" }
 related: [/research/projects/brainwide-map]
 # How to cite: its papers, by DOI (data/papers.json), then any other
 # citations, by id in data/citations.yaml
@@ -27,8 +22,10 @@ papers:
 
 ## One protocol for comparing models of brain-wide activity {label="What it is"}
 
+![Animated overview of IBL BrainWideBench: the dataset, the three task suites, and how to submit.](images/ibl-brainwidebench.mp4 "A 34-second overview of the dataset, the task suites and the submission route.")
+
 IBL BrainWideBench is an evaluation suite for models trained on brain-wide
-spiking activity. The data comes from the IBL Brain Wide Map, Neuropixels
+spiking activity. The data comes from the [Brain-wide Map](/research/projects/brainwide-map), Neuropixels
 recordings from 139 mice performing a sensory-guided decision-making task, with
 behavior measured at the same time.
 
@@ -37,13 +34,9 @@ fragmented and most cover only a single task domain. The suite fixes the
 protocol so that different approaches can be measured on the same terms,
 including on recording sessions held out of the pretraining split.
 
-![Animated overview of IBL BrainWideBench: the dataset, the three task suites, and how to submit.](images/ibl-brainwidebench.mp4 "A 34-second overview of the dataset, the task suites and the submission route.")
-
 ## Three task suites {label="What models are scored on"}
 
-Anyone can take part. Run your model on the held-out sessions, upload the
-predictions to the [leaderboard](https://bwb.iblcore.org), and see how it
-compares. Models are scored on any or all of three task suites:
+Models are scored on any or all of three task suites:
 
 - **Behavior.** Predict trial-level behavioral outcomes from neural population activity.
 - **Dynamics.** Reconstruct firing rate trajectories and spike predictions across brain regions.
@@ -51,7 +44,9 @@ compares. Models are scored on any or all of three task suites:
 
 ## From setup to the leaderboard {label="How to use it"}
 
-The [documentation](https://brainbench-org.github.io/ibl-bwb) covers each stage in full.
+Anyone can take part. Run your model on the held-out sessions, upload the
+predictions to the [leaderboard](https://bwb.iblcore.org), and see how it
+compares. The [documentation](https://brainbench-org.github.io/ibl-bwb) covers each stage in full.
 
 1. **Set up.** Clone the [repository](https://github.com/brainbench-org/ibl-bwb), create
    the environment, and download the recordings. The data is public and needs

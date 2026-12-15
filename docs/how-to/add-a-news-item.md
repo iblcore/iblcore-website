@@ -49,7 +49,7 @@ section.
    newest first, so it is easy to read; the site sorts by date anyway):
 
    ```yaml
-   - id: bwm-data-release-2027
+   - id: bwm-data-release-2027-02
      title: "The Brain-wide Map data release 2 is out"
      date: 2027-02-03
      type: ibl
@@ -62,7 +62,7 @@ section.
 
    | Field | Value |
    | --- | --- |
-   | `id` | A short, unique name, lower case with hyphens. Never changed later |
+   | `id` | A short, unique name, lower case with hyphens, ending with the year and month of its `date` (`bwm-data-release-2027-02`), so a later item on the same subject has its own. Never changed later |
    | `title` | In quotes (always safe; needed if it contains a colon) |
    | `date` | `YYYY-MM-DD` |
    | `type` | `ibl` (our news) or `media` (an article about us elsewhere): `news-type` in `data/tags.yaml` |

@@ -19,8 +19,6 @@ areas:
         url: /partners/projects/
       - title: Affiliates
         url: /partners/affiliates/
-      - title: Case study
-        url: /partners/case-study/
       - title: How to apply
         url: /partners/apply/
       - title: FAQ
@@ -79,9 +77,6 @@ social:
   - label: YouTube
     url: https://www.youtube.com/@internationalbrainlaborato2811
     icon: youtube
-  - label: X
-    url: https://x.com/IntlBrainLab
-    icon: x
   - label: LinkedIn
     url: https://www.linkedin.com/company/international-brain-lab/
     icon: linkedin

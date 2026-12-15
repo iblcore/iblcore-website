@@ -1,6 +1,6 @@
 ---
 title: News
-description: Announcements from IBL and articles about our work, newest first.
+description: Announcements from the IBL and articles about our work, newest first.
 layout: catalogue
 data: news          # items from data/news.yaml, newest first, not pages
 cards: news

@@ -6,10 +6,11 @@
 
    Takes the project's page. Returns:
    url, title, description
-   label        its project type: "Platform project"
+   label        its project type: "Collaboration-wide project"
    image        its picture: image in its front matter, or else the
                 picture of a dataset whose project: names it
-   tags         its modalities' names
+   tags         its status, then its modalities' names: Ongoing,
+                Neuropixels, Behavior
    filter       tag names by vocabulary, for the filter bar: project-type,
                 status, modality
    (search is card-list's default: title, description, tags) */ -}}
@@ -21,7 +22,7 @@
       "label" (printf "%s project" $type)
       "title" .Title
       "description" .Description
-      "tags" $modality
+      "tags" ($status | append $modality)
       "filter" (dict "project-type" (slice $type) "status" $status "modality" $modality) }}
 {{- $image := .Params.image }}
 {{- if not $image }}

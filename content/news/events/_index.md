@@ -1,6 +1,6 @@
 ---
 title: Events
-description: Courses, hackathons, workshops and meetings we run or co-organise, upcoming and past.
+description: Courses, hackathons, workshops and meetings we run or co-organize.
 layout: catalogue
 data: events        # items from data/events.yaml, newest first, not pages
 cards: event

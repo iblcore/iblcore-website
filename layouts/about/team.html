@@ -3,13 +3,16 @@
    Top to bottom: the page header, then one section with the filter bar
    (filter in front matter, as on a catalogue) and everyone in
    data/people.yaml with a group, each in a box with their role and place and their group
-   as a tag; then the band above the footer (cta).
+   as a tag; then, when anyone is in it, the alumni group in a section of
+   its own (alumni in front matter: its label and title), outside the
+   filter; then the band above the footer (cta).
 
    A person's group is an id in data/tags.yaml (team-group), which also
    gives the role of anyone with none of their own; the filter chips are
    the groups people are in, in that file's order. */ -}}
 {{ define "main" }}
   {{- $people := slice }}
+  {{- $alumni := slice }}
   {{- range where hugo.Data.people "group" "!=" nil }}
     {{- $person := partial "helpers/person.html" . }}
     {{- $group := partial "helpers/lookup.html" (dict "file" "tags/team-group" "id" .group) }}
@@ -18,10 +21,14 @@
     {{- with .location | default .institution }}
       {{- if $role }}{{ $role = printf "%s, %s" $role . }}{{ else }}{{ $role = . }}{{ end }}
     {{- end }}
-    {{- $people = $people | append (dict
-          "name" .name "role" $role "photo" $person.photo "large" true "boxed" true "tags" (slice $group.name)
-          "filter" (dict "team-group" (slice $group.name))
-          "search" (delimit (slice .name $role) " ")) }}
+    {{- if eq .group "alumni" }}
+      {{- $alumni = $alumni | append (dict "name" .name "role" $role "photo" $person.photo "large" true "boxed" true) }}
+    {{- else }}
+      {{- $people = $people | append (dict
+            "name" .name "role" $role "photo" $person.photo "large" true "boxed" true "tags" (slice $group.name)
+            "filter" (dict "team-group" (slice $group.name))
+            "search" (delimit (slice .name $role) " ")) }}
+    {{- end }}
   {{- end }}
 
   {{- $groups := partial "helpers/filter-groups.html" (dict "groups" .Params.filter.groups "items" $people) }}
@@ -32,4 +39,15 @@
       {{ partial "components/person-list.html" (dict "people" $people "filtered" true) }}
     </div>
   </section>
+
+  {{- with $alumni }}
+  {{- with $.Params.alumni }}
+  <section class="section stacked">
+    <div class="section__inner container">
+      {{ partial "components/subsection-header.html" . }}
+      {{ partial "components/person-list.html" (dict "people" $alumni) }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
 {{ end }}

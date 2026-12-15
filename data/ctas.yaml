@@ -50,15 +50,15 @@
   button: { text: Contact us, url: /about/contact/ }
 
 - id: questions
-  title: Questions about IBL Core?
+  title: Questions about the IBL Core?
   description: Write to info@iblcore.org about partnerships, data or tools.
   button: { text: Contact us, url: /about/contact/ }
 
 # The About pages' bands, from the mockups.
 - id: join-the-team
   title: Want to join the team?
-  description: We hire research software engineers, data scientists and scientific staff.
-  button: { text: See open roles, url: /about/careers/ }
+  description: "Engineers, data scientists and scientific staff: see how to join us."
+  button: { text: See careers, url: /about/careers/ }
 
 - id: meet-the-team
   title: Meet the people behind it
@@ -102,7 +102,7 @@
 
 - id: run-an-event
   title: Want to run an event with us?
-  description: We co-organise courses and hackathons with partner institutions.
+  description: We co-organize courses and hackathons with partner institutions.
   button: { text: Contact us, url: /about/contact/ }
 
 - id: could-your-lab-be-next

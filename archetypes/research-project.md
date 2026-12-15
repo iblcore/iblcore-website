@@ -21,9 +21,7 @@ weight: 10                      # order in the Research projects catalogue
 
 # ---------- Overview ----------
 status: ongoing                 # id from data/tags.yaml (status)
-project_type: platform          # platform or personal (data/tags.yaml (project-type))
-started:                        # when it started, YYYY-MM-DD; shown as month and year
-completed:                      # when it was completed; shown once status is completed
+project_type: platform          # platform (Collaboration-wide) or personal (Researcher-led)
 leads: [IBL]                    # lead researchers: ids in data/people.yaml,
                                 # or IBL for the whole collaboration
 modality: []                    # ids from data/tags.yaml (modality)

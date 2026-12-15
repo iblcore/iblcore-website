@@ -15,10 +15,10 @@
 access:
   - id: explorer
     name: IBL Data Explorer
-    description: A browser-based viewer for looking through sessions and units - no install, download or account, but not a route to the data itself.
+    description: A browser-based viewer for looking through sessions and units, with no install, download or account, but not a route to the data itself.
   - id: one
     name: ONE
-    description: IBL's own Python API, best for deep, IBL-specific analysis with full QC and metadata access.
+    description: The IBL's own Python API, best for deep, IBL-specific analysis with full QC and metadata access.
   - id: dandi
     name: "DANDI & NWB"
     description: NWB releases on the DANDI Archive, best for a stable, citable release that works with any NWB tool.
@@ -33,9 +33,10 @@ citation-type:
   - { id: registry, name: Registry entry }
   - { id: code, name: Code }
 
-# The application round a partner project was selected in (Overview).
+# The call (application round) a partner project was selected in:
+# Overview, "Call". The block keeps its id, cohort.
 cohort:
-  - { id: cohort-1, name: Cohort 1 }
+  - { id: cohort-1, name: Q2 2026 }
 
 # Where an event happens: the Events filter and a tag on each card.
 event-format:
@@ -53,7 +54,7 @@ event-type:
 faq-group:
   - { id: applying, name: Applying to work with the IBL Core }
   - { id: support, name: Collaboration and support }
-  - { id: data-and-open-science, name: "Data, tools, and open science" }
+  - { id: data-and-open-science, name: "Data, tools and open science" }
   - { id: authorship-and-credit, name: Authorship and credit }
   - { id: funding, name: Funding and resources }
   - { id: working-with-us, name: Working with the IBL Core }
@@ -81,16 +82,31 @@ news-type:
 
 # The groups of data/priorities.yaml: the Strategic priorities page's
 # subsections, in this order. label: the line above the title (name).
+# description: one sentence summing up the group, shown on the About
+# landing page under its label (DECISIONS.md: where this text should live).
 priority-group:
-  - { id: themes, name: Scientific themes, label: What we study }
-  - { id: methods, name: Methodological commitments, label: How we work }
-  - { id: ethos, name: Our ethos, label: What we value }
+  - id: themes
+    name: Scientific themes
+    label: What we study
+    description: "The brain in context, how it builds internal models, and basic science with real-world relevance."
+  - id: methods
+    name: Methodological commitments
+    label: How we work
+    description: "AI-assisted analysis with humans in the loop, long-term recording, and quantitative behavioral video."
+  - id: ethos
+    name: Our ethos
+    label: What we value
+    description: "Resources that last, rigorous quality control, and collaboration at scale."
 
 # Kind of project: Overview, cards, the filter. It must fit the page's
 # folder, whose _index.md sets the band and lab label (cascade).
 project-type:
-  - { id: platform, name: Platform }
-  - { id: personal, name: Personal }
+  - id: platform
+    name: Collaboration-wide
+    description: A project of the whole IBL collaboration, with many labs following shared protocols.
+  - id: personal
+    name: Researcher-led
+    description: A project run by one or two IBL researchers, building on the IBL's data and methods.
   - id: partner
     name: Partner
     description: An external research group working closely with IBL Core on a clearly defined scientific project, with sustained scientific, technical and operational support.
@@ -112,10 +128,13 @@ status:
 
 # The groups of the team (data/people.yaml): the Team filter and a tag on
 # each person. role: the role line of anyone in the group without one.
+# plural: the group's name over several people (the About landing's
+# label), when the name is singular.
 team-group:
   - { id: staff, name: Core staff }
-  - { id: pi, name: PI board, role: Principal investigator }
-  - { id: sab, name: Scientific Advisory Board, role: Scientific Advisory Board }
+  - { id: pi, name: Principal investigator, plural: Principal investigators }
+  - { id: sab, name: Scientific Advisory Board }
+  - { id: alumni, name: Alumni }
 
 # What a tool is about: the Tools filter, card tags and Overview. A tool
 # can have several.
@@ -127,10 +146,11 @@ tool-category:
   - { id: data-management, name: Data management }
   - { id: compression, name: Compression }
   - { id: analysis, name: Analysis }
-  - { id: visualisation, name: Visualisation }
+  - { id: visualisation, name: Visualization }
 
-# How far a tool can be relied on when it is not a released IBL tool: the
-# label above its card's title and Overview. Optional.
+# How far a tool can be relied on: the label above its card's title and
+# Overview. Every tool has one.
 tool-status:
+  - { id: stable, name: Stable }
   - { id: in-development, name: In development }
   - { id: community, name: Community tool }

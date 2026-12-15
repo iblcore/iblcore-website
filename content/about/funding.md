@@ -1,14 +1,14 @@
 ---
 title: Funding
-description: Ways to support the IBL Core and current funding sources for its scientific, technical, and community activities.
+description: Who funds the IBL Core, and how to partner with us on new funding.
 weight: 5
-layout: funding   # layouts/about/funding.html. Wording from the mockup (InfoFunding).
+layout: funding   # layouts/about/funding.html
 # The funders (name, description, logo) are in data/funders.yaml, whose
 # logos the home page shows too.
 funders:
   label: Our funders
   title: Who supports the IBL Core
-  description: "IBL is grateful for financial and other support from the following organizations:"
+  description: "We are grateful for financial and other support from these organizations."
 support:
   label: Support our work
   title: Partner with us on funding

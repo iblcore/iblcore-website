@@ -97,7 +97,7 @@
   /* ---------- Layout ---------- */
   --width-page: 80rem;     /* 1280px content width */
   --width-lead: 60ch;      /* leads under page titles, section intros */
-  --width-text: 68ch;      /* running text */
+  --width-text: 80ch;      /* running text; 68ch beside a side column (section.css) */
   --width-aside: 21.25rem; /* 340px right-hand column on detail pages */
   --tap-target: 2.75rem;   /* 44px minimum for links, buttons, chips */
   --width-dropdown: 16rem;      /* 256px least width of a menu drop-down */

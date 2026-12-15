@@ -66,7 +66,7 @@ The page parts in `layouts/partials/page/` (`section`, `page-header`,
       name and role under them (case study).
 
       {{ partial "components/quote.html" (dict
-          "text" "Working with the Core..."
+          "text" "Working with the IBL Core..."
           "name" "Fanny Cazettes"
           "photo" "img/people/fanny-cazettes.webp") }}
 

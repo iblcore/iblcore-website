@@ -195,7 +195,7 @@ Commit `data/papers.json` with the change.
   first, filtered by year, each with "See project", "See dataset" or
   "See tool" for each page that lists it.
 - **Research** (`/research/`), Latest papers: the 4 newest.
-- **The home page** (`/`), News and publications: the 2 newest of news
+- **The home page** (`/`), What's new: the 2 newest of news
   items and papers together.
 - **How to cite** on each project, dataset or tool page that lists its
   DOI in `papers:` (see [add-a-dataset.md](add-a-dataset.md), step 3).
@@ -275,13 +275,13 @@ vacancies: one card per role, in file order. With no roles, the card
 
 **What to ask for.** The title; the team (Engineering, Science); one or
 two sentences on the role; the tags (Full time, the place); the closing
-date; the link to the full advert.
+date; the full advert, as a link or as text.
 
 **The entry.** For the first role, replace `[]` with the entry. Add a
 new one at the top, so the newest comes first:
 
 ```yaml
-- id: research-software-engineer
+- id: research-software-engineer-2027-01
   team: Engineering
   title: Research software engineer
   description: Build and maintain the pipelines and tools behind IBL data.
@@ -292,21 +292,35 @@ new one at the top, so the newest comes first:
 
 | Field | Value |
 | --- | --- |
-| `id` | A short name for the role |
+| `id` | A short name for the role, ending with the year and month the call closes (`research-program-manager-2027-01`), so a later call for the same role has its own. It is the advert page's address too |
 | `team` | Optional: the pink line above the title |
 | `title` | Plain text, sentence case |
 | `description` | Plain text, one or two sentences |
 | `tags` | Optional: short words, shown as tags at the bottom of the card |
 | `apply_by` | Optional: `YYYY-MM-DD`, shown "Apply by 31 January 2027" under the title |
-| `url` | Optional: the full advert. An outside address, or a file to download in `static/documents/`, written `/documents/<file>.pdf`. A role has no page on this site. Without a `url`, the card is not a link |
+| `url` | Optional: the full advert. Its page on this site (below), `/about/careers/<id>`; an outside address; or a file to download in `static/documents/`, written `/documents/<file>.pdf`. Without a `url`, the card is not a link |
+
+**The full advert as a page.** When the requester gives the advert's
+text, it becomes a text page under Careers, the one kind of list entry
+that has a page (AGENTS.md): `content/about/careers/<id>.md`, at
+`/about/careers/<id>/`, with About › Careers in its breadcrumbs. Follow
+[add-a-text-page.md](add-a-text-page.md): its `title` is the role's,
+its `description` one sentence on the role, each part of the advert a
+`## Title {label="..."}` (The role, What you'll do, What we're looking
+for, Practical details, How to apply), and its path goes on the text
+pages' line in `scripts/schema.yaml`. Keep the requester's words; fix
+only typos, and list them in the hand-back. The card's `url` is then
+`/about/careers/<id>`. `content/about/careers/research-program-manager-2027-01.md`
+is an example.
 
 **Changing and removing.** Nothing takes a role down when its closing
 date passes: delete the entry when asked, or point out in your
 hand-back any role whose `apply_by` has passed. When the last role goes,
-write `[]` again so the "No open positions" card returns. Delete an
-advert file in `static/documents/` with it.
+write `[]` again so the "No open positions" card returns. Delete its
+advert with it: the page in `content/about/careers/` and its path in
+`scripts/schema.yaml`, or the file in `static/documents/`.
 
-**Check.** `/about/careers/`.
+**Check.** `/about/careers/`, and the advert's page.
 
 **Common mistakes.**
 
@@ -346,9 +360,11 @@ funds, and its logo.
 | `description` | One sentence; Markdown allowed, one paragraph only |
 | `image` | `src`: the logo, `img/funders/<id>.png` (or `.jpg`, `.webp`; not `.svg`); `alt`: "<name> logo", read out on the home page where the logo stands alone |
 
-Save the logo in `assets/img/funders/`, named after the id. Hugo makes
-it at most 144px high and keeps its transparency, so supply it at least
-that high. A version with a transparent background is best.
+Save the logo in `assets/img/funders/`, named after the id. Hugo resizes
+it (at most 176px high) and keeps its transparency, so supply it at least
+that high. The Funding page sizes each logo to about the same area, so a
+square logo and a wide one look alike. A version with a transparent
+background is best.
 
 **Changing and removing.** Edit the entry or replace the logo file.
 Removing: delete the entry and its logo. Then search the site for the
@@ -464,10 +480,12 @@ Methodological commitments, Our ethos.
 - **Strategic priorities** (`/about/strategic-priorities/`): each group
   as a subsection, its items numbered and side by side from 1100px wide,
   in file order.
-- **The home page** (`/`, `research.items` in `content/_index.md`) and
-  **the About page** (`/about/`, `priorities.items` in
-  `content/about/_index.md`): the items picked by id, each its title and
-  `short` text. Both pick the three themes today.
+- **The home page** (`/`, `research.items` in `content/_index.md`): the
+  items picked by id, each its title and `short` text. It picks the three
+  themes today.
+- **The About page** (`/about/`, `priorities.groups` in
+  `content/about/_index.md`): the three groups, each its `label` and
+  `description` from `priority-group` in `data/tags.yaml`.
 
 **What to ask for.** These are the organisation's strategy: change only
 what you are given, word for word. Ask which group a new item is in.
@@ -490,9 +508,9 @@ what you are given, word for word. Ask which group a new item is in.
 | `short` | One sentence. Required for an item the home or About page picks; the build stops without it |
 | `description` | Markdown allowed, in quotes, one paragraph |
 
-**Changing and removing.** Edit the entry; the home and About pages
-follow for the `title` and `short`. Before removing an item, check
-whether the home or About page picks it; `just check` names them. Each
+**Changing and removing.** Edit the entry; the home page follows for
+the `title` and `short`. Before removing an item, check whether the home
+page picks it; `just check` names them. Each
 group has three items: a fourth adds a fourth column at desktop width,
 so look at it there.
 

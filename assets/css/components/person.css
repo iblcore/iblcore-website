@@ -23,8 +23,11 @@
   outline-color: var(--color-accent);
 }
 
+/* Every portrait in black and white, whatever the photo, so the faces
+   on a page look alike (a lab's logo, also an avatar, keeps its color) */
 .person .avatar {
   margin-bottom: var(--space-2);
+  filter: grayscale(1);
 }
 
 .person__name {
@@ -42,6 +45,32 @@
   justify-content: center;
   margin-top: auto;
   padding-top: var(--space-2);
+}
+
+/* ---------- Groups of people: a label above each list (About) ---------- */
+.person-group .label {
+  margin-bottom: var(--space-4);
+}
+
+.person-group + .person-group {
+  margin-top: var(--space-6);
+}
+
+/* Faces only, no names, so they pack tighter than named people: four
+   across on phones, eight from 700px (16 staff in two rows) */
+.person-group .person-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.person-group .avatar {
+  margin-bottom: 0;
+}
+
+@media (min-width: 700px) {
+  .person-group .person-list {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 }
 
 /* ---------- The list of people: a grid ----------

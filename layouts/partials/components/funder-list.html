@@ -6,13 +6,17 @@
 
    Each has image.src (the logo, under assets/, resized by helpers/image,
    or static/), name and description. The logo is decoration (alt ""): the
-   name beside it says who it is. */ -}}
+   name beside it says who it is. Logos are sized to about the same area
+   (6400px², at most 176px wide and 88px high), so a square logo and a
+   wide one look the same size. */ -}}
 {{- with . }}
 <ul class="funder-list">
   {{- range . }}
   <li class="funder-list__item">
-    {{- with partial "helpers/image.html" (dict "src" .image.src "height" 144) }}
-    <img class="funder-list__logo" src="{{ .src }}" width="{{ .width }}" height="{{ .height }}" alt="" loading="lazy">
+    {{- with partial "helpers/image.html" (dict "src" .image.src "height" 176) }}
+      {{- $ratio := div (float .width) .height }}
+      {{- $height := math.Min 88 (math.Sqrt (div 6400.0 $ratio)) (div 176.0 $ratio) }}
+    <span class="funder-list__media"><img class="funder-list__logo" src="{{ .src }}" width="{{ .width }}" height="{{ .height }}" style="height: {{ math.Round $height }}px" alt="" loading="lazy"></span>
     {{- end }}
     <div class="funder-list__text">
       <h3 class="funder-list__name">{{ .name }}</h3>

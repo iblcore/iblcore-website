@@ -94,16 +94,17 @@ types:
     $extends: cite_and_relate
     status: tag:status
     project_type: tag:project-type
-    started?: date
-    completed?: date
     modality?: [tag:modality]
     tools?: [tool_page]
     outputs?: { links?: [output_link] }
   partner_project:
     $extends: project
     card_title?: str
+    completed?: date              # partner projects and affiliates only:
+                                  # research projects show no dates
     cohort?: tag:cohort
     labs: [lab]
+    image?: card_image            # its card picture; affiliate cards show none
   catalogue:                    # layouts/catalogue.html
     cards: card
     data?: data
@@ -174,9 +175,9 @@ data:
       location?: str
       institution?: str
       url?: url
-  tags/team-group: [{ id: id, name: str, role?: str }]
+  tags/team-group: [{ id: id, name: str, role?: str, plural?: str }]
   tags/lead-role: [{ id: id, name: str, plural: str }]
-  tags/priority-group: [{ id: id, name: str, label: str }]
+  tags/priority-group: [{ id: id, name: str, label: str, description: str }]
   tags/*: [{ id: id, name: str, description?: str }]
 
 # ---------- content/ ----------
@@ -215,9 +216,9 @@ pages:
 
   - files: [content/about/_index.md]
     fields:
-      team: { $extends: header, count: int }
+      team: { $extends: header, groups: [tag:team-group] }
       history: header
-      priorities: { $extends: header, items: [ref:priorities] }
+      priorities: { $extends: header, groups: [tag:priority-group] }
       pages: [header]
 
   - files: [content/news/_index.md]
@@ -256,7 +257,7 @@ pages:
       - content/resources/tools/_index.md
     fields: catalogue
 
-  - files: [content/about/careers.md]
+  - files: [content/about/careers/_index.md]
     fields:
       vacancies: { $extends: subsection, empty: { title: str, description: str } }
       enquiries: { $extends: subsection, text: md }
@@ -272,11 +273,12 @@ pages:
     fields:
       policies: subsection
       board: subsection
-  - files: [content/about/history.md, content/about/strategic-priorities.md]
+  - files: [content/about/history.md, content/about/strategic-priorities.md, content/about/careers/research-program-manager-2027-01.md]
     fields: {}
   - files: [content/about/team.md]
     fields:
       filter: filter
+      alumni: subsection
 
   - files: [content/partners/apply.md]
     fields:
@@ -287,7 +289,7 @@ pages:
   - files: [content/partners/case-study.md]
     fields:
       project: partner_page
-      quote: { $extends: subsection, person: ref:people, text: md }
+      quote?: { $extends: subsection, person: ref:people, text: md }
   - files: [content/partners/faq.md]
     fields:
       header: header
@@ -316,7 +318,6 @@ pages:
       stats: [{ value: str, label: str }]
       project?: project_page
       tools?: [tool_page]
-      release_date?: date
       modality: [tag:modality]
       task?: ref:tasks
       access: map<tag:access, url?>
@@ -327,7 +328,7 @@ pages:
     fields:
       $extends: cite_and_relate
       tool_category: [tag:tool-category]
-      tool_status?: tag:tool-status
+      tool_status: tag:tool-status
       project?: project_page
       image?: card_image
       works_with?: str

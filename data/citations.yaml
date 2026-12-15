@@ -12,15 +12,19 @@
 
 - id: brainwide-map-registry
   type: registry
-  reference: "IBL Neuropixels Brainwide Map on AWS was accessed on DATE from [https://registry.opendata.aws/ibl-brain-wide-map](https://registry.opendata.aws/ibl-brain-wide-map/)."
+  reference: "IBL Neuropixels Brainwide Map on AWS was accessed on [date] from [https://registry.opendata.aws/ibl-brain-wide-map](https://registry.opendata.aws/ibl-brain-wide-map/)."
 
 - id: behavior-registry
   type: registry
-  reference: "IBL Behavioral Data on AWS was accessed on DATE from [https://registry.opendata.aws/ibl-behavior](https://registry.opendata.aws/ibl-behavior/)."
+  reference: "IBL Behavioral Data on AWS was accessed on [date] from [https://registry.opendata.aws/ibl-behavior](https://registry.opendata.aws/ibl-behavior/)."
 
 - id: aging-code
   type: code
   reference: "Zang, F. and Rai, P. (2026) *Age-related changes in behavioral and neural variability in a decision-making task*. Zenodo. [https://doi.org/10.5281/zenodo.20102008](https://doi.org/10.5281/zenodo.20102008)."
+
+- id: one-code
+  type: code
+  reference: "International Brain Laboratory. *ONE: Open Neurophysiology Environment*. Zenodo. [https://zenodo.org/records/23731677](https://zenodo.org/records/23731677)."
 
 - id: ephys-autism-data-release
   type: data-release

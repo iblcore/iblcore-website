@@ -50,6 +50,7 @@ accessibility statement, a longer story. It is not for:
    | Area | Folder | Address |
    | --- | --- | --- |
    | About | `content/about/` | `/about/<name>/` |
+   | A job advert (About › Careers) | `content/about/careers/` | `/about/careers/<name>/` |
    | Partners | `content/partners/` | `/partners/<name>/` |
    | Research | `content/research/` | `/research/<name>/` |
    | Resources | `content/resources/` | `/resources/<name>/` |
@@ -105,7 +106,9 @@ accessibility statement, a longer story. It is not for:
    - A picture on a line of its own is a figure: the bracketed text is
      its alt text, the quoted text its caption. Pictures go under
      `assets/img/<area>/`; a video is an `.mp4` under `static/images/`,
-     with a `.jpg` of the same name beside it:
+     with a `.jpg` of the same name beside it. Written straight after a
+     `##` heading, it sits beside that section's text, on the right
+     (above it on phones); anywhere else it is full width:
 
      ```markdown
      ![Participants at a table, laptops open](img/about/hackathon-2026.jpg "The 2026 SpikeInterface hackathon.")

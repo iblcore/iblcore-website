@@ -1,10 +1,10 @@
 ---
 title: Adversity and Resilience Consortium
-description: ARC is a team-science effort studying how deprivation, threat and unpredictability during development shape brain and behaviour. It will standardize learning and decision-making tasks across sites, integrate datasets, and build a public hub for protocols, resources, data and open analysis.
-weight: 5
+description: A team-science effort studying how deprivation, threat and unpredictability during development shape the brain and behavior.
+weight: 7
 status: ongoing
 project_type: affiliate
-started: 2026-03-01
+build: { render: never }   # a card only, with no page of its own
 labs:
   - name: Wilbrecht Lab
     institution: UC Berkeley
@@ -36,15 +36,7 @@ labs:
     locations:
       - { city: Atlanta, country: United States, region: north-america, latitude: 33.749, longitude: -84.388 }
     links:
-      - { label: Shannon Gourley, url: "https://enbrc.emory.edu/research/divisions/researchers/gourley-shannon.html" }
+      - { label: Emory profile, url: "https://enbrc.emory.edu/research/divisions/researchers/gourley-shannon.html" }
     people:
       - { person: shannon-gourley, lead: true }
 ---
-
-## To write {label="The project"}
-
-To write: what the group is working on, and the question it asks.
-
-## To write {label="With the IBL Core"}
-
-To write: how the group works with the IBL Core, and what the Core provides.

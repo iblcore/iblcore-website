@@ -1,10 +1,10 @@
 ---
 title: Hantman Lab
-description: The Hantman Lab studies the brain-wide neural dynamics behind precise learned actions and how neurological or neurodevelopmental disorders alter those dynamics.
-weight: 2
+description: The lab studies the brain-wide neural dynamics behind precise learned actions and how neurological or neurodevelopmental disorders alter those dynamics.
+weight: 4
 status: ongoing
 project_type: affiliate
-started: 2026-03-01
+build: { render: never }   # a card only, with no page of its own
 labs:
   - name: Hantman Lab
     institution: University of North Carolina at Chapel Hill
@@ -17,11 +17,3 @@ labs:
       # The old site captioned him "IBL Core correspondent"; captions are names only.
       - { person: kevin-cross }
 ---
-
-## To write {label="The project"}
-
-To write: what the group is working on, and the question it asks.
-
-## To write {label="With the IBL Core"}
-
-To write: how the group works with the IBL Core, and what the Core provides.

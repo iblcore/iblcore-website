@@ -7,7 +7,7 @@ with no page here, Related, papers); its Markdown body is the page's own
 text.
 
 **Research project or partner project?** A project run by an outside lab
-with the Core's support is a partner project or an affiliate
+with the IBL Core's support is a partner project or an affiliate
 ([add-a-partner-project.md](add-a-partner-project.md)), even though
 partner projects are also listed under Research. Never make a copy of a
 partner project here: the Research projects catalogue lists them from
@@ -22,14 +22,15 @@ their own folder by itself.
   column is the page's own sections, then, drawn from front matter and
   other pages: Outputs (only once there is something in it) and How to
   cite (only if it has `papers:` or `citations:`).
-- Overview: Status, Project type, Modality, Lead researcher (or Lead
-  researchers), Started, and Completed (only when the status is
-  `completed`). A row with no value is left out.
+- Overview: Status, Project type, Modality, and Lead researcher (or Lead
+  researchers; "Led by: The IBL collaboration" for `[IBL]`). A research
+  project shows no dates (agreed 2026-12-15; partner projects and
+  affiliates do). A row with no value is left out.
 - Related: the tools it uses (`tools:`), then the pages in `related:`;
   at most 4 in all.
 - A card in the Research projects catalogue (`/research/projects/`),
-  labelled "Platform project" or "Personal project", with its modality
-  tags and a picture: its own `image`, or else the picture of a dataset
+  labeled "Collaboration-wide project" or "Researcher-led project", with its
+  status and modality tags ("Ongoing", "Neuropixels"…) and a picture: its own `image`, or else the picture of a dataset
   whose `project:` names it, or else none. The catalogue filters by
   project type, status and modality. Research projects come first, in
   `weight` order, then the partner projects.
@@ -38,8 +39,9 @@ their own folder by itself.
 - On the Publications page (`/research/publications/`), "See project"
   under each of its papers.
 - On each tool's page in `tools:`, a link under Used in.
-- Its Outputs list every dataset and tool whose `project:` names it, and
-  every event in `data/events.yaml` whose `project:` does. Those pages
+- Its Outputs list its papers (`papers:`, each linking to the article,
+  with its journal and year; How to cite gives their references), then
+  every dataset and tool whose `project:` names it, and every event in `data/events.yaml` whose `project:` does. Those pages
   link back to it in their own Overview (Project; Made by on a tool).
 
 ## What to ask for
@@ -47,10 +49,9 @@ their own folder by itself.
 | Needed | Notes |
 | --- | --- |
 | Title and one-sentence description | The description is the line under the title and the card's text |
-| Platform or personal | Platform: a project of the whole collaboration, led by IBL. Personal: a project led by named researchers (Autism, Aging) |
+| Collaboration-wide or researcher-led | Collaboration-wide (id `platform`): a project of the whole collaboration, led by IBL. Researcher-led (id `personal`): a project run by one or two named researchers (Autism, Aging) |
 | Status | Ongoing or completed |
 | Lead researchers | People on the site (or to add), or IBL for the whole collaboration |
-| When it started, and ended | Month and year are what readers see; never guess a date |
 | What was recorded | Modalities: Neuropixels, widefield, behaviour, video… |
 | Tools it uses | Only tools with a page under `/resources/tools/` |
 | Its papers | DOIs |
@@ -83,11 +84,9 @@ their own folder by itself.
    weight: 10
    status: completed
    project_type: personal
-   started: 2025-01-01
-   completed: 2026-06-01
    leads: [gaelle-chapuis, mayo-faulkner]
    modality: [neuropixels, video]
-   tools: [/resources/tools/spike-sorting]
+   tools: [/resources/tools/iblsorter]
    image: { src: img/projects/sleep-states.png }
    outputs:
      links:
@@ -103,12 +102,10 @@ their own folder by itself.
    | `title`, `description` | Plain text, sentence case; the description is one sentence |
    | `weight` | Order in the catalogue, lower first: the next number after the existing research projects' (the highest is 9 today), unless asked to place it elsewhere |
    | `status` | `ongoing` or `completed` (`status` in `data/tags.yaml`) |
-   | `project_type` | `platform` or `personal`; nothing else is allowed in this folder |
-   | `started` | `YYYY-MM-DD`, shown as month and year ("January 2025"). Without a date, leave the field out: the row is left out |
-   | `completed` | `YYYY-MM-DD`; shown only when `status` is `completed` |
-   | `leads` | Ids in `data/people.yaml`, or `IBL` for the whole collaboration (a platform project: `leads: [IBL]`). Shown as names only, "A and B", in Overview. Leave the field out if the leads are not known yet |
+   | `project_type` | `platform` (shown "Collaboration-wide") or `personal` (shown "Researcher-led"); nothing else is allowed in this folder |
+   | `leads` | Ids in `data/people.yaml`, or `IBL` for the whole collaboration (a collaboration-wide project: `leads: [IBL]`). Shown as names only, "A and B", in Overview; `[IBL]` alone is shown "Led by: The IBL collaboration". Leave the field out if the leads are not known yet |
    | `modality` | Ids from `modality` in `data/tags.yaml`: the card's tags and a filter |
-   | `tools` | Site paths of the tools it uses: `[/resources/tools/spike-sorting]`. They lead the Related box, and each tool lists this page under Used in by itself |
+   | `tools` | Site paths of the tools it uses: `[/resources/tools/iblsorter]`. They lead the Related box, and each tool lists this page under Used in by itself |
    | `image` | Optional card picture, `{ src: img/projects/<name>.png }`; no alt text (a card's picture is decoration) |
    | `outputs.links` | Only what it released with **no page or event on this site**: `{ label, text, url, description }`, each written as it should read (`label: Website`, `text: Leaderboard`). `description` is optional |
    | `papers` | DOIs. Each must be in `data/papers.json` (step 6) |
@@ -149,7 +146,9 @@ their own folder by itself.
    A picture on a line of its own becomes a figure: the bracketed text
    is its alt text, the quoted text its caption. Pictures go under
    `assets/img/projects/`; a video is an `.mp4` under `static/images/`,
-   with a `.jpg` of the same name beside it as its poster:
+   with a `.jpg` of the same name beside it as its poster. Written
+   straight after a `##` heading, it sits beside that section's text, on
+   the right (above it on phones); anywhere else it is full width:
 
    ```markdown
    ![Probe tracks through a sleeping mouse's brain](img/projects/sleep-states-probes.png "Every insertion in the project.")
@@ -220,8 +219,6 @@ papers on `/research/publications/`.
 - **`project_type: partner`** here. Partner projects live in
   `content/partners/projects/`; the check allows only `platform` or
   `personal` in this folder.
-- **Making up a date.** Leave `started:` or `completed:` out, or keep
-  the existing `# PLACEHOLDER` mark, until someone gives it.
 - **A `#` heading** in the text. The build stops: sections start at `##`.
   A `##` heading called "Overview", "Related", "Outputs" or "How to
   cite" also fails `just check`, as those ids are the template's: give

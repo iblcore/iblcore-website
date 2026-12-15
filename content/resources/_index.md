@@ -1,13 +1,13 @@
 ---
 title: Resources
-description: Open datasets and software from the International Brain Laboratory, free to use in your own research.
-layout: landing   # layouts/resources/landing.html. Wording from the mockup.
+description: A collection of open datasets and tools produced, maintained and used by the IBL.
+layout: landing   # layouts/resources/landing.html
 # Datasets shown, by their site path, each with the pink label above its
 # title.
 datasets:
   label: Datasets
   title: Open datasets
-  description: Publicly available datasets from IBL and its partners.
+  description: Publicly available datasets from the IBL and its partners.
   link: { text: Browse all datasets, url: /resources/datasets/ }
   featured:
     - { path: /resources/datasets/brainwide-map, label: Flagship }
@@ -17,8 +17,8 @@ datasets:
 tools:
   label: Tools
   title: Open-source tools
-  description: Open-source software and tools that the IBL has developed and adopted.
+  description: Open-source tools that the IBL has developed and used.
   link: { text: Browse all tools, url: /resources/tools/ }
-  featured: [/resources/tools/spike-sorting, /resources/tools/alignment-gui, /resources/tools/lightning-pose]
+  featured: [/resources/tools/iblsorter, /resources/tools/ibl-alignment-gui, /resources/tools/lightning-pose]
 cta: need-help   # the band, from data/ctas.yaml
 ---

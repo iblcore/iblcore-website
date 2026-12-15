@@ -1,6 +1,6 @@
 ---
 title: How to apply
-description: Who can apply, how partners are selected, and what to expect if your project is selected.
+description: Who can apply, how partners are selected and what to expect if your project is selected.
 weight: 4
 layout: apply   # layouts/partners/apply.html
 calls:
@@ -25,7 +25,7 @@ process:
     - title: Selection
       description: Applications are reviewed by the IBL Core. Selection may involve several rounds, each asking for more detail.
     - title: Plan the project together
-      description: Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines, and milestones.
+      description: Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines and milestones.
 support:
   label: What you get
   title: Support at no cost

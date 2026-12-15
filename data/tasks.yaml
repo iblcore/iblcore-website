@@ -11,7 +11,7 @@
   name: The IBL task
   description: >-
     The IBL task is a visual decision-making task designed to engage
-    perception, learned expectations, action, and reward within each trial. A
+    perception, learned expectations, action and reward within each trial. A
     head-fixed mouse turns a wheel to move a grating, shown on the left or
     right of a screen, to the center. Correct choices earn sugar water; errors
     bring a noise burst and timeout. Contrast ranges from 100% to 0%, so some
