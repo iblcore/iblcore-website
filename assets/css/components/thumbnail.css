@@ -15,7 +15,7 @@
   object-fit: cover;
 }
 
-/* A logo (news): whole, centred, with white around it */
+/* A logo (news): whole, centered, with white around it */
 .thumbnail.whole img {
   object-fit: contain;
   padding: var(--logo-padding);

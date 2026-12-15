@@ -1,4 +1,4 @@
-# Tasks: the behavioural paradigms datasets are recorded in. A dataset names
+# Tasks: the behavioral paradigms datasets are recorded in. A dataset names
 # its task in front matter (task:), and its page shows a subsection, "The
 # task", after its own text, with the task's description and picture, so
 # every dataset describes it the same way.

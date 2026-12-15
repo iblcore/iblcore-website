@@ -3,7 +3,7 @@
 #   hugo new content resources/tools/<name>.md --kind tool
 # Front matter holds data: the card, Overview, the How to get started
 # buttons and Related. The Markdown below is the page's own text: a short
-# introduction, as one ## subsection labelled "What it does". The page
+# introduction, as one ## subsection labeled "What it does". The page
 # then ends with How to get started (a button for each of docs, code,
 # papers and tutorial it has), Used in and How to cite, drawn by the
 # template; each is left out when empty.
@@ -44,7 +44,7 @@ citation_note: ""
 
 # ---------- Related ----------
 # Related: projects or datasets worth reading next, by site path, each
-# labelled by its kind. Only this page shows them. At most 4; not its own
+# labeled by its kind. Only this page shows them. At most 4; not its own
 # project: (Overview shows it as Made by).
 related: []
 ---

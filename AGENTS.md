@@ -67,8 +67,8 @@ page for its full advert, under `content/about/careers/`
   A new id is lower case with hyphens: `jane-doe`, `bwm-release-2027`.
 - **Links to pages are full site paths** with a leading slash:
   `/research/projects/brainwide-map`. A field that names a page
-  (`project:`, `tools:`, `related:`, a news item's `url`) has no slash at
-  the end, or the check fails. Addresses in menus and buttons
+  (`project:`, `tools:`, `related:`) has no slash at the end, or the
+  check fails; write a news item's `url` to a page the same way. Addresses in menus and buttons
   (`data/site_menu.yaml`, `data/ctas.yaml`) are written with one, as
   the existing entries are; the check accepts either there.
 - **Links between pages follow one rule** (README, "Links between pages"):

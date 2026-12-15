@@ -1,8 +1,8 @@
 # Add a text page
 
 A text page is **a Markdown file with no template of its own**: its
-text is the page. History (`content/about/history.md`) is the one there
-is today. It is drawn by `layouts/page.html`, which Hugo uses for any
+text is the page. History (`content/about/history.md`) is one; a job
+advert under `content/about/careers/` is another. It is drawn by `layouts/page.html`, which Hugo uses for any
 page with no `layout:` and no template of its own.
 
 Use one for a page that is mostly prose: a code of conduct, an
@@ -118,12 +118,13 @@ accessibility statement, a longer story. It is not for:
      it in Markdown.
 
 3. **Let the check know about it.** `just check` refuses a page that is
-   not in `scripts/schema.yaml`. Add the file's path to the list for
-   text pages there (it holds History, and Strategic priorities, which
-   has no fields of its own either):
+   not in `scripts/schema.yaml`. Add the file's path to the end of the
+   list for text pages there (it holds History, Strategic priorities,
+   which has no fields of its own either, and any job advert); keep the
+   paths already in it:
 
    ```yaml
-     - files: [content/about/history.md, content/about/strategic-priorities.md, content/about/code-of-conduct.md]
+     - files: [content/about/history.md, …, content/about/code-of-conduct.md]
        fields: {}
    ```
 

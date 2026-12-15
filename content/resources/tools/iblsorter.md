@@ -5,7 +5,6 @@ weight: 2
 tool_category: [electrophysiology, analysis]
 tool_status: stable
 works_with: Neuropixels recordings
-docs: 
 code: https://github.com/int-brain-lab/ibl-sorter
 papers:
 - 10.6084/m9.figshare.19705522

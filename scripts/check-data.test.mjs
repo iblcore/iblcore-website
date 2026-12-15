@@ -24,12 +24,26 @@ function copySite() {
   return root;
 }
 
-/** Replace text in a file of the copy; the text must be there. */
+/** Replace text in a file of the copy; the text must be there. `from` may
+ * be a regular expression, so a test does not depend on the exact content
+ * (which item comes first, what a list holds): its first match is replaced. */
 function edit(root, file, from, to) {
   const full = path.join(root, file);
   const source = fs.readFileSync(full, "utf8");
-  assert.ok(source.includes(from), `test setup: ${file} does not contain ${JSON.stringify(from)}`);
+  const found = from instanceof RegExp ? from.test(source) : source.includes(from);
+  assert.ok(found, `test setup: ${file} does not contain ${from instanceof RegExp ? from : JSON.stringify(from)}`);
   fs.writeFileSync(full, source.replace(from, to));
+}
+
+/** Set a one-line front-matter field of a page in the copy: replace its
+ * line, or add it after the title if the page has none. */
+function setField(root, file, key, value) {
+  const full = path.join(root, file);
+  const source = fs.readFileSync(full, "utf8");
+  const line = new RegExp(`^${key}:.*$`, "m");
+  fs.writeFileSync(full, line.test(source)
+    ? source.replace(line, `${key}: ${value}`)
+    : source.replace(/^title:.*$/m, (title) => `${title}\n${key}: ${value}`));
 }
 
 /** Check a copy broken by change(root); returns its errors. */
@@ -43,10 +57,14 @@ function errorsAfter(change) {
   }
 }
 
-/** Exactly one error, and it says all of these. */
+/** Exactly one error, and it says all of these (text, or a regular
+ * expression where a position in a list may change). */
 function assertOneError(errors, ...parts) {
   assert.equal(errors.length, 1, `expected one error, got:\n${errors.join("\n")}`);
-  for (const part of parts) assert.ok(errors[0].includes(part), `"${errors[0]}" should mention ${JSON.stringify(part)}`);
+  for (const part of parts) {
+    const says = part instanceof RegExp ? part.test(errors[0]) : errors[0].includes(part);
+    assert.ok(says, `"${errors[0]}" should mention ${part instanceof RegExp ? part : JSON.stringify(part)}`);
+  }
 }
 
 test("the site as it is passes", () => {
@@ -72,21 +90,20 @@ test("a project type that does not fit its folder", () => {
 });
 
 test("a misspelled key in a block of data/tags.yaml", () => {
-  const errors = errorsAfter((root) => edit(root, "data/tags.yaml",
-    "{ id: lead-pi, name: Lead PI, plural: Lead PIs }", "{ id: lead-pi, name: Lead PI, plurals: Lead PIs }"));
-  assert.ok(errors.some((e) => e.startsWith("data/tags.yaml: lead-role: [0].plurals: is not a field here")), errors.join("\n"));
+  const errors = errorsAfter((root) => edit(root, "data/tags.yaml", /(id: lead-pi[^}\n]*?)\bplural:/, "$1plurals:"));
+  assert.ok(errors.some((e) => /^data\/tags\.yaml: lead-role: \[\d+\]\.plurals: is not a field here/.test(e)), errors.join("\n"));
 });
 
 test("a featured dataset that is a page in another folder", () => {
   const errors = errorsAfter((root) => edit(root, "content/resources/_index.md",
-    "path: /resources/datasets/widefield", "path: /resources/tools/one"));
-  assertOneError(errors, "content/resources/_index.md: datasets.featured[2].path", "should be a page in /resources/datasets/");
+    /path: \/resources\/datasets\/[a-z0-9-]+/, "path: /resources/tools/one"));
+  assertOneError(errors, /content\/resources\/_index\.md: datasets\.featured\[\d+\]\.path/, "should be a page in /resources/datasets/");
 });
 
 test("a modality typo in data/dataset_contents.yaml", () => {
   const errors = errorsAfter((root) => edit(root, "data/dataset_contents.yaml",
-    "modality: neuropixels", "modality: neuropixel"));
-  assertOneError(errors, "data/dataset_contents.yaml: [0].modality", '"neuropixel" is not an id in data/tags.yaml (modality)');
+    /modality: [a-z-]+/, "modality: neuropixel"));
+  assertOneError(errors, /data\/dataset_contents\.yaml: \[\d+\]\.modality/, '"neuropixel" is not an id in data/tags.yaml (modality)');
 });
 
 test("a misspelled front-matter key", () => {
@@ -116,8 +133,8 @@ test("a DOI that is not in data/papers.json", () => {
 
 test("a page path that is not a page", () => {
   const errors = errorsAfter((root) => edit(root, "content/research/_index.md",
-    "/research/projects/brainwide-map", "/research/projects/brain-wide-map"));
-  assertOneError(errors, "research/_index.md: projects.featured[0]", "is not a page on this site");
+    /\/research\/projects\/[a-z0-9-]+/, "/research/projects/no-such-page"));
+  assertOneError(errors, /research\/_index\.md: projects\.featured\[\d+\]/, "is not a page on this site");
 });
 
 test("a picture that is not there", () => {
@@ -127,20 +144,22 @@ test("a picture that is not there", () => {
 });
 
 test("a link to a page that does not exist", () => {
-  const errors = errorsAfter((root) => edit(root, "data/site_menu.yaml", "url: /partners/faq/", "url: /partners/questions/"));
-  assertOneError(errors, "data/site_menu.yaml: areas[1].pages[3].url", "not a page on this site");
+  const errors = errorsAfter((root) => edit(root, "data/site_menu.yaml", /url: \/partners\/[a-z0-9-]+\//, "url: /partners/no-such-page/"));
+  assertOneError(errors, /data\/site_menu\.yaml: areas\[\d+\]\.pages\[\d+\]\.url/, "not a page on this site");
 });
 
 test("an FAQ question in a group that does not exist", () => {
-  const errors = errorsAfter((root) => edit(root, "data/faq.yaml", "group: applying", "group: appying"));
-  assertOneError(errors, "data/faq.yaml", "group", '"appying" is not an id in data/tags.yaml (faq-group)');
+  const errors = errorsAfter((root) => edit(root, "data/faq.yaml", /group: [a-z0-9-]+/, "group: no-such-group"));
+  assertOneError(errors, "data/faq.yaml", "group", '"no-such-group" is not an id in data/tags.yaml (faq-group)');
 });
 
 // ---------- Shape ----------
 
 test("an id used twice", () => {
-  const errors = errorsAfter((root) => edit(root, "data/faq.yaml", "id: next-round", "id: who-can-apply"));
-  assert.ok(errors.some((e) => e.includes('id "who-can-apply" is used twice')), errors.join("\n"));
+  // The second question takes the first one's id, whatever they are
+  const [first, second] = [...fs.readFileSync(path.join(repo, "data/faq.yaml"), "utf8").matchAll(/^- id: ([a-z0-9-]+)$/gm)].map((m) => m[1]);
+  const errors = errorsAfter((root) => edit(root, "data/faq.yaml", `- id: ${second}\n`, `- id: ${first}\n`));
+  assert.ok(errors.some((e) => e.includes(`id "${first}" is used twice`)), errors.join("\n"));
 });
 
 test("a date not written YYYY-MM-DD", () => {
@@ -186,14 +205,14 @@ test("a link to the wrong kind of page", () => {
 });
 
 test("a tool in related: (it goes in tools:)", () => {
-  const errors = errorsAfter((root) => edit(root, "content/research/projects/ibl-brainwidebench.md",
-    "related: [/research/projects/brainwide-map]", "related: [/resources/tools/iblsorter]"));
+  const errors = errorsAfter((root) => setField(root, "content/research/projects/ibl-brainwidebench.md",
+    "related", "[/resources/tools/iblsorter]"));
   assertOneError(errors, "ibl-brainwidebench.md: related[0]", "should be a page in /research/projects/, /partners/projects/, /partners/affiliates/, /resources/datasets/");
 });
 
 test("a tool in tools: that is not a tool", () => {
-  const errors = errorsAfter((root) => edit(root, "content/resources/datasets/brainwide-map.md",
-    "tools: [/resources/tools/iblsorter]", "tools: [/resources/datasets/behavior]"));
+  const errors = errorsAfter((root) => setField(root, "content/resources/datasets/brainwide-map.md",
+    "tools", "[/resources/datasets/behavior]"));
   assertOneError(errors, "datasets/brainwide-map.md: tools[0]", "should be a page in /resources/tools/");
 });
 

@@ -1,4 +1,4 @@
-/* A person: photo on top, then name and role, centred.
+/* A person: photo on top, then name and role, centered.
    Markup: partial components/person. A boxed person is also a panel (the
    light blue box, panel.css). */
 .person {

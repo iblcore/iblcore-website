@@ -31,8 +31,8 @@ the page: each is an id in `data/people.yaml`
   links.
 - Overview: Status, Project type, Call (`cohort`, if set), Modality, then a row
   per lead role across all the labs ("Lead PI", "Lead PIs", "Project
-  lead", "Point of contact"), Started, and Completed (only when the
-  status is `completed`). A row with no value is left out.
+  lead", "Point of contact"), and Completed (only when the status is
+  `completed`). A row with no value is left out.
 - Related: the tools it uses (`tools:`), then the pages in `related:`;
   at most 4 in all.
 - A card in the Partner projects catalogue (`/partners/projects/`) or
@@ -49,13 +49,14 @@ the page: each is an id in `data/people.yaml`
   - in the Research projects catalogue (`/research/projects/`), after
     the research projects, labeled "Partner project", with its
     status and modality tags and its card picture: `image: { src: img/partners/<file> }`
-    in its front matter (Flexible foraging has one), or else the picture
+    in its front matter (Flexible foraging and Cost-benefit decisions have one), or else the picture
     of a dataset whose `project:` names it. Without either, the card has
     no picture.
 - On the Research landing page (`/research/`) only if its path is in
   `projects.featured` in `content/research/_index.md`. The case study
   (`/partners/case-study/`) is about one partner project, named in its
-  front matter (`project:`); today Flexible foraging.
+  front matter (`project:`); today Flexible foraging. It is hidden for
+  now (`draft: true`): see the comment on that line to bring it back.
 - On the Publications page, "See project" under each of its papers; on
   each tool's page in `tools:`, a link under Used in.
 - Its Outputs list its papers (`papers:`), then every dataset and tool
@@ -72,7 +73,7 @@ the page: each is an id in `data/people.yaml`
 | A card title | Only for a collaboration of several labs, when the page title is not what the card should say ("Gonzalez-Cavelli collaboration") |
 | Status | Ongoing or completed; when completed, the date, shown as month and year |
 | Call | The call (application round) it was selected in ("Q2 2026"), stored as `cohort`. Optional: affiliates usually have none |
-| What is recorded | Modalities: Neuropixels, video, behaviour… |
+| What is recorded | Modalities: Neuropixels, video, behavior… |
 | Each lab | Name, institution, city and country (one or several places), one or two sentences on what it studies, its links ("Lab website") |
 | Each lab's people | Full names, photos, who leads, and each lead's role: Lead PI (the usual), Project lead or Point of contact |
 | Tools it uses | Only tools with a page under `/resources/tools/` |

@@ -36,9 +36,10 @@ cohort: cohort-1                # optional: id in data/tags.yaml (cohort), the
 completed:                      # when it was completed; shown once status is completed
 modality: []                    # ids in data/tags.yaml (modality)
 # Optional: the card's picture, under assets/img/partners/ (no alt
-# text: a card's picture is decoration). Shown on a partner project's
-# card; an affiliate's card has none, so leave it empty there. Without
-# one the card shows the picture of the project's dataset, if any.
+# text: a card's picture is decoration). Shown on its card on the
+# Research pages (/research/, /research/projects/), not in the Partner
+# projects catalogue; an affiliate needs none, so leave it empty there.
+# Without one that card shows the picture of the project's dataset, if any.
 #   image: { src: img/partners/<name>.webp }
 image:
 # The tools it uses: site paths in /resources/tools/. Shown first in the
@@ -56,7 +57,7 @@ labs:
     locations:
       - { city: "", country: "", region: "", latitude: 0, longitude: 0 }
     summary: ""                 # one or two sentences on what the lab studies
-    # Links under the lab, in this order, each labelled as it should read:
+    # Links under the lab, in this order, each labeled as it should read:
     #   - { label: Lab website, url: "" }   (or Website, for a group that is not a lab)
     #   - { label: CNRS profile, url: "" }
     links: []
@@ -87,7 +88,7 @@ citation_note: ""
 
 # ---------- Related ----------
 # Related: other projects or datasets worth reading next, by site path,
-# each labelled by its kind (a tool goes in tools:). Only this page shows
+# each labeled by its kind (a tool goes in tools:). Only this page shows
 # them. At most 4 in the box, tools first; not its own project:.
 related: []
 ---
@@ -98,4 +99,4 @@ What the project asks and how it goes about it, in two short paragraphs.
 
 ## Write a title {label="What the IBL Core is doing"}
 
-- What IBL Core contributes, one item per line.
+- What the IBL Core contributes, one item per line.

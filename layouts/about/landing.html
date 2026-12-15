@@ -20,17 +20,8 @@
    drawn by components/section-header. */ -}}
 {{ define "main" }}
   {{ with .Params.team }}
-    {{- $pictured := where hugo.Data.people "photo" "ne" false }}
-    {{- $groups := "" }}
-    {{- range .groups }}
-      {{- $people := slice }}
-      {{- range where $pictured "group" . }}
-        {{- $people = $people | append (dict "name" .name "photo" (partial "helpers/person.html" .).photo) }}
-      {{- end }}
-      {{- $group := partial "helpers/lookup.html" (dict "file" "tags/team-group" "id" .) }}
-      {{- $groups = printf "%s<div class=\"person-group\"><h3 class=\"label\">%s</h3>%s</div>" $groups ($group.plural | default $group.name) (partial "components/person-list.html" (dict "people" $people "photo_only" true)) }}
-    {{- end }}
-    {{ partial "page/section.html" (dict "layout" "split" "header" . "content" ($groups | safeHTML)) }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "inline/team-groups.html" .groups)) }}
   {{ end }}
 
   {{ with .Params.history }}
@@ -51,4 +42,20 @@
   {{ with .Params.pages }}
     {{ partial "page/section.html" (dict "layout" "row" "headers" .) }}
   {{ end }}
+{{ end }}
+
+{{- /* Each team group's faces under its name (styled in person.css) */}}
+{{ define "_partials/inline/team-groups.html" }}
+  {{- $pictured := where hugo.Data.people "photo" "ne" false }}
+  {{- range . }}
+    {{- $people := slice }}
+    {{- range where $pictured "group" . }}
+      {{- $people = $people | append (dict "name" .name "photo" (partial "helpers/person.html" .).photo) }}
+    {{- end }}
+    {{- $group := partial "helpers/lookup.html" (dict "file" "tags/team-group" "id" .) }}
+    <div class="person-group">
+      <h3 class="label">{{ $group.plural | default $group.name }}</h3>
+      {{- partial "components/person-list.html" (dict "people" $people "photo_only" true) }}
+    </div>
+  {{- end }}
 {{ end }}

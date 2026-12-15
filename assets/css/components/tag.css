@@ -1,5 +1,5 @@
 /* Read-only pills (Platform, Ongoing, Neuropixels). One style for every kind of tag:
-   kinds are told apart by their words and their order, never by colour.
+   kinds are told apart by their words and their order, never by color.
    Markup: partial components/tag, which writes the whole tag-list. */
 .tag {
   display: inline-flex;

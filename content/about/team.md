@@ -9,8 +9,9 @@ filter:
   plural: people
   groups:
     - { key: team-group, label: Group }
-# Former team members (the alumni group), below everyone else
-alumni: { label: Alumni, title: Former team members }
+# A group shown apart, below everyone else and outside the filter: its id
+# in data/tags.yaml (team-group), and its section's label and title
+alumni: { group: alumni, label: Alumni, title: Former team members }
 cta: join-the-team   # the band, from data/ctas.yaml
 ---
 

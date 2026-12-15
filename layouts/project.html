@@ -75,7 +75,9 @@
          below gives their references */}}
   {{- range .Params.papers }}
     {{- $paper := partial "helpers/paper-by-doi.html" . }}
-    {{- $outputs = $outputs | append (dict "label" "Paper" "text" $paper.title "url" $paper.url "description" (printf "%s, %s" $paper.journal ($paper.date.Format "2006"))) }}
+    {{- /* "Nature, 2025"; a paper with no venue: "2025" */}}
+    {{- $about := slice }}{{ with $paper.journal }}{{ $about = $about | append . }}{{ end }}
+    {{- $outputs = $outputs | append (dict "label" "Paper" "text" $paper.title "url" $paper.url "description" (delimit ($about | append ($paper.date.Format "2006")) ", ")) }}
   {{- end }}
   {{- /* Datasets and tools name their project, so the link is written once, on them */}}
   {{- range partial "helpers/pages-pointing-to.html" (dict "field" "project" "page" .) }}

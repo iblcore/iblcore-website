@@ -8,8 +8,8 @@ recorded in the planning doc (Type and colour).
 | You want to... | Where it goes |
 | --- | --- |
 | Change the markup: what elements there are and what they contain | the partial (`layouts/partials/...`) |
-| Change how anything looks or is laid out: colour, size, spacing, rows, columns, what happens on a phone | the component's CSS file in this folder |
-| Use a colour, size, spacing or corner value | only ever a variable from `tokens.css` |
+| Change how anything looks or is laid out: color, size, spacing, rows, columns, what happens on a phone | the component's CSS file in this folder |
+| Use a color, size, spacing or corner value | only ever a variable from `tokens.css` |
 
 Partials hold structure and content, with one class per element that says what
 it is. All styling, layout included, lives in CSS. There are no utility or
@@ -60,7 +60,7 @@ Two exceptions keep related styles together:
   the same file: `card-list` in `card.css`. The section's layouts live in `section.css`.
 - **A component's file may fit the components inside it**: their spacing,
   size, order and alignment, and the frame or lines where they meet it. It
-  never changes their own look (text colour, font weight, hover). For
+  never changes their own look (text color, font weight, hover). For
   example, `section.css` makes subsection titles smaller in the aside's
   box (`.section__aside .panel .subsection-header__title`), and
   `card.css` swaps a thumbnail's frame for a line in a stacked card
@@ -84,11 +84,11 @@ Names follow a few patterns:
 
 | Folder | What goes in it | Now |
 | --- | --- | --- |
-| `tokens.css` | Every colour, type size, spacing step, corner radius and width, as variables. Change values here. | |
+| `tokens.css` | Every color, type size, spacing step, corner radius and width, as variables. Change values here. | |
 | `base.css` | Plain HTML elements, the `.container`, and `.prose` for Markdown text. | |
 | `site/` | The frame every page gets, included by the base template. Changing it changes every page. | `head` (no CSS), `header` (with the skip link), `mobile-menu`, `footer` |
 | `page/` | The large parts a page template stacks: the top of the page, its sections, the call to action. | `hero`, `page-header`, `section` (layouts), `cta` |
-| `components/` | The styled pieces, used on many kinds of page. | `button`, `label`, `section-header`, `subsection-header`, `text`, `icon`, `tag`, `card`, `card-list`, `person`, `person-list`, `link`, `link-list`, `glance`, `stats`, `contents`, `citations`, `figure`, `lab`, `filter-bar`, `breadcrumbs`, `thumbnail`, `avatar`, `calendar-date`, `subnav`, `chip`, `gradient-bar`, `logo`, `panel`, `numbered-list`, `timeline`, `logo-list`, `funder-list`, `question-list`, `quote`, `social-links` (and `access`, `task`, with no CSS of their own) |
+| `components/` | The styled pieces, used on many kinds of page. | `button`, `label`, `section-header`, `subsection-header`, `text`, `icon`, `tag`, `card`, `person`, `link`, `glance`, `stats`, `contents`, `citations`, `figure`, `lab`, `filter-bar`, `breadcrumbs`, `thumbnail`, `avatar`, `calendar-date`, `subnav`, `chip`, `gradient-bar`, `logo`, `panel`, `numbered-list`, `timeline`, `logo-list`, `funder-list`, `question-list`, `quote`, `social-links` (and `access`, `task`, `card-list`, `person-list`, `link-list`, with no CSS of their own: they are styled in `card.css`, `person.css`, `link.css`) |
 
 The files are joined into one stylesheet by `layouts/partials/site/head.html`:
 `tokens.css`, `base.css`, then everything in `components/`, `page/` and
@@ -130,7 +130,7 @@ breakpoints.
   text (`--underline-offset`) so it clears them. It marks links in running
   text, section-header links and the current area in the main menu. To hide
   it in a component, set only `text-decoration-line: none`; the
-  `text-decoration` shorthand also wipes the pink colour and thickness.
+  `text-decoration` shorthand also wipes the pink color and thickness.
 
 ## Hover
 
@@ -144,7 +144,7 @@ breakpoints.
   where pink is too faint to read as text; there the pink underline marks
   hover and the current page. The navy sections are listed in
   `base.css`; a new one is added there.
-- Controls change their shape's colour instead: the pink button darkens
+- Controls change their shape's color instead: the pink button darkens
   (`--color-accent-hover`), outline buttons and chips get a stronger border,
   icon circles turn pink.
 - Every hover fades in over `--transition` (0.2s), and is instant for readers
@@ -170,7 +170,7 @@ later needs `position: relative; z-index: 1` to sit above that layer.
 
 A new kind of card uses this one if it only differs in its media or layout.
 Anything with a different structure is its own component: the person card,
-the publication row that opens in place, the home page's tall coloured tiles.
+the publication row that opens in place, the home page's tall colored tiles.
 
 ## Page text
 

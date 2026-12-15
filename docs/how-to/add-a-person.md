@@ -12,6 +12,7 @@ First work out which of these the person is:
 | IBL Core staff, a PI on the scientific board, on the Scientific Advisory Board, or a former team member (alumni) | 1, 2, 3 |
 | Someone in a partner or affiliate lab | 1, 2, 4 |
 | Both (a PI who also leads a partner lab) | 1, 2, 3, 4: one entry, named in both places |
+| The lead of a research project who is not on the team | 1, then add their id to the project's `leads:`. Their entry goes in the "Research project leads" part of `data/people.yaml`, under a comment naming the project, usually with `photo: false`: they show by name only, in its Overview |
 
 ## What you get
 
@@ -48,7 +49,7 @@ The id is their name, lower case, hyphens for spaces, no accents:
 
 **Team member:** in the team part at the top, among their group. The
 file's order is the order on the Team page: staff and PIs are in order
-of surname (Black, Chapuis, Faulkner…), so put a new one in their place;
+of surname (Black, Faulkner, Jenkins…), so put a new one in their place;
 the Advisory Board is not, so add a new member at the end of it.
 Alumni have a part of their own, after the Advisory Board.
 
@@ -145,8 +146,8 @@ says Postdoc, and Overview names her as Project lead.
   text about them are not tied to the id, and the check cannot see them.
 - **Stop and ask before removing a lab's lead, or the person the case
   study quotes.** That is not a list edit: a lab without its lead loses
-  its Lead PI row, and the case study needs its quote (the check fails
-  without one). Ask who replaces them, or whether the lab, project or
+  its Lead PI row, and the case study's quote, when it has one, names
+  someone on its project (the check fails if they are gone). Ask who replaces them, or whether the lab, project or
   case study changes too. Never pick a replacement yourself.
 - **Move someone between groups** (staff to PI): change `group` and move
   the entry to its place in the order.

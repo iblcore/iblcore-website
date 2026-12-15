@@ -22,7 +22,7 @@ papers:
 
 ## One protocol for comparing models of brain-wide activity {label="What it is"}
 
-![Animated overview of IBL BrainWideBench: the dataset, the three task suites, and how to submit.](images/ibl-brainwidebench.mp4 "A 34-second overview of the dataset, the task suites and the submission route.")
+![Animated overview of IBL BrainWideBench: the dataset, the three task suites and how to submit.](images/ibl-brainwidebench.mp4 "A 34-second overview of the dataset, the task suites and the submission route.")
 
 IBL BrainWideBench is an evaluation suite for models trained on brain-wide
 spiking activity. The data comes from the [Brain-wide Map](/research/projects/brainwide-map), Neuropixels

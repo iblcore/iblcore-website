@@ -48,8 +48,30 @@
 .hero__image {
   width: 100%;
   max-width: 35rem;
+  height: auto;
   justify-self: center;
   mix-blend-mode: screen;
+}
+
+/* A video and its pause button, in the corner below it */
+.hero__media {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 35rem;
+}
+
+.hero__media .hero__image {
+  display: block;
+}
+
+.hero__pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--tap-target);
+  padding: 0;
+  border-radius: 50%;
 }
 
 @media (min-width: 1100px) {

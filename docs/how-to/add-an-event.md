@@ -5,7 +5,7 @@ card that links to the event's own site, or to nothing, so its own text
 has to say what the event is. "Add an event page" means adding an entry
 here.
 
-**Event or news?** An event we run or co-organise (a course, a
+**Event or news?** An event we run or co-organize (a course, a
 hackathon, a workshop, a meeting) goes here, whether it is coming up or
 already past. Something that happened or was published goes in
 `data/news.yaml` ([add-a-news-item.md](add-a-news-item.md)). When a
@@ -41,13 +41,13 @@ edit and no rebuild. Without JavaScript a card shows neither.
 
 | Needed | Notes |
 | --- | --- |
-| Title | The event's own name, as its organisers write it |
+| Title | The event's own name, as its organizers write it |
 | Dates | The first day, and the last day if it lasts more than one |
 | Where | "City, Country", or a venue and country ("Janelia Research Campus, United States"); "Online" for an online event |
 | Format | In person or online |
 | Type | Course, hackathon, workshop or meeting |
 | One or two sentences | Plain text: what it is about and who it is for. If the requester gives only bare facts, write those and ask for more; never invent details |
-| Its site | Optional: the event's own page (programme, registration) |
+| Its site | Optional: the event's own page (program, registration) |
 | Its project | Optional: the project on this site that runs it (a partner or affiliate, a research project) |
 
 If the requester gives only a link, read the event's page and draft the

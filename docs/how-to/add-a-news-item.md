@@ -5,7 +5,7 @@ card that links to an article elsewhere, to a page on this site, or to
 nothing, so its own text has to say what happened. "Add a news page" means
 adding an entry here.
 
-**News or event?** An event we run or co-organise (a workshop, a course,
+**News or event?** An event we run or co-organize (a workshop, a course,
 a hackathon) goes in `data/events.yaml`, on the Events page ([add-an-event.md](add-an-event.md)), whether it
 is coming up or past. A news item is for something that happened or was
 published. When a request could be either ("we ran a workshop at SfN"),

@@ -4,6 +4,11 @@ title: "IBL Core"
 
 params:
   description: "International Brain Laboratory Core: open data, tools and expertise for brain-wide neuroscience."
+  # The kinds of page (page_kind, set by each folder's cascade), in the
+  # order they are listed wherever pages of several kinds appear
+  # together (Outputs, Used in, the Publications catalogue). A kind not
+  # here stops the build (helpers/page-kind).
+  page_kinds: [project, dataset, tool]
   # The picture a link preview shows for a page without one of its own
   share_image: "images/brainwide-map-insertions.jpg"
   # Umami analytics, through this site's own proxy (functions/, lib/;

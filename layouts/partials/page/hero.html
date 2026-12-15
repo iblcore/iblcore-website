@@ -20,7 +20,11 @@
    image        src (path under static/) and alt. Its black background
                 disappears into the navy, so use a picture drawn on black.
                 It is the first thing on the page: loaded first, with its
-                size, so the text does not jump when it arrives. */ -}}
+                size, so the text does not jump when it arrives. A .mp4
+                plays muted on a loop, with a pause button (hero-video.js);
+                it needs a still picture of the same name in .jpg, shown
+                while it loads and instead of it to anyone whose system
+                asks for less motion. Keep it small (about 3 MB). */ -}}
 <section class="hero">
   <div class="hero__inner container">
     <div class="hero__text">
@@ -40,8 +44,24 @@
       {{- end }}
     </div>
     {{- with .image }}
+    {{- if strings.HasSuffix .src ".mp4" }}
+    {{- $poster := replace .src ".mp4" ".jpg" }}
+    {{- if not (os.FileExists (path.Join "static" $poster)) }}{{ errorf "page/hero: the video %s needs a still picture, static/%s" .src $poster }}{{ end }}
+    {{- $image := partial "helpers/image.html" (dict "src" $poster) }}
+    <div class="hero__media">
+      {{- /* Started by hero-video.js, which also shows the button */}}
+      <video class="hero__image" src="{{ .src | relURL }}" poster="{{ $image.src }}" width="{{ $image.width }}" height="{{ $image.height }}"
+        aria-label="{{ .alt }}" muted loop playsinline preload="auto"></video>
+      <button class="hero__pause button outline-inverse" type="button" hidden>
+        <span class="hero__pause-icon" data-when="playing">{{ partial "components/icon.html" (dict "name" "pause") }}</span>
+        <span class="hero__pause-icon" data-when="paused" hidden>{{ partial "components/icon.html" (dict "name" "play") }}</span>
+        <span class="visually-hidden">Pause the animation</span>
+      </button>
+    </div>
+    {{- else }}
     {{- $image := partial "helpers/image.html" (dict "src" .src) }}
     <img class="hero__image" src="{{ $image.src }}" width="{{ $image.width }}" height="{{ $image.height }}" alt="{{ .alt }}" fetchpriority="high">
+    {{- end }}
     {{- end }}
   </div>
 </section>

@@ -1,5 +1,5 @@
 ---
-title: Ephys Autism
+title: Autism
 description: Neuropixels recordings and complete training histories from three genetic mouse models of autism and wild-type controls, all performing the standardized IBL decision-making task.
 weight: 6
 image:

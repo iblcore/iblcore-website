@@ -3,7 +3,7 @@ title: "Case study: Cazettes Lab"
 description: "Bringing a foraging study into the IBL ecosystem: how the IBL Core helped a partner lab in Marseille turn a new decision-making experiment into data that others can reuse."
 weight: 3
 draft: true   # hidden for now; to bring it back, delete this line and restore its block on the Partners page and its menu entry
-layout: case-study   # layouts/partners/case-study.html. Wording from the mockup (CaseStudy).
+layout: case-study   # layouts/partners/case-study.html
 # The partner project this case study is about: the quote's person is
 # looked up there (name, photo, lab, institution).
 project: /partners/projects/flexible-foraging
@@ -25,7 +25,7 @@ Read more on the [Flexible foraging project page](/partners/projects/flexible-fo
 
 ## Large, complex data that needed a common format {label="The challenge"}
 
-Answering the question means comparing neural activity across many animals and tasks. That needs large datasets that are processed the same way, checked for quality, and easy for others to reuse, which is hard for a single lab to build on its own.
+Answering the question means comparing neural activity across many animals and tasks. That needs large datasets that are processed the same way, checked for quality and easy for others to reuse, which is hard for a single lab to build on its own.
 
 ## Engineering support, step by step {label="What the IBL Core did"}
 

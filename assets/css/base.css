@@ -1,7 +1,7 @@
 /* IBL Core base styles.
 
    Plain HTML elements, the page container and two helpers. Everything here
-   uses the variables in tokens.css; no raw colours, sizes or spacing.
+   uses the variables in tokens.css; no raw colors, sizes or spacing.
    Components and sections style themselves in their own files. */
 
 /* ---------- Inter ----------

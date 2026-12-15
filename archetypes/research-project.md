@@ -51,7 +51,7 @@ citation_note: ""
 
 # ---------- Related ----------
 # Related: other projects or datasets worth reading next, by site path,
-# each labelled by its kind (a tool goes in tools:). Only this page shows
+# each labeled by its kind (a tool goes in tools:). Only this page shows
 # them. At most 4 in the box, tools first; not its own project:.
 related: []
 ---

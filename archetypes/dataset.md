@@ -40,8 +40,8 @@ stats:
 # project page lists this dataset under Outputs.
 project: ""
 modality: [neuropixels, behavior]       # ids from data/tags.yaml (modality); also the catalogue's filter
-# Optional: the task the mice performed, as an id from data/tasks.yaml. At a
-# glance shows its name, and a subsection after the page's text, "The
+# Optional: the task the mice performed, as an id from data/tasks.yaml.
+# Overview shows its name, and a subsection after the page's text, "The
 # task", its description and figure. Leave empty for a task not in that file, and
 # describe the task in text.
 task: ibl
@@ -77,7 +77,7 @@ citation_note: ""
 
 # ---------- Related ----------
 # Related: other projects or datasets worth reading next, by site path,
-# each labelled by its kind (a tool goes in tools:). Only this page shows
+# each labeled by its kind (a tool goes in tools:). Only this page shows
 # them. At most 4 in the box, tools first; not its own project:.
 related: []
 ---

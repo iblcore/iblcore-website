@@ -1,16 +1,16 @@
 /* IBL Core design tokens.
 
-   Every colour, size and spacing value the new site uses is defined here, once.
+   Every color, size and spacing value the new site uses is defined here, once.
    Other CSS files use these variables and never write raw values.
 
-   Colour names follow one pattern: plain for the main version, -muted for the
+   Color names follow one pattern: plain for the main version, -muted for the
    softer one, -inverse for use on navy (--color-primary).
 
    The values were agreed on the mockup canvas and are recorded in the
    planning doc (Type and colour). Change them here, not in component CSS. */
 
 :root {
-  /* ---------- Colours ---------- */
+  /* ---------- Colors ---------- */
   --color-primary: #00284a;            /* header, page headers, stats strips, footer, headings, icons */
   --color-accent: #ce2c97;             /* arrows, buttons, link underlines, labels */
   --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, #000); /* pink button on hover */
@@ -99,7 +99,8 @@
   --width-lead: 60ch;      /* leads under page titles, section intros */
   --width-text: 80ch;      /* running text; 68ch beside a side column (section.css) */
   --width-aside: 21.25rem; /* 340px right-hand column on detail pages */
-  --tap-target: 2.75rem;   /* 44px minimum for links, buttons, chips */
+  --tap-target: 2.75rem;   /* 44px minimum for links and buttons */
+  --chip-height: 2.125rem; /* 34px filter chips: smaller, still easy to tap */
   --width-dropdown: 16rem;      /* 256px least width of a menu drop-down */
   --width-footer-nav: 26.25rem; /* 420px footer links, two columns */
   --height-menu-row: 3.5rem;    /* 56px rows of the phone menu */
@@ -118,6 +119,7 @@
   --icon-content: 1.75rem;      /* 28px: content icons without a circle (a tool's How to get started) */
   --icon-stroke-content: 2.4;   /* the thicker line of content icons (in circles, in a button row) */
   --icon-circle: 3.5rem;        /* 56px content icons */
+  --icon-circle-small: 2.75rem; /* 44px: the footer's social icons */
   --avatar: 4.5rem;           /* 72px round photos: cards, people */
   --avatar-large: 7rem;       /* 112px round photos: Team page, lead scientists */
   --card-image: 9.5rem;       /* 152px picture beside a card's text */

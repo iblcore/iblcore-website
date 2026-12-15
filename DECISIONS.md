@@ -76,9 +76,11 @@ The README says how the site works; this file says why it is that way.
   straight after a `##` heading floats right, two fifths wide, beside
   that section's text (base.css), as the task does on dataset pages.
   Anywhere else a figure is full width.
-- **No dates on research projects** (2026-12-15): Started and Completed
-  show only on partner projects and affiliates; the research projects'
-  made-up dates were removed. **Cohort is shown as "Call"**, its value the
+- **No dates on research projects** (2026-12-15): Completed shows only
+  on partner projects and affiliates; the research projects' made-up
+  dates were removed. **No start dates at all** (2026-12-15): every
+  partner page had the same made-up one, so the `started:` field and
+  its Overview row were removed. **Cohort is shown as "Call"**, its value the
   quarter ("Q2 2026"); the field and tag ids stay `cohort`, `cohort-1`.
 - **Dated ids.** A news item, an event and a job opening end their id
   with a year and month (`swc-summer-course-2026-08`,
@@ -92,7 +94,7 @@ Wording marked "still to agree" is the mockup's, used as it is until
 agreed.
 
 - **About landing.** The team shows every staff member and PI with a
-  photo, in two labelled rows (`groups: [staff, pi]`), photos only, not a
+  photo, in two labeled rows (`groups: [staff, pi]`), photos only, not a
   first few. Strategic priorities shows the three priority groups (what
   we study, how we work, what we value), not the three themes the home
   page already shows; each group's one-line summary is its `description`
@@ -108,18 +110,21 @@ agreed.
   card texts are kept to two lines each so the cards line up; the news
   section is "What's new"; the funders line says "these organizations".
   The 2025 and 2026 milestones were rewritten and confirmed (the end of
-  IBL's first phase, then the move to IBL Core). The hero shows a copy of
-  the Brain-wide Map picture cropped close to the brain
-  (`images/brainwide-map-insertions-hero.jpg`), capped at 35rem wide;
-  the uncropped picture stays for link previews and its thumbnail. The
-  crop is only 573px wide, so a larger export would be sharper on
-  high-resolution screens.
+  IBL's first phase, then the move to IBL Core). The hero first showed
+  a still of the Brain-wide Map insertions; on 2026-12-15 it became a
+  looping video of the brain (`images/brainwide-map-hero.mp4`, from
+  video_bwm_baseline_normalized_notext_dark.mp4, cropped close to the
+  brain and compressed from 25.7 MB to 3 MB at 912x768), with a still
+  frame of the same name in .jpg, a pause button (accessibility asks for
+  one on anything that moves for over five seconds) and the still alone
+  for readers who ask for less motion. Capped at 35rem wide; the
+  uncropped picture stays for link previews and its thumbnail.
 - **Breathing from video's labs.** Neither has a website link: the old
   data only had a faculty home page and an article for the Sleep
   Neurobiology Research Group, and nothing for Joaquin Gonzalez's group at
   NYU, whose name ("Gonzalez group") is also a placeholder to confirm.
 - **Partner project wording to check** (at the end, before the switch).
-  The paragraphs under "The question" and "What the Core is doing" are the
+  The paragraphs under "The question" and "What the IBL Core is doing" are the
   old site's text, word for word. Written new for the redesign, and to be
   checked: each page's title and one-line description, the two section
   headings on each page, the card titles of the two collaborations
@@ -127,7 +132,7 @@ agreed.
   the list page's description and band text (from the mockup). The old
   full titles (in the old `data/projects.yaml`) could serve as the
   descriptions. On Shared neuroscience software, the paragraphs under
-  "What the Core is doing" describe the whole collaboration's work, not
+  "What the IBL Core is doing" describe the whole collaboration's work, not
   only the Core's. "Gonzalez group" is a placeholder name, and Cost-benefit
   decisions does not list Andreas Lüthi, whom the old title names.
 - **Affiliate text to write.** Each affiliate page has two placeholder
@@ -181,11 +186,11 @@ agreed.
   and Lightning Pose, whose text waits for the tool pages.
 - **Tools.** The catalogue follows its mockup (ToolsCatalogue), but its
   filters do not: one filter, Category (a tool can have several), in place
-  of the mockup's Task and Type, which matched one tool each; and an
-  optional status (In development, Community tool) shown as the card's
-  label and in Overview. Which tools have a status is still to say;
-  none has one yet. The header says "filter by category", and the search
-  "Search tools", not "Search tools by name or task". The
+  of the mockup's Task and Type, which matched one tool each; and a
+  status (Stable, In development, Community tool), required since
+  2026-12-15, shown as the card's label and in Overview. The header
+  says "filter by category", and the search "Search tools", not
+  "Search tools by name or task". The
   tool page does not follow its mockup (ToolDetailColumnShaded), which
   was set aside: it is built like a dataset page, with a short
   introduction, How to get started (a row of buttons with icons:
@@ -194,19 +199,11 @@ agreed.
   (its `papers:`), and Overview beside them, and no code.
   `type` is a Hugo word (it picks the template), so a tool page has
   no field by that name. Cards have no icons (the mockup gives each tool one); a
-  tool with an image (front matter) shows it on its card, and none has
-  one yet. Still to fill in:
-  - Introductions: only Spike sorting (the mockup's text), Alignment
-    GUI (the old site's) and mtscomp (from its GitHub README) have one. The old site's Lightning Pose text
-    describes IBL's video pipeline rather than the tool, so it is not
-    used.
-  - Links: only ONE (code), Spike sorting (code), Alignment GUI
-    (documentation, the iblapps wiki), Lightning Pose (documentation) and
-    Datoviz (documentation) have any. IBL rig software has none, so its
-    page shows only Overview.
-  - Used in: only Spike sorting has it (from the mockup's list, now
-    written as `tools:` on those four pages).
-  - No tool lists a paper of its own yet.
+  tool with an image (front matter) shows it on its card.
+  - 2026-12-15: Spike sorting became iblsorter and Alignment GUI became
+    IBL alignment GUI (their ids changed too, as the site was not live);
+    IBL rig software was removed for now. Every tool's introduction was
+    rewritten from its own documentation.
   - The mockup's Brainbox and Ephys Atlas are not tools here: Brainbox
     was dropped and Ephys Atlas is a research project. The Resources
     landing shows three tools, not the mockup's four. No tool is about
@@ -269,10 +266,10 @@ agreed.
   the page's filter (`values:`) and always show. On phones the dates sit above the text,
   day and month on one line, not beside it as on desktop. Still to
   decide:
-  - Neural Modelling links to its programme page (acnei.org); the old
+  - Neural Modelling links to its program page (acnei.org); the old
     site also had an "Apply by 15 October" link. SpikeInterface hackathon
     has no site, so its card is not a link.
-  - The old site's co-organisers, audience and map coordinates are not
+  - The old site's co-organizers, audience and map coordinates are not
     used.
   - Events are listed newest first, as in the mockup, so upcoming ones
     come first, but the furthest away at the top.
@@ -287,7 +284,7 @@ agreed.
   shorter ones, and drop their tags, as in the mockup (as the dataset
   cards on the Resources landing do).
 - **Case study.** Built from its mockup (CaseStudy), without its Results
-  part, and with "What the Core did" as a list rather than the mockup's
+  part, and with "What the IBL Core did" as a list rather than the mockup's
   steps on a vertical line. Placeholders from the mockup, to replace
   before the switch: "[DATE TO CONFIRM]" on the first step and Fanny
   Cazettes' quote ("to be collected"). The picture is the full width of
@@ -300,7 +297,7 @@ agreed.
   its DOI):
   - Author order follows the publisher: the Brain-wide Map paper is now
     "International Brain Laboratory, Meshulam, L., Angelaki, D., et al."
-    (was "..., Benson, B., Benson, J., et al."), and the behaviour paper
+    (was "..., Benson, B., Benson, J., et al."), and the behavior paper
     names "The International Brain Laboratory".
   - Paper links go to the DOI (doi.org), which forwards to the publisher,
     not straight to the publisher's page.

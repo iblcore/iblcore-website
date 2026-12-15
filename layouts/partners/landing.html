@@ -4,10 +4,11 @@
    Top to bottom: the page header, then four sections, all from front
    matter, then the band above the footer (cta):
 
-   labs       header fields; on the right, a card for each partner project
-              (helpers/project-card, without description and tags)
+   labs       header fields; on the right, a card for each page in the
+              folder its link points to (/partners/projects/), by
+              helpers/project-card, without description and tags
    pages      a row of headers side by side, each with its link
-              (Affiliates, Case study, How to apply)
+              (Affiliates, How to apply)
    questions  header fields, and faq: questions from data/faq.yaml
    cta        the band: an id in data/ctas.yaml (its text is the FAQ
               answer about the next round)
@@ -17,7 +18,7 @@
 {{ define "main" }}
   {{ with .Params.labs }}
     {{- $cards := slice }}
-    {{- range (partial "helpers/get-page.html" (dict "path" "/partners/projects" "from" .File.Path)).Pages }}
+    {{- range (partial "helpers/get-page.html" (dict "path" .link.url "from" $.File.Path)).Pages }}
       {{- /* Shorter than in the catalogue: no description or tags */}}
       {{- $cards = $cards | append (partial "helpers/project-card.html" .) }}
     {{- end }}

@@ -54,7 +54,7 @@
   description: Write to info@iblcore.org about partnerships, data or tools.
   button: { text: Contact us, url: /about/contact/ }
 
-# The About pages' bands, from the mockups.
+# The About pages' bands.
 - id: join-the-team
   title: Want to join the team?
   description: "Engineers, data scientists and scientific staff: see how to join us."

@@ -33,8 +33,8 @@ marked (checked); keep to the rest when adding anything.
 - **References.** Data entries and tags by id (checked); pages by full
   site path, leading slash, no trailing slash (`/research/projects/aging`,
   checked, with the kind of page: a `project:` must be a project, a
-  `tools:` entry a tool; `project_page`, `tool_page`, `detail_page` in the
-  schema's types); papers by DOI (checked). Which page writes which link:
+  `tools:` entry a tool; `project_page`, `partner_page`, `tool_page`,
+  `related_page` in the schema's types); papers by DOI (checked). Which page writes which link:
   the README's "Links between pages". Never by display name or short name.
 - **Field names.** snake_case. `name` for what something is called (a
   tag, a person, a funder), `title` for an item with a heading (news, an
@@ -83,7 +83,7 @@ allows only that value (`=platform | =personal`: one of a few).
 
 - `data:` one entry per data file; `data/tags.yaml` is checked block by
   block, as `tags/<block>` (`tags/*` covers the plain ones).
-- `common:` fields every page may have (Hugo's own: `layout`, `cta`...).
+- `common:` fields every page may have (Hugo's own, such as `layout`, and the site's `cta`...).
 - `pages:` one entry per kind of page, by file glob; the first match wins.
   `archetype:` names the archetype that makes those pages.
 - `types:` named shapes used in more than one place.
@@ -137,7 +137,7 @@ write it with the existing types. If it is really needed, add one case to
   or other docs; point to the schema.
 - Tests (`scripts/check-data.test.mjs`) cover kinds of mistake, not
   fields: a new field needs no test. Add a test only for new checker
-  behaviour.
+  behavior.
 - If an error message is unclear, improve the message in `check-data.mjs`
   rather than adding a comment to the schema.
 

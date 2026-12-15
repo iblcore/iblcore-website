@@ -152,17 +152,10 @@ The steps use a made-up kind, benchmarks, in
    checks the archetype against the same fields. Rules and wording:
    [../data-checks.md](../data-checks.md), "A new kind of page".
 
-5. **Teach the shared helpers the new kind.** Three helpers list the
-   kinds by name. Leave one out and the new pages are quietly missing,
-   with no error:
-   - `layouts/partials/helpers/pages-pointing-to.html`: the
-     `slice "project" "dataset" "tool"`. Without the kind there, a page
-     of it is never found by `project:` or `tools:`, so it is missing
-     from its project's Outputs and its tools' Used in.
-   - `layouts/partials/helpers/paper-pages.html`: `$order`. Without it,
-     the Publications page has no "See benchmark" for its papers.
-   - `layouts/partials/helpers/page-kind.html`: its comment, which names
-     the kinds.
+5. **Add the kind to `page_kinds` in `hugo.yaml`**, where it falls in
+   the order pages of several kinds are listed in (Outputs, Used in,
+   the Publications page): `[project, dataset, tool, benchmark]`. The
+   build stops on a page whose kind is not there.
 
    The order in each list is the order readers see.
 
@@ -196,7 +189,7 @@ The steps use a made-up kind, benchmarks, in
    steps, changing or removing, check, common mistakes. Add it to the
    table in AGENTS.md ("First, find the how-to") and in
    `docs/README.md`, and add the kind to AGENTS.md's "What is a page and
-   what is not". In README.md add the template to "How it is organised",
+   what is not". In README.md add the template to "How it is organized",
    the archetype to its `archetypes/` row, and the pages to "Pages built
    so far".
 
@@ -224,9 +217,6 @@ desktop and a phone width (the boxes come first on a phone), at:
   or a name that says what it is (`project_type`, `tool_category`).
 - **`page_kind` set on each page,** or left out. It belongs in the
   folder's cascade, once.
-- **The kind missing from `pages-pointing-to` or `paper-pages`.** Nothing
-  fails; the Outputs, Used in or "See …" links are just not there.
-  Check the other side of each link (above).
 - **Writing the other side of a link** (the dataset listing its tools'
   pages in the text, a project listing its benchmarks in `outputs.links`).
   The other page shows it by itself.

@@ -1,6 +1,6 @@
 {{- /* Returns, for each paper, the pages on this site that point to it: a
    map from the paper's id (data/papers.json) to a list of (dict "kind"
-   "url"), projects first, then datasets, then tools. Built once
+   "url"), in the order of page_kinds in hugo.yaml. Built once
    per build (partialCached), for the Publications catalogue's "See
    project" links.
 
@@ -10,7 +10,7 @@
    A page points to a paper when it lists one of the paper's DOIs in
    papers: (the same field on projects, datasets and tools). Its kind is
    helpers/page-kind. */ -}}
-{{- $order := slice "project" "dataset" "tool" }}
+{{- $order := site.Params.page_kinds }}
 {{- $found := slice }}
 {{- range site.RegularPages }}
   {{- $page := . }}

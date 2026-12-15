@@ -158,8 +158,8 @@ social:
 A service with no icon needs one: `assets/icons/<name>.svg`, drawn like
 the others (a line drawing, `viewBox="0 0 44 44"`, `fill="none"`,
 `stroke="currentColor"`, `stroke-width="2"`, `aria-hidden="true"`), so it
-takes the site's colours. Ask the requester for it or say it is missing;
-do not paste a service's coloured logo. `just check` stops on an `icon`
+takes the site's colors. Ask the requester for it or say it is missing;
+do not paste a service's colored logo. `just check` stops on an `icon`
 with no file.
 
 Our LinkedIn address is also written in the band "Stay in the loop"

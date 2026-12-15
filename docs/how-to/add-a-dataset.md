@@ -27,7 +27,7 @@ the page's own text.
 | A card picture | At least 1150px wide; an illustration rather than a photo works best |
 | Four stats | From the released data: value and label ("138,545" Trials) |
 | The project it came from | A page under Research or Partners, if there is one |
-| What was recorded | Modalities: Neuropixels, widefield, behaviour, video… |
+| What was recorded | Modalities: Neuropixels, widefield, behavior, video… |
 | The task | If the mice ran a task in `data/tasks.yaml` (the IBL task is `ibl`) |
 | Where to get it | A link per route: ONE, DANDI, the Data Explorer… |
 | What it contains | The kinds of data, to match against `data/dataset_contents.yaml` |

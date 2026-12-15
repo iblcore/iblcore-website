@@ -1,6 +1,4 @@
 # The site menu (header drop-downs, phone menu panel, footer).
-# Paths are the proposals from the planning doc's page list; whether to move
-# to them or keep the current paths is still an open question.
 
 # The five areas of the site, in menu order: each has a landing page (url)
 # and the pages listed in its drop-down.

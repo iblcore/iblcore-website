@@ -17,7 +17,7 @@ example, changing and removing, and common mistakes.
 | A policy to download | [Policies](#policies) |
 | A date in our story (2016, 2017…) | [Milestones](#milestones) |
 | A strategic priority or theme | [Strategic priorities](#strategic-priorities) |
-| A behavioural task | [Tasks](#tasks) |
+| A behavioral task | [Tasks](#tasks) |
 | A row of a dataset's "What's in the dataset" | [Dataset contents](#dataset-contents) |
 
 Other lists have a guide of their own: news
@@ -123,13 +123,14 @@ page's own `cta:` wins over its folder's. Today:
 | Partners | `have-a-project` | `content/partners/_index.md` |
 | Partner projects, and every partner project | `become-a-partner` | `content/partners/projects/_index.md` (`cta` and `cascade`) |
 | Affiliates, and every affiliate | `become-an-affiliate` | `content/partners/affiliates/_index.md` (`cta` and `cascade`) |
-| Case study | `could-your-lab-be-next` | `content/partners/case-study.md` |
+| Case study (hidden for now) | `could-your-lab-be-next` | `content/partners/case-study.md` |
 | How to apply | `read-the-faq` | `content/partners/apply.md` |
 | FAQ | `contact-us` | `content/partners/faq.md` |
 | News and events; News | `follow-our-news` | `content/news/_index.md`; `content/news/posts/_index.md` |
 | Events | `run-an-event` | `content/news/events/_index.md` |
 | About | `questions` | `content/about/_index.md` |
 | Team, History, Strategic priorities, Governance, Funding, Careers, Contact | `join-the-team`, `meet-the-team`, `work-on-these-questions`, `policy-questions`, `fund-us`, `stay-in-the-loop`, `thinking-of-a-collaboration` | each page's file in `content/about/` |
+| A job advert | `questions` | its file in `content/about/careers/` |
 
 The home page, Publications and "Page not found" have no band.
 
@@ -230,7 +231,7 @@ papers (registry entries, code, data releases), each written out once.
 **Where it shows.** In How to cite on each dataset, project or tool page
 that lists its id in `citations:`, after the page's papers, with a
 label for its type and a Copy citation button (which copies the text
-without the Markdown). Today only dataset pages list any.
+without the Markdown).
 
 **What to ask for.** The full reference as it should be cited (or the
 DOI or address to build it from), and the pages that should list it.
@@ -265,13 +266,13 @@ follows. Before removing, take its id out of each page's `citations:`
 
 ## Job openings
 
-**What it is.** `data/roles.yaml`: the open positions. It is empty now
-(`[]`), with a commented example above.
+**What it is.** `data/roles.yaml`: the open positions, with a commented
+example above them. With none, it is `[]`.
 
 **Where it shows.** The Careers page (`/about/careers/`), under Current
 vacancies: one card per role, in file order. With no roles, the card
 "No open positions right now" shows instead (its words are in
-`content/about/careers.md`, `vacancies.empty`).
+`content/about/careers/_index.md`, `vacancies.empty`).
 
 **What to ask for.** The title; the team (Engineering, Science); one or
 two sentences on the role; the tags (Full time, the place); the closing
@@ -324,8 +325,8 @@ advert with it: the page in `content/about/careers/` and its path in
 
 **Common mistakes.**
 
-- **A page for the role** (`/about/careers/<role>/`, as in the file's
-  commented example). Roles are never pages; that path fails the check.
+- **An advert page with no entry in `data/roles.yaml`**, or the other
+  way round. The card and its page go together: add both, delete both.
 - **Leaving `[]` above or below the new entry.** The file is either `[]`
   or a list of entries.
 - **Markdown in `description`.** It shows as typed.
@@ -341,7 +342,7 @@ each.
 - **Funding** (`/about/funding/`), Who supports the IBL Core: the logo,
   the name and what it funds.
 
-**What to ask for.** The organisation's name, one sentence on what it
+**What to ask for.** The organization's name, one sentence on what it
 funds, and its logo.
 
 **The entry.**
@@ -356,7 +357,7 @@ funds, and its logo.
 | Field | Value |
 | --- | --- |
 | `id` | A short name for the funder |
-| `name` | The organisation's name, plain text |
+| `name` | The organization's name, plain text |
 | `description` | One sentence; Markdown allowed, one paragraph only |
 | `image` | `src`: the logo, `img/funders/<id>.png` (or `.jpg`, `.webp`; not `.svg`); `alt`: "<name> logo", read out on the home page where the logo stands alone |
 
@@ -386,7 +387,7 @@ page's text may name it, and is not tied to the entry. Point those out.
 file to download.
 
 **Where it shows.** Governance (`/about/governance/`), Policies and
-procedures: a card each, with a document icon, the title, a line of
+procedures: a card each, with a download icon, the title, a line of
 details ("PDF, version 2.1, 1 October 2026") and the description. The
 whole card opens the file.
 
@@ -456,9 +457,7 @@ use them.
 | `year` | In quotes: `"2027"` |
 | `description` | One sentence; Markdown allowed (a link) |
 
-**Changing and removing.** Edit or delete the entry. The 2026 milestone
-ends "[TO CONFIRM]", a placeholder: replace it only with the confirmed
-wording.
+**Changing and removing.** Edit or delete the entry.
 
 **Check.** `/` and `/about/`, at desktop width (two columns) and phone
 width.
@@ -487,7 +486,7 @@ Methodological commitments, Our ethos.
   `content/about/_index.md`): the three groups, each its `label` and
   `description` from `priority-group` in `data/tags.yaml`.
 
-**What to ask for.** These are the organisation's strategy: change only
+**What to ask for.** These are the organization's strategy: change only
 what you are given, word for word. Ask which group a new item is in.
 
 **The entry.**
@@ -524,7 +523,7 @@ so look at it there.
 
 ## Tasks
 
-**What it is.** `data/tasks.yaml`: the behavioural tasks datasets are
+**What it is.** `data/tasks.yaml`: the behavioral tasks datasets are
 recorded in, each described once. Today there is one, `ibl` (The IBL
 task), used by every dataset.
 
@@ -535,7 +534,7 @@ description, and its picture with a caption).
 
 **What to ask for.** The task's name, a paragraph describing it, the
 DOI of the paper that describes it, and a picture with its alt text and
-caption (with its credit and licence).
+caption (with its credit and license).
 
 **The entry.**
 

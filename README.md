@@ -84,7 +84,7 @@ The field says what it links to:
 
 | Linking to | Field | Written on | Shown on this page | Shown on the other page |
 | --- | --- | --- | --- | --- |
-| the project it came from | `project:` | dataset, tool, event (`data/events.yaml`) | Overview: Project (Made by on a tool) | the project's Outputs |
+| the project it came from | `project:` | dataset, tool, event (`data/events.yaml`) | Overview: Project (Made by on a tool; nothing on an event card) | the project's Outputs |
 | a tool it uses | `tools:` | project, dataset | first in Related, as Tool | the tool's Used in |
 | another project or dataset worth reading next | `related:` | project, dataset, tool | Related, after the tools (at most 4 in all) | nothing |
 | its papers | `papers:` | project, dataset, tool | How to cite | Publications ("See project") |
@@ -113,12 +113,12 @@ their text beside a column of boxes. For example, from
 
     {{ with .Params.research }}
       {{ partial "page/section.html" (dict "layout" "split" "header" .
-          "content" (partial "components/numbered-list.html" .themes)) }}
+          "content" (partial "components/numbered-list.html" (dict "items" (partial "helpers/short-priorities.html" .items)))) }}
     {{ end }}
 
 The text comes from the page's front matter, in plainly named parts
 (`research:` in `content/_index.md`, with its label, title, description,
-link and `themes`).
+link and `items`, the priorities it picks by id).
 
 ### The four kinds of page
 
@@ -148,7 +148,7 @@ why). Detail pages (dataset, tool, project) use `page/section` with
 layout `aside`: the template works out the Overview rows, and its text
 column is an inline partial in the same file.
 
-## How it is organised
+## How it is organized
 
 | Folder | What is in it |
 | --- | --- |
@@ -164,7 +164,7 @@ column is an inline partial in the same file.
 | `layouts/research/landing.html` | The Research landing page (`layout: landing`) |
 | `layouts/about/landing.html` | The About landing page (`layout: landing`) |
 | `layouts/partners/apply.html` | How to apply, drawn from named parts in its front matter (like the home page) |
-| `layouts/partners/case-study.html` | A case study: its Markdown, then a quote from someone on the partner project |
+| `layouts/partners/case-study.html` | A case study: its Markdown, then an optional quote from someone on the partner project |
 | `layouts/about/team.html` | The Team page: everyone in `data/people.yaml` with a group, with a filter bar |
 | `layouts/about/priorities.html`, `governance.html`, `funding.html`, `careers.html`, `contact.html` | The other About pages, each drawn from named parts of its front matter (see Information pages) |
 | `layouts/page.html` | A text page: any page with no template of its own, its Markdown the page (History) |
@@ -176,7 +176,7 @@ column is an inline partial in the same file.
 | `assets/css/` | One CSS file per partial, at the same path, plus `tokens.css` and `base.css` |
 | `assets/js/` | `menu.js` (header drop-downs and phone menu), `copy.js` (Copy citation), `filter.js` (the filter bar's search and chips) |
 | `assets/icons/` | One SVG per icon, drawn with `components/icon` |
-| `assets/img/` | Pictures, by kind (`datasets/`, `partners/`, `people/`, `tasks/`). Hugo resizes them (`helpers/image`), and portraits are cropped square, so supply them large. Write paths from here: `img/partners/cazettes-project.webp` |
+| `assets/img/` | Pictures, by kind (`datasets/`, `funders/`, `news/`, `partners/`, `people/`, `projects/`, `tasks/`). Hugo resizes them (`helpers/image`), and portraits are cropped square, so supply them large. Write paths from here: `img/partners/cazettes-project.webp` |
 | `static/` | Files used exactly as they are: videos and their `.jpg` posters, the logo SVG, and files to download |
 | `archetypes/` | The starting point for a new page: `dataset`, `tool`, `research-project`, `partner-project` (`hugo new content <path> --kind <name>`) |
 | `scripts/` | The checks (`check-data.mjs` with `schema.yaml`, `check-links.mjs`), their tests, and `fetch-publications.py` |
@@ -186,7 +186,7 @@ column is an inline partial in the same file.
 | `data/tasks.yaml` | The tasks datasets are recorded in |
 | `data/papers.json` | Every IBL paper, from ibl-publications, with its reference (`scripts/fetch-publications.py`; not edited by hand) |
 | `data/citations.yaml` | Citations that are not papers (registry entries, code, data releases), each written out once |
-| `data/people.yaml` | Everyone named on the site, once, by id. The team (those with a group) is on the Team page: staff, PIs and the Scientific Advisory Board, by group (`team-group` in `data/tags.yaml`, which also gives PIs and the SAB their role line) |
+| `data/people.yaml` | Everyone named on the site, once, by id. The team (those with a group) is on the Team page: staff, PIs and the Scientific Advisory Board, by group (`team-group` in `data/tags.yaml`, which can give a group a shared role line; otherwise each person's role, then their place or institution) |
 | `data/milestones.yaml` | The story's milestones: home and About landing |
 | `data/priorities.yaml` | The strategic priorities, by group: the Strategic priorities page; the home page picks themes by id, with their short text; the About landing shows the groups (`priority-group` in `data/tags.yaml`, with their descriptions) |
 | `data/funders.yaml` | The funders: logo (home page), name and what each funds (Funding page) |
@@ -257,17 +257,17 @@ is `citation_note`, shown under the citations, without the generated
 | Research projects catalogue and pages (9) | `layouts/catalogue.html`, `layouts/project.html` | `content/research/projects/` |
 | Datasets catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/datasets/_index.md` |
 | Tools catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/resources/tools/_index.md`; tags in `data/tags.yaml` (`tool-category`, and `tool-status`, the card label) |
-| Tool pages (7) | `layouts/resources/tools/page.html` | `content/resources/tools/*.md` |
+| Tool pages (6) | `layouts/resources/tools/page.html` | `content/resources/tools/*.md` |
 | News and events landing | `layouts/news/landing.html` (`layout: landing`) | `content/news/_index.md`; the newest items from `data/news.yaml` and `data/events.yaml` |
 | News catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: news`) | `content/news/posts/_index.md`; items in `data/news.yaml`, tags in `data/tags.yaml` (`news-type`) |
 | Events catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: events`) | `content/news/events/_index.md`; items in `data/events.yaml`, tags in `data/tags.yaml` (`event-format`, `event-type`); Upcoming or Past by `assets/js/when.js` |
 | Partner projects (7) | `layouts/project.html` (by cascade) | `content/partners/projects/*.md` |
 | Partner projects catalogue | `layouts/catalogue.html` (`layout: catalogue`) | `content/partners/projects/_index.md` |
 | Partners landing | `layouts/partners/landing.html` (`layout: landing`) | `content/partners/_index.md` |
-| Case study | `layouts/partners/case-study.html` (`layout: case-study`) | `content/partners/case-study.md`; the quote's person from the project page it names |
+| Case study (hidden for now: `draft: true`) | `layouts/partners/case-study.html` (`layout: case-study`) | `content/partners/case-study.md`; the quote's person, if it has a quote, from the project page it names |
 | How to apply | `layouts/partners/apply.html` (`layout: apply`) | `content/partners/apply.md` |
 | FAQ | `layouts/partners/faq.html` (`layout: faq`) | `content/partners/faq.md` (groups), `data/faq.yaml` (questions) |
-| Affiliates catalogue and pages (10) | `layouts/catalogue.html`, `layouts/project.html` | `content/partners/affiliates/` |
+| Affiliates catalogue (10 cards) and pages (2; the others are cards only, `build: { render: never }`) | `layouts/catalogue.html`, `layouts/project.html` | `content/partners/affiliates/` |
 | Publications catalogue | `layouts/catalogue.html` (`layout: catalogue`, `data: papers`) | `content/research/publications/_index.md`; items in `data/papers.json` |
 | Team | `layouts/about/team.html` (`layout: team`) | `content/about/team.md`; everyone in `data/people.yaml` with a group |
 | Strategic priorities, Governance, Funding, Careers, Contact | `layouts/about/<name>.html` (`layout: <name>`) | `content/about/*.md`; `data/priorities.yaml`, `policies.yaml`, `funders.yaml`, `roles.yaml`, `site_menu.yaml` (`social`) |
@@ -316,8 +316,9 @@ or `research-project` archetype.
 
 The seven partner projects and ten affiliates come from the current
 site's `data/projects.yaml` and partner descriptions (before the redesign). Affiliates have
-their old lab summary, word for word, as their description; their two
-sections are still to write. Old group photos were not brought over.
+their old lab summary as their description. Only the Chini Lab and ACNEI
+have pages, with their two sections written; the other eight are cards
+only, with no body. Old group photos were not brought over.
 
 The four research projects with text on the old site (Brain-wide Map,
 Neuromodulators, Mesoscope, Ephys Atlas) have it word for word, its two

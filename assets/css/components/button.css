@@ -3,7 +3,7 @@
    <a class="button accent" href="...">Contact</a>
    <button class="button outline-inverse">Menu</button>
 
-   Every button is 44px tall (--tap-target), like filter chips. Add words to
+   Every button is 44px tall (--tap-target). Add words to
    the base class for variants: accent (pink, the main action), outline
    (navy outline, a tool's How to get started), outline-inverse (white
    outline on navy), block (full width). A row of buttons goes in a

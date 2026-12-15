@@ -54,7 +54,8 @@ the site depends on them:
 
 | Id | Where |
 | --- | --- |
-| `team-group`: `staff`, `pi` | `layouts/about/landing.html` (the About page's photos) |
+| `team-group`: `staff`, `pi` | `content/about/_index.md`, `groups:` (the About page's photos) |
+| `team-group`: `alumni` | `content/about/team.md`, `alumni.group` (the group shown apart, after the filter) |
 | `team-group`: `sab` | `layouts/about/governance.html` (the Advisory Board on Governance) |
 | `lead-role`: `lead-pi` | `layouts/partials/helpers/project-leads.html` (a lead with no `lead_role`) |
 | `citation-type`: `paper` | `layouts/partials/components/citations.html` (the label on every IBL paper) |

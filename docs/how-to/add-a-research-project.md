@@ -52,7 +52,7 @@ their own folder by itself.
 | Collaboration-wide or researcher-led | Collaboration-wide (id `platform`): a project of the whole collaboration, led by IBL. Researcher-led (id `personal`): a project run by one or two named researchers (Autism, Aging) |
 | Status | Ongoing or completed |
 | Lead researchers | People on the site (or to add), or IBL for the whole collaboration |
-| What was recorded | Modalities: Neuropixels, widefield, behaviour, video… |
+| What was recorded | Modalities: Neuropixels, widefield, behavior, video… |
 | Tools it uses | Only tools with a page under `/resources/tools/` |
 | Its papers | DOIs |
 | What it released | Datasets, tools and events with a page or entry here name the project themselves; anything else (a website, code, a leaderboard) is a link with its words |
@@ -179,8 +179,8 @@ their own folder by itself.
   (`archetypes/research-project.md`). Changing the `title` is a plain
   change: the file name and address stay. If the same name appears
   elsewhere (its dataset's title), point it out rather than changing it.
-- **Completed:** set `status: completed` and add `completed:` with the
-  date. Change the section label "What we are doing" if the text now
+- **Completed:** set `status: completed` (research projects show no
+  dates, so there is no `completed:` to add). Change the section label "What we are doing" if the text now
   says what was done.
 - **A lead leaves the project:** remove their id from `leads:`. Their
   entry in `data/people.yaml` stays unless you were asked to remove

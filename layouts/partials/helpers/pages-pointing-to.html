@@ -10,12 +10,12 @@
    page   the page they name
    kind   only pages of this kind (helpers/page-kind), if given
 
-   Order: projects, then datasets, then tools; within each, the site's
-   order (weight). */ -}}
+   Order: by kind, as page_kinds in hugo.yaml lists them (projects, then
+   datasets, then tools); within each, the site's order (weight). */ -}}
 {{- $target := .page }}
 {{- $field := .field }}
 {{- $found := slice }}
-{{- range $kind := slice "project" "dataset" "tool" }}
+{{- range $kind := site.Params.page_kinds }}
   {{- if or (not $.kind) (eq $.kind $kind) }}
     {{- range where site.RegularPages "Params.page_kind" $kind }}
       {{- $page := . }}

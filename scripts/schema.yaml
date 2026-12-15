@@ -278,7 +278,7 @@ pages:
   - files: [content/about/team.md]
     fields:
       filter: filter
-      alumni: subsection
+      alumni: { $extends: subsection, group: tag:team-group }
 
   - files: [content/partners/apply.md]
     fields:

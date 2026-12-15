@@ -3,26 +3,27 @@
 // last day (data-end, YYYY-MM-DD); this sets its When filter value
 // (data-filter-when) and puts the matching word first among its tags. The
 // words come from the When chips (content/news/events/_index.md), so they
-// are written once. Without this script the cards show neither.
+// are written once, and may be renamed: the first chip is for events not
+// over yet, the second for those that are. Without this script the cards
+// show neither.
 
 (function () {
   const chips = document.querySelectorAll('[data-filter-group="when"]');
-  if (!chips.length) return;
-  const names = {};
-  chips.forEach((chip) => { names[chip.dataset.filterValue] = chip.textContent.trim(); });
+  if (chips.length < 2) return;
+  const [upcoming, past] = chips;  // by position, so either may be renamed
 
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
   document.querySelectorAll('[data-end]').forEach((item) => {
-    const when = item.dataset.end < today ? 'past' : 'upcoming';
-    item.dataset.filterWhen = when;
+    const chip = item.dataset.end < today ? past : upcoming;
+    item.dataset.filterWhen = chip.dataset.filterValue;
     const tags = item.querySelector('.tag-list');
-    if (!tags || !names[when]) return;  // no chip for it: no tag either
+    if (!tags) return;
     const tag = document.createElement('li');
     tag.className = 'tag';
-    tag.textContent = names[when];
+    tag.textContent = chip.textContent.trim();
     tags.prepend(tag);
   });
 })();

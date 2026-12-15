@@ -28,13 +28,13 @@ tool's Used in lists them by itself.
 - Related: the pages in its `related:`, each labeled by its kind. Left
   out when there are none.
 - A card in the Tools catalogue (`/resources/tools/`), in `weight`
-  order: its status as the pink label (if it has one), title,
+  order: its status as the pink label, title,
   description, categories as tags, and its picture if it has one;
   filtered by category.
 - On its project's page (from `project:`), a link under Outputs,
-  labelled Tool.
+  labeled Tool.
 - On each page whose `tools:` names it, a link first in that page's
-  Related box, labelled Tool.
+  Related box, labeled Tool.
 - On the Publications page, "See tool" under each of its papers.
 - On the Resources page (`/resources/`), a card, only if it is listed in
   `featured` there (step 6).
@@ -114,7 +114,7 @@ tool's Used in lists them by itself.
 
 4. **Write the text** under the front matter. Each `##` heading starts a
    section, with its pink label in braces. The archetype suggests one
-   section labelled "What it does"; another label is fine if it fits
+   section labeled "What it does"; another label is fine if it fits
    better:
 
    ```markdown

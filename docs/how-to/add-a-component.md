@@ -108,7 +108,7 @@ The page parts in `layouts/partials/page/` (`section`, `page-header`,
    `Markup: partial components/<name>.` (see `quote.css`, `stats.css`).
    It is picked up by itself: `site/head.html` joins every file in
    `components/`, then `page/`, then `site/`.
-   - **Tokens only.** Every colour, size, spacing, corner and width is a
+   - **Tokens only.** Every color, size, spacing, corner and width is a
      variable from `assets/css/tokens.css` (`--space-4`,
      `--color-text-muted`, `--font-size-small`). A value it lacks is
      added there, with a name, not written in the component.
@@ -120,7 +120,7 @@ The page parts in `layouts/partials/page/` (`section`, `page-header`,
      alignment, the line where they meet), in the parent's file, with the
      parent first in the selector: `.card-list.stacked .card__media
      .thumbnail` in `card.css`, `.section__aside .panel
-     .subsection-header__title` in `section.css`. It never changes their own look (colour, weight,
+     .subsection-header__title` in `section.css`. It never changes their own look (color, weight,
      hover). The one exception is hover from a link around it
      (`a:hover > .icon-circle`, in `icon.css`).
    - **No link hover of its own.** Text links turn pink through

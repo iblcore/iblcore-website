@@ -5,15 +5,15 @@ description: "International Brain Laboratory Core: open data, tools and expertis
 hero:
   label: "International Brain Laboratory"
   title: "Advancing neuroscience through open, collaborative research"
-  description: "The **International Brain Laboratory Core** (IBL Core) is a non-profit research organization that makes brain-wide neuroscience accessible to the global scientific community. We provide standardized datasets, reproducible tools, and collaborative infrastructure, removing barriers to understanding how neural circuits encode behavior."
+  description: "The **International Brain Laboratory Core** (IBL Core) is a nonprofit research organization that makes brain-wide neuroscience accessible to the global scientific community. We provide standardized datasets, reproducible tools and collaborative infrastructure, removing barriers to understanding how neural circuits encode behavior."
   buttons:
     - text: "Browse resources"
       url: "/resources/"
     - text: "Collaborate with us"
       url: "/partners/"
   image:
-    src: "images/brainwide-map-insertions-hero.jpg"
-    alt: "Neuropixels probe insertions from the Brain-wide Map, drawn as orange lines through a translucent mouse brain"
+    src: "images/brainwide-map-hero.mp4"
+    alt: "A translucent mouse brain turning slowly, with points of activity recorded in the Brain-wide Map lighting up across its regions"
 
 what_we_do:
   label: "What we do"

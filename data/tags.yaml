@@ -88,15 +88,15 @@ priority-group:
   - id: themes
     name: Scientific themes
     label: What we study
-    description: "The brain in context, how it builds internal models, and basic science with real-world relevance."
+    description: "The brain in context, how it builds internal models and basic science with real-world relevance."
   - id: methods
     name: Methodological commitments
     label: How we work
-    description: "AI-assisted analysis with humans in the loop, long-term recording, and quantitative behavioral video."
+    description: "AI-assisted analysis with humans in the loop, long-term recording and quantitative behavioral video."
   - id: ethos
     name: Our ethos
     label: What we value
-    description: "Resources that last, rigorous quality control, and collaboration at scale."
+    description: "Resources that last, rigorous quality control and collaboration at scale."
 
 # Kind of project: Overview, cards, the filter. It must fit the page's
 # folder, whose _index.md sets the band and lab label (cascade).
@@ -109,10 +109,10 @@ project-type:
     description: A project run by one or two IBL researchers, building on the IBL's data and methods.
   - id: partner
     name: Partner
-    description: An external research group working closely with IBL Core on a clearly defined scientific project, with sustained scientific, technical and operational support.
+    description: An external research group working closely with the IBL Core on a clearly defined scientific project, with sustained scientific, technical and operational support.
   - id: affiliate
     name: Affiliate
-    description: A research group aligned with IBL's values that receives light-touch strategic and technical guidance and access to the IBL community.
+    description: A research group aligned with the IBL's values that receives light-touch strategic and technical guidance and access to the IBL community.
 
 # Region of a lab (its location on a project page): a tag on the card.
 region:
@@ -131,7 +131,7 @@ status:
 # plural: the group's name over several people (the About landing's
 # label), when the name is singular.
 team-group:
-  - { id: staff, name: Core staff }
+  - { id: staff, name: Staff }
   - { id: pi, name: Principal investigator, plural: Principal investigators }
   - { id: sab, name: Scientific Advisory Board }
   - { id: alumni, name: Alumni }

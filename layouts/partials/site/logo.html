@@ -1,0 +1,7 @@
+{{- /* The IBL Core logo (static/images/ibl-core-logo.svg), written once for
+   the header, the phone menu and the footer.
+
+   {{ partial "site/logo.html" "IBL Core home" }}
+
+   Takes its alt text: "IBL Core home" inside a link home, else "IBL Core". */ -}}
+<img class="logo" src="{{ "images/ibl-core-logo.svg" | relURL }}" alt="{{ . }}" width="64" height="56">

@@ -11,7 +11,7 @@
 {{- $chevron := partial "components/icon.html" (dict "name" "chevron-down") }}
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="mobile-menu__top">
-    <img class="logo" src="{{ "images/ibl-core-logo.svg" | relURL }}" alt="IBL Core" width="64" height="56">
+    {{ partial "site/logo.html" "IBL Core" }}
     <a class="mobile-menu__close button outline-inverse" href="#main">
       {{ partial "components/icon.html" (dict "name" "close") }}
       Close
