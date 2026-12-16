@@ -47,7 +47,22 @@
 .site-footer__nav a {
   padding-block: var(--space-3);
   font-weight: var(--font-weight-bold);
-  text-decoration-line: none;   /* hover underlines them (base.css) */
+  text-decoration-line: none;
+}
+
+/* As in the desktop menu: hover turns a link pink, without an underline;
+   the page you are on stays white, with a 3px pink underline */
+.site-footer .site-footer__nav a:hover {
+  color: var(--color-accent);
+}
+
+.site-footer .site-footer__nav a:not([aria-current]):hover {
+  text-decoration-line: none;
+}
+
+.site-footer .site-footer__nav a[aria-current] {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(3 * var(--border-width));
 }
 
 /* Copyright line under a faint divider that runs the full width */

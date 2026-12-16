@@ -43,8 +43,10 @@
   gap: var(--space-1);
 }
 
-/* The current area has the shared pink underline from base.css; hover
-   turns the text pink, like every other link. */
+/* Hover turns an area's name, its chevron and a drop-down's links pink,
+   without an underline. The current area and page stay white, with a
+   pink underline a little thicker than a link's (3px): easier to read
+   than pink text on navy, which is too faint to keep on all the time. */
 .site-nav__link {
   padding-block: var(--space-3);
   font-size: var(--font-size-lead);   /* a step up from body text: 19 to 20px */
@@ -52,8 +54,18 @@
   text-decoration-line: none;
 }
 
-.site-nav__link[aria-current] {
+.site-header .site-nav a:hover,
+.site-nav__toggle:hover {
+  color: var(--color-accent);
+}
+
+.site-header .site-nav a:not([aria-current]):hover {
+  text-decoration-line: none;
+}
+
+.site-header .site-nav a[aria-current] {
   text-decoration-line: underline;
+  text-decoration-thickness: calc(3 * var(--border-width));
 }
 
 .site-nav__toggle {
@@ -65,8 +77,17 @@
   cursor: pointer;
 }
 
-/* Drop-down: a navy box holding the area's pages (components/subnav, the
-   same list as the phone menu). */
+/* Drop-down: the area's pages (components/subnav, the same list as the
+   phone menu) on the menu bar's background (the site header's), lined up
+   with it so its navy and glow run through the box; a faint edge and a
+   soft shadow. Below the bar the box carries the bar's colors on,
+   mirrored at each edge (upside down, then upright, then upside down) so
+   there is no seam however far it reaches: the box's own background
+   repeats the bar downward, and ::before and ::after, upside down, cover
+   every other repeat. menu.js measures them when the box opens: the
+   bar's size (--bar-width/height), the box's place in it (--bar-x/y)
+   and where the bar ends in the box (--seam). Without the script the box
+   shows the glow on its own. */
 .site-nav__dropdown {
   display: none;
   position: absolute;
@@ -74,10 +95,38 @@
   left: calc(-1 * var(--space-4));
   min-width: var(--width-dropdown);
   padding: var(--space-4) var(--space-5);
-  background: var(--color-primary);
+  overflow: hidden;      /* the mirrored parts keep to the rounded corners */
+  isolation: isolate;    /* the mirrored parts sit under the links */
+  background: var(--gradient-glow);
+  background-repeat: repeat-y;
+  background-size: var(--bar-width, 100%) var(--bar-height, 100%);
+  background-position: calc(-1 * var(--bar-x, 0px)) calc(-1 * var(--bar-y, 0px));
   border: var(--border-width) solid var(--color-border-inverse);
   border-radius: var(--radius-card);
   box-shadow: 0 var(--space-3) var(--space-7) color-mix(in srgb, var(--color-primary) 60%, transparent);
+}
+
+/* The first and third repeats below the bar, upside down */
+.site-nav__dropdown::before,
+.site-nav__dropdown::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: var(--bar-height, 0px);
+  transform: scaleY(-1);
+  background: var(--gradient-glow);
+  background-repeat: no-repeat;
+  background-size: var(--bar-width, 100%) var(--bar-height, 100%);
+  background-position: calc(-1 * var(--bar-x, 0px)) 0;
+}
+
+.site-nav__dropdown::before {
+  top: var(--seam, 100%);
+}
+
+.site-nav__dropdown::after {
+  top: calc(var(--seam, 100%) + 2 * var(--bar-height, 0px));
 }
 
 /* The last drop-down (About) opens to the left so it stays on screen */
@@ -86,11 +135,13 @@
   right: calc(-1 * var(--space-4));
 }
 
-/* menu.js opens and closes them (hover, the chevron, Escape) and keeps
-   aria-expanded true to what is shown; a closed one's links are skipped by
-   Tab. Without the script, hover and keyboard focus open them. */
+/* menu.js opens and closes them (hovering or clicking the chevron, Escape)
+   and keeps aria-expanded true to what is shown; a closed one's links are
+   skipped by Tab. Without the script, hovering the chevron (then the
+   drop-down) and keyboard focus open them. */
 .site-nav__toggle[aria-expanded="true"] + .site-nav__dropdown,
-.site-header:not(.has-menu-script) .site-nav__item:hover > .site-nav__dropdown,
+.site-header:not(.has-menu-script) .site-nav__toggle:hover + .site-nav__dropdown,
+.site-header:not(.has-menu-script) .site-nav__dropdown:hover,
 .site-header:not(.has-menu-script) .site-nav__item:focus-within > .site-nav__dropdown {
   display: block;
 }

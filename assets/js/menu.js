@@ -9,13 +9,37 @@
   if (!header) return;
 
   // Desktop drop-downs. This script owns their state: aria-expanded on the
-  // chevron says whether one is open, and the CSS shows only those. Hover
-  // or the chevron opens one; leaving it, clicking elsewhere, tabbing out
-  // of it or Escape closes it. A closed drop-down's links are not in the
+  // chevron says whether one is open, and the CSS shows only those. Hovering
+  // over or clicking the chevron opens one (not the area's name, a plain
+  // link); it stays open while the mouse is over the area, its chevron or
+  // its drop-down, and leaving them, clicking elsewhere, tabbing out of it
+  // or Escape closes it. A closed drop-down's links are not in the
   // Tab order, so the keyboard goes from area to area.
   header.classList.add('has-menu-script');
   const toggles = header.querySelectorAll('.site-nav__toggle');
-  const setOpen = (toggle, open) => toggle.setAttribute('aria-expanded', String(open));
+  // An open drop-down's background is lined up with the menu bar's (the
+  // site header's) and carries its colors on below it, mirrored
+  // (header.css).
+  const alignBackground = (toggle) => {
+    const dropdown = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (!dropdown) return;
+    // Whole pixels, so the repeats meet without a hairline between them
+    const set = (name, value) => dropdown.style.setProperty(name, `${Math.round(value)}px`);
+    const box = dropdown.getBoundingClientRect();
+    const bar = header.getBoundingClientRect();
+    // The background starts inside the box's edge (its border)
+    const left = box.left + dropdown.clientLeft;
+    const top = box.top + dropdown.clientTop;
+    set('--bar-width', bar.width);
+    set('--bar-height', bar.height);
+    set('--bar-x', left - bar.left);
+    set('--bar-y', top - bar.top);
+    set('--seam', bar.bottom - top);
+  };
+  const setOpen = (toggle, open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) alignBackground(toggle);
+  };
   const closeDropdowns = (except) => {
     toggles.forEach((t) => { if (t !== except) setOpen(t, false); });
   };
@@ -31,7 +55,7 @@
       closeDropdowns(toggle);
       setOpen(toggle, !open);
     });
-    item.addEventListener('pointerenter', (event) => {
+    toggle.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'mouse') return;
       hovered = true;
       closeDropdowns(toggle);

@@ -1,8 +1,9 @@
 /* Full-screen menu below 1100px, opened by the header's Menu button.
    Markup: partial site/mobile-menu. */
 
-/* Full-screen navy menu, opened by the Menu button. The script keeps focus
-   inside it and sets body.mobile-menu-open so the page behind does not scroll. */
+/* Full-screen menu, opened by the Menu button, on the header's navy and
+   glow, spread over the whole screen. The script keeps focus inside it and
+   sets body.mobile-menu-open so the page behind does not scroll. */
 .mobile-menu {
   position: fixed;
   inset: 0;
@@ -10,7 +11,7 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  background: var(--color-primary);
+  background: var(--gradient-glow);
   color: var(--color-text-inverse);
 }
 

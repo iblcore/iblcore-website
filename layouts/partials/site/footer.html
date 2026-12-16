@@ -11,7 +11,7 @@
     <nav class="site-footer__nav" aria-label="Footer">
       {{- $menu := hugo.Data.site_menu }}
       {{- range slice $menu.contact | append $menu.footer }}
-      <a href="{{ .url | relURL }}">{{ .title }}</a>
+      <a href="{{ .url | relURL }}"{{ if eq (strings.TrimSuffix "/" $.RelPermalink) (strings.TrimSuffix "/" .url) }} aria-current="page"{{ end }}>{{ .title }}</a>
       {{- end }}
     </nav>
     {{ partial "components/social-links.html" $menu.social }}

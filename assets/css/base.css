@@ -241,8 +241,10 @@ a,
 }
 
 /* Hover: every text link turns pink on white and light blue, and white
-   with the pink underline on navy (menus, footer). Buttons, chips and
-   icon circles have their own hover. */
+   with the pink underline on navy (phone menu), except the desktop menu
+   and the footer links, whose text turns pink (site/header.css,
+   site/footer.css); their current page keeps a thicker underline.
+   Buttons, chips and icon circles have their own hover. */
 a:hover,
 .text-link:hover {
   color: var(--color-pink-text);
