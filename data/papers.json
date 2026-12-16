@@ -150,7 +150,7 @@
     "venue": "neural information processing systems",
     "authors": [
      "Anqi Wu",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Matthew R Whiteway",
      "Michael M. Schartner",
      "Guido T. Meijer",
@@ -349,7 +349,7 @@
      "Dan Biderman",
      "Yoni Friedman",
      "Mario Dipoppa",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Anqi Wu",
      "John Zhou",
      "Niccolò Bonacchi",
@@ -472,63 +472,6 @@
   ],
   "authors": "Ashwood, Z. C., Roy, N. A., Stone, I. R., et al.",
   "reference": "Ashwood, Z. C., Roy, N. A., Stone, I. R., et al. (2022) 'Mice alternate between discrete strategies during perceptual decision-making', *Nature Neuroscience*, 25(2), pp. 201-212."
- },
- {
-  "id": "W7133212799",
-  "title": "Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes",
-  "main": "W7133212799",
-  "date": "2023-01-01",
-  "first_date": "2023-01-01",
-  "versions": [
-   {
-    "openalex_id": "W4386946208",
-    "doi": "10.1101/2023.09.21.558869",
-    "url": "https://doi.org/10.1101/2023.09.21.558869",
-    "type": "preprint",
-    "date": "2023-09-22",
-    "venue": "bioRxiv",
-    "authors": [
-     "Yizi Zhang",
-     "Tianxiao He",
-     "Julien Boussard",
-     "Charlie Windolf",
-     "Olivier Winter",
-     "Eric M. Trautmann",
-     "Noam Roth",
-     "Hailey Barrell",
-     "Mark M. Churchland",
-     "Nicholas A. Steinmetz",
-     "Erdem Varol",
-     "Cole Hurwitz",
-     "Liam Paninski"
-    ]
-   },
-   {
-    "openalex_id": "W7133212799",
-    "doi": "10.52202/075280-3391",
-    "url": "https://doi.org/10.52202/075280-3391",
-    "type": "conference-paper",
-    "date": "2023-01-01",
-    "venue": "neural information processing systems",
-    "authors": [
-     "Yizi Zhang",
-     "Tianxi He",
-     "Julien Boussard",
-     "Charles Windolf",
-     "Olivier Winter",
-     "Eric M. Trautmann",
-     "Noam Roth",
-     "Hailey Barrell",
-     "Mark M. Churchland",
-     "Nicholas A. Steinmetz",
-     "Erdem Varol",
-     "Cole Hurwitz",
-     "Liam Paninski"
-    ]
-   }
-  ],
-  "authors": "Zhang, Y., He, T., Boussard, J., et al.",
-  "reference": "Zhang, Y., He, T., Boussard, J., et al. (2023) 'Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes', *Advances in Neural Information Processing Systems 36*, pp. 77604-77631."
  },
  {
   "id": "W4322767166",
@@ -684,31 +627,14 @@
  {
   "id": "W4384408254",
   "title": "Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment",
-  "main": "W4387664540",
-  "date": "2023-10-16",
+  "main": "W4384408254",
+  "date": "2023-07-15",
   "first_date": "2023-07-15",
   "versions": [
    {
-    "openalex_id": "W4387664540",
+    "openalex_id": "W4384408254",
     "doi": "10.7554/elife.91662",
     "url": "https://doi.org/10.7554/elife.91662",
-    "type": "preprint",
-    "date": "2023-10-16",
-    "venue": "",
-    "authors": [
-     "Daniel Birman",
-     "Kenneth J. Yang",
-     "Steven Jon West",
-     "Bill Karsh",
-     "Yoni Browning",
-     "Joshua H. Siegle",
-     "Nicholas A. Steinmetz"
-    ]
-   },
-   {
-    "openalex_id": "W4384408254",
-    "doi": "10.1101/2023.07.14.548952",
-    "url": "https://doi.org/10.1101/2023.07.14.548952",
     "type": "preprint",
     "date": "2023-07-15",
     "venue": "bioRxiv",
@@ -724,7 +650,7 @@
    }
   ],
   "authors": "Birman, D., Yang, K. J., West, S. J., et al.",
-  "reference": "Birman, D., Yang, K. J., West, S. J., et al. (2023) *Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment*. eLife Sciences Publications, Ltd. [https://doi.org/10.7554/elife.91662](https://doi.org/10.7554/elife.91662)."
+  "reference": "Birman, D., Yang, K. J., West, S. J., et al. (2023) *Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment*. bioRxiv. [https://doi.org/10.7554/elife.91662](https://doi.org/10.7554/elife.91662)."
  },
  {
   "id": "W4385837797",
@@ -782,6 +708,40 @@
   "reference": "Buccino, A. P., Winter, O., Bryant, D., et al. (2023) 'Compression strategies for large-scale electrophysiology data', *Journal of Neural Engineering*, 20(5), 056009."
  },
  {
+  "id": "W7133212799",
+  "title": "Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes",
+  "main": "W7133212799",
+  "date": "2023-09-22",
+  "first_date": "2023-09-22",
+  "versions": [
+   {
+    "openalex_id": "W7133212799",
+    "doi": "10.52202/075280-3391",
+    "url": "https://doi.org/10.52202/075280-3391",
+    "type": "conference-paper",
+    "date": "2023-09-22",
+    "venue": "neural information processing systems",
+    "authors": [
+     "Yizi Zhang",
+     "Tianxi He",
+     "Julien Boussard",
+     "Charles Windolf",
+     "Olivier Winter",
+     "Eric M. Trautmann",
+     "Noam Roth",
+     "Hailey Barrell",
+     "Mark M. Churchland",
+     "Nicholas A. Steinmetz",
+     "Erdem Varol",
+     "Cole Hurwitz",
+     "Liam Paninski"
+    ]
+   }
+  ],
+  "authors": "Zhang, Y., He, T., Boussard, J., et al.",
+  "reference": "Zhang, Y., He, T., Boussard, J., et al. (2023) 'Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes', *Advances in Neural Information Processing Systems 36*, pp. 77604-77631."
+ },
+ {
   "id": "W4293797783",
   "title": "Affordable optical clearing and immunolabelling in mouse brain slices",
   "main": "W4387215971",
@@ -809,68 +769,6 @@
   ],
   "authors": "Muza, P. M., Pérez, M., Noy, S., et al.",
   "reference": "Muza, P. M., Pérez, M., Noy, S., et al. (2023) 'Affordable optical clearing and immunolabelling in mouse brain slices', *BMC Research Notes*, 16(1), 246."
- },
- {
-  "id": "W4390154677",
-  "title": "Infinite hidden Markov models can dissect the complexities of learning",
-  "main": "W7117548528",
-  "date": "2025-12-30",
-  "first_date": "2023-12-23",
-  "versions": [
-   {
-    "openalex_id": "W7117548528",
-    "doi": "10.1038/s41593-025-02130-x",
-    "url": "https://doi.org/10.1038/s41593-025-02130-x",
-    "type": "article",
-    "date": "2025-12-30",
-    "venue": "Nature Neuroscience",
-    "authors": [
-     "Sebastian A. Bruijns",
-     "Petrina Lau",
-     "Nathaniel J Miska",
-     "Jean‐Paul Noel",
-     "Alejandro Pan-Vazquez",
-     "Noam Roth",
-     "Karolina Z. Socha",
-     "Anne E Urai",
-     "Kcénia Bougrova",
-     "Inês C. Laranjeira",
-     "Petrina Lau",
-     "Guido T. Meijer",
-     "Nathaniel J Miska",
-     "Jean‐Paul Noel",
-     "Alejandro Pan-Vazquez",
-     "Noam Roth",
-     "Karolina Z. Socha",
-     "Anne E Urai",
-     "Peter Dayan"
-    ]
-   },
-   {
-    "openalex_id": "W4390154677",
-    "doi": "10.1101/2023.12.22.573001",
-    "url": "https://doi.org/10.1101/2023.12.22.573001",
-    "type": "preprint",
-    "date": "2023-12-23",
-    "venue": "bioRxiv",
-    "authors": [
-     "Sebastian A. Bruijns",
-     "Kcénia Bougrova",
-     "Inês C. Laranjeira",
-     "Petrina Lau",
-     "Guido T. Meijer",
-     "Nathaniel J Miska",
-     "Jean‐Paul Noel",
-     "Alejandro Pan-Vazquez",
-     "Noam Roth",
-     "Karolina Z. Socha",
-     "Anne E Urai",
-     "Peter Dayan"
-    ]
-   }
-  ],
-  "authors": "Bruijns, S. A., International Brain Laboratory, Lau, P. Y. P., et al.",
-  "reference": "Bruijns, S. A., International Brain Laboratory, Lau, P. Y. P., et al. (2025) 'Infinite hidden Markov models can dissect the complexities of learning', *Nature Neuroscience*, 29(1), pp. 186-194."
  },
  {
   "id": "W4399478227",
@@ -968,7 +866,7 @@
      "Kcénia Bougrova",
      "Julien Boussard",
      "Sebastian A. Bruijns",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Robert A. A. Campbell",
      "Matteo Carandini",
      "Joana A. Catarino",
@@ -1102,10 +1000,10 @@
     ]
    },
    {
-    "openalex_id": "W6967167055",
+    "openalex_id": "W6979041018",
     "doi": "10.48550/arxiv.2407.14668",
     "url": "https://doi.org/10.48550/arxiv.2407.14668",
-    "type": "preprint",
+    "type": "article",
     "date": "2024-07-19",
     "venue": "arXiv",
     "authors": [
@@ -1117,7 +1015,7 @@
      "Blake Richards",
      "Olivier Winter",
      "International Brain Laboratory",
-     "Eva L. Dyer",
+     "Eva Dyer",
      "Liam Paninski",
      "Cole Hurwitz"
     ]
@@ -1301,7 +1199,7 @@
      "Daniel Birman",
      "Niccolò Bonacchi",
      "Sebastian A. Bruijns",
-     "Kelly L. Buchanan",
+     "Estefany Kelly Buchanan",
      "Robert A. A. Campbell",
      "Matteo Carandini",
      "Gaelle A. Chapuis",
@@ -1655,7 +1553,7 @@
      "Larry Abbot",
      "Hannah M. Bayer",
      "Julien Boussard",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Michele Fabbri",
      "Cole Hurwitz",
      "Christopher Langfield",
@@ -1753,7 +1651,7 @@
      "Julius Benson",
      "Daniel Birman",
      "Niccolò Bonacchi",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Sebastian A. Bruijns",
      "Matteo Carandini",
      "Joana A. Catarino",
@@ -1828,8 +1726,8 @@
     "date": "2025-10-06",
     "venue": "International Conference on Machine Learning",
     "authors": [
-     "Zhang, Yizi",
-     "Wang, Yanchen",
+     "Yizi Zhang",
+     "Yanchen Wang",
      "Mehdi Azabou",
      "Andre, Alexandre",
      "Wang, Zixuan",
@@ -1864,7 +1762,7 @@
      "Brenna McMannon",
      "Julie MJ Fabre",
      "Miranta Louka",
-     "Tingying Jia",
+     "T. Jia",
      "Yotam Sagiv",
      "Steven Jon West",
      "Mayo Faulkner",
@@ -1956,6 +1854,46 @@
   "reference": "Liu, A., Schartner, M., International Brain Laboratory, et al. (2025) *How learned expectations shape brain-wide responses*. bioRxiv. [https://doi.org/10.64898/2025.12.15.694430](https://doi.org/10.64898/2025.12.15.694430)."
  },
  {
+  "id": "W4390154677",
+  "title": "Infinite hidden Markov models can dissect the complexities of learning",
+  "main": "W7117548528",
+  "date": "2025-12-30",
+  "first_date": "2025-12-30",
+  "versions": [
+   {
+    "openalex_id": "W7117548528",
+    "doi": "10.1038/s41593-025-02130-x",
+    "url": "https://doi.org/10.1038/s41593-025-02130-x",
+    "type": "article",
+    "date": "2025-12-30",
+    "venue": "Nature Neuroscience",
+    "authors": [
+     "Sebastian A. Bruijns",
+     "Petrina Lau",
+     "Nathaniel J Miska",
+     "Jean‐Paul Noel",
+     "Alejandro Pan-Vazquez",
+     "Noam Roth",
+     "Karolina Z. Socha",
+     "Anne E Urai",
+     "Kcénia Bougrova",
+     "Inês C. Laranjeira",
+     "Petrina Lau",
+     "Guido T. Meijer",
+     "Nathaniel J Miska",
+     "Jean‐Paul Noel",
+     "Alejandro Pan-Vazquez",
+     "Noam Roth",
+     "Karolina Z. Socha",
+     "Anne E Urai",
+     "Peter Dayan"
+    ]
+   }
+  ],
+  "authors": "Bruijns, S. A., International Brain Laboratory, Lau, P. Y. P., et al.",
+  "reference": "Bruijns, S. A., International Brain Laboratory, Lau, P. Y. P., et al. (2025) 'Infinite hidden Markov models can dissect the complexities of learning', *Nature Neuroscience*, 29(1), pp. 186-194."
+ },
+ {
   "id": "W7133568198",
   "title": "20 lessons in team science: Learning from the experience of the International Brain Laboratory",
   "main": "W7133568198",
@@ -2038,6 +1976,8 @@
      "Matthew R Whiteway",
      "Karan Sikka",
      "Keemin Lee",
+     "Jainithin Jeyaprakash",
+     "Jordan Fox",
      "Yanchen Wang",
      "Selmaan N. Chettih",
      "Benjamin Midler",
@@ -2087,7 +2027,7 @@
      "Kcénia Bougrova",
      "Julien Boussard",
      "Sebastian A. Bruijns",
-     "E. Kelly Buchanan",
+     "Estefany Kelly Buchanan",
      "Robert A. A. Campbell",
      "Matteo Carandini",
      "Joana Catarino",
@@ -2350,5 +2290,58 @@
   ],
   "authors": "Lohse, M., Gauld, O. M., Quigley, M. T., et al.",
   "reference": "Lohse, M., Gauld, O. M., Quigley, M. T., et al. (2026) 'Open source laser-scanning photostimulation for neuroscience with Zapit', *eLife*, 15, RP111872."
+ },
+ {
+  "id": "W7252434916",
+  "title": "Mighty Mouse: a pose foundation model for head-fixed mice that adapts without forgetting",
+  "main": "W7252434916",
+  "date": "2026-12-15",
+  "first_date": "2026-12-15",
+  "versions": [
+   {
+    "openalex_id": "W7252434916",
+    "doi": "10.64898/2026.12.09.772775",
+    "url": "https://doi.org/10.64898/2026.12.09.772775",
+    "type": "preprint",
+    "date": "2026-12-15",
+    "venue": "bioRxiv",
+    "authors": [
+     "Lenny Aharon",
+     "Xinming Dai",
+     "Yinuo Cheng",
+     "Hanjun Li",
+     "Yizi Zhang",
+     "Tianshu Tan",
+     "Aurelien Aberlenc",
+     "Lior Aharon",
+     "Shailaja Akella",
+     "Corbett Bennett",
+     "Matías Cavelli",
+     "Fanny Cazettes",
+     "Kevin P. Cross",
+     "Kyle Daruwalla",
+     "Diego Gallo",
+     "Anttonella García",
+     "Joaqúın González",
+     "Harrison A. Grier",
+     "Jian‐Zhong Guo",
+     "Adam W. Hantman",
+     "Xun Helen Hou",
+     "Sappir Izkovsky",
+     "Matthew Tyler Kaufman",
+     "Masashi Kondo",
+     "M Matsuzaki",
+     "Tiziani Romani",
+     "Sohrab Salimian",
+     "Keisuke Sehara",
+     "Diego Serantes",
+     "Kelsey M. Tyssowski",
+     "Matthew R Whiteway",
+     "Liam Paninski"
+    ]
+   }
+  ],
+  "authors": "Aharon, L., Dai, X., Cheng, Y., et al.",
+  "reference": "Aharon, L., Dai, X., Cheng, Y., et al. (2026) *Mighty Mouse: a pose foundation model for head-fixed mice that adapts without forgetting*. bioRxiv. [https://doi.org/10.64898/2026.12.09.772775](https://doi.org/10.64898/2026.12.09.772775)."
  }
 ]
