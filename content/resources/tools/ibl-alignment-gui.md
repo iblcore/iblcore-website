@@ -12,6 +12,9 @@ papers:
 
 ## Recording sites placed in the brain {label="What it does"}
 
-The IBL alignment GUI uses anatomical landmarks and electrophysiological features to improve the localization of electrodes in the brain. It aligns the electrophysiology recorded along a Neuropixels probe with the brain regions along its histology track, to locate each recording channel in the brain.
+The IBL alignment GUI locates each channel of a Neuropixels probe in the brain, from anatomical landmarks and electrophysiological features:
 
-The traced probe track gives the path of the probe through the brain, but not exactly where along that path each channel sits. Features in the electrophysiology, such as a band of high LFP power or a gap in firing where the probe crosses white matter, mark the boundaries between brain regions. You match these features to the same boundaries along the track, and the GUI shifts and stretches the channel positions to fit, giving the 3D position and brain region of every channel.
+- **The probe track.** The traced histology track gives the probe's path through the brain, but not exactly where along it each channel sits.
+- **Landmarks in the recording.** Features such as a band of high LFP power, or a gap in firing where the probe crosses white matter, mark the boundaries between brain regions.
+- **Alignment.** You match these features to the same boundaries along the track, and the GUI shifts and stretches the channel positions to fit.
+- **The result.** The 3D position and brain region of every channel.

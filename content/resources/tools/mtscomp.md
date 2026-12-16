@@ -11,6 +11,8 @@ papers: []
 
 ## Lossless compression for Neuropixels recordings {label="What it does"}
 
-mtscomp implements a simple lossless compression scheme adapted to time-dependent, high-frequency, high-dimensional signals. It is developed within the IBL as the compression library for all large-scale electrophysiological recordings based on Neuropixels, typically recorded at 30 kHz and 10-bit depth across several hundred channels.
+mtscomp is a lossless compression library for time-dependent, high-frequency, high-dimensional signals, developed within the IBL for all its large-scale Neuropixels recordings:
 
-Compression is faster than real time and uses several CPU cores, and decompression works on the fly, with random read access, so you can read part of a recording without decompressing all of it.
+- **Built for Neuropixels.** Recordings typically sampled at 30 kHz, at 10-bit depth, across several hundred channels.
+- **Fast.** Compression is faster than real time and uses several CPU cores.
+- **Read without decompressing.** Decompression works on the fly, with random read access, so you can read part of a recording without decompressing all of it.

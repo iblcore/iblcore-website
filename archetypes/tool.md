@@ -3,7 +3,8 @@
 #   hugo new content resources/tools/<name>.md --kind tool
 # Front matter holds data: the card, Overview, the Getting started
 # buttons and Related. The Markdown below is the page's own text: a short
-# introduction, as one ## subsection labeled "What it does". The page
+# introduction, as one ## subsection labeled "What it does": one
+# sentence, then three to six bullets with a bold start. The page
 # then ends with Getting started (a button for each of docs, code,
 # papers and tutorial it has), Where it's used and What to cite, drawn by
 # the template; each is left out when empty. docs/how-to/add-a-tool.md
@@ -52,8 +53,12 @@ related: []
 
 ## What the tool does, in a few words {label="What it does"}
 
-A short introduction: one or two paragraphs. A picture is optional: write
-it on a line of its own, under assets/img/tools/, with its caption in
-quotes.
+One sentence saying what the tool is:
+
+- **A use.** One sentence on it.
+- **Another use.** Three to six in all.
+
+A picture is optional: write it on a line of its own, under
+assets/img/tools/, with its caption in quotes.
 
 ![What the picture shows](img/tools/name.png "Caption")

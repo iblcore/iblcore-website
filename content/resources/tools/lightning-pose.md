@@ -13,6 +13,10 @@ papers:
 
 ## Tracking body parts in video {label="What it does"}
 
-Lightning Pose is an open-source package for markerless pose estimation: it tracks the positions of an animal's body parts in video, from one camera or several. It uses semi-supervised learning, training on unlabeled video as well as labeled frames, and combines several models to improve accuracy. An app supports the whole workflow, from labeling frames to managing and evaluating models.
+Lightning Pose is an open-source package for markerless pose estimation: it tracks the positions of an animal's body parts in video.
 
-The IBL uses Lightning Pose to track the paws, nose, tongue and pupil in the videos of several of its released datasets, including the Brain-wide Map.
+- **One camera or several.**
+- **Semi-supervised learning.** It trains on unlabeled video as well as labeled frames.
+- **Several models combined** to improve accuracy.
+- **An app for the whole workflow,** from labeling frames to managing and evaluating models.
+- **Used in IBL datasets.** The IBL uses it to track the paws, nose, tongue and pupil in the videos of several released datasets, including the Brain-wide Map.
