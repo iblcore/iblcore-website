@@ -26,8 +26,8 @@ The title and description, then the page's text beside two boxes:
 Overview (Category, Status, Works with, and Made by from `project:`) and
 Related. Under the text, each left out when empty:
 
-- **How to use it — Getting started:** a button each for `docs`,
-  `code`, each paper and `tutorial`;
+- **How to use it — Getting started:** a button each for `website`,
+  `docs`, `code`, each paper and `tutorial`;
 - **Where it's used — Projects and data built with it:** every project
   and dataset whose `tools:` names this tool;
 - **What to cite — Citing this tool:** its `papers` and `citations`.
@@ -44,7 +44,7 @@ tool" under its papers on Publications.
 | Name and one-sentence description | What the tool does, for whom |
 | Why it belongs here, and its status | See above |
 | Categories | One or more of: Electrophysiology, Imaging, Histology, Video, Hardware, Data management, Compression, Analysis, Visualization |
-| Links | Documentation, code (GitHub), a tutorial: those it has |
+| Links | Website (for a web app), documentation, code (GitHub), a tutorial: those it has |
 | Text | What it is, and what you can do with it. A GitHub link is enough to start: draft them from its README and documentation, and say what you drew from the code rather than the README |
 | Optional | The project that made it, what it works with, its papers (DOIs), the projects and datasets on this site that use it, a card picture (landscape, at least 960px wide) |
 
@@ -81,7 +81,9 @@ tool" under its papers on Publications.
      place it elsewhere.
    - `tool_category` and `tool_status`: ids from `data/tags.yaml`. At
      least one category. A new category adds a filter chip: ask first.
-   - `docs`, `code`, `tutorial`: full addresses, with `https://`.
+   - `website`, `docs`, `code`, `tutorial`: full addresses, with
+     `https://`. `website` is for a tool used in the browser (a web
+     app): the address where it opens.
    - `papers`: DOIs that are in `data/papers.json`. A paper that is not
      must first be added to the ibl-publications repository, then
      `python3 scripts/fetch-publications.py` run (step 5 of
@@ -177,7 +179,7 @@ What `just check` stops on, and why:
 | A path in `related:` is a tool | A tool goes in the using page's `tools:` |
 | "is listed twice" | Its own project is also in `related:` |
 | `tool_category` is empty | A tool needs at least one category |
-| A link is not a full address | `docs`, `code` and `tutorial` need `https://` |
+| A link is not a full address | `website`, `docs`, `code` and `tutorial` need `https://` |
 | A field named `type` | Hugo keeps the word: use `tool_category` |
 | "there is no picture img/tools/name.png" | The archetype's example picture is still in the text |
 | A `#` heading | Sections start at `##` |

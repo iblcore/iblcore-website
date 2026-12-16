@@ -5,7 +5,7 @@
 # buttons and Related. The Markdown below is the page's own text: a short
 # two ## subsections: "What it is" (a short paragraph) and "What you
 # can do" (bullets of what a user can do, each with a bold start). The page
-# then ends with Getting started (a button for each of docs, code,
+# then ends with Getting started (a button for each of website, docs, code,
 # papers and tutorial it has), Where it's used and What to cite, drawn by
 # the template; each is left out when empty. docs/how-to/add-a-tool.md
 # says which tools belong here and what each status means.
@@ -30,6 +30,7 @@ image:
 works_with: ""                   # optional: what it runs on ("Neuropixels recordings")
 
 # ---------- Getting started: a button each, those it has ----------
+website: ""                      # where it is used in the browser (a web app)
 docs: ""                         # the documentation's address
 code: ""                         # the code's address (GitHub)
 tutorial: ""                     # a tutorial's address

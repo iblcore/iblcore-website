@@ -6,7 +6,7 @@ tool_category: [electrophysiology, visualisation]
 tool_status: in-development
 project: /research/projects/ephys-atlas
 works_with: A web browser, with no account or install
-docs: https://electra.iblcore.org/
+website: https://electra.iblcore.org/
 code: https://github.com/int-brain-lab/ephys-atlas-web-v2
 related: [/resources/datasets/brainwide-map]
 ---

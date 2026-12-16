@@ -5,7 +5,7 @@ weight: 17
 tool_category: [electrophysiology, visualisation]
 tool_status: stable
 works_with: A web browser, with no account or install
-docs: https://viz.internationalbrainlab.org/
+website: https://viz.internationalbrainlab.org/
 code: https://github.com/int-brain-lab/website
 related: [/resources/datasets/brainwide-map, /resources/datasets/reproducible-ephys]
 ---

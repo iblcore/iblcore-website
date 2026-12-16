@@ -8,8 +8,8 @@
    The text column is the page's own Markdown (a short introduction; its
    ## headings are subsections, and a picture may sit in it), then three
    parts drawn here, each left out when empty: Getting started, a
-   button with an icon each for its documentation, code, papers and
-   tutorial; Where it's used, the pages whose tools: names this tool;
+   button with an icon each for its website (a tool used in the
+   browser), documentation, code, papers and tutorial; Where it's used, the pages whose tools: names this tool;
    and What to cite (page/how-to-cite). Then the band above the footer (cta, set
    for every tool in the folder's _index.md). */ -}}
 {{ define "main" }}
@@ -33,8 +33,9 @@
   {{ .Content }}
 
   {{- /* Getting started: a button with an icon each for the
-         documentation, code, papers and tutorial, those the tool has */}}
+         website, documentation, code, papers and tutorial, those the tool has */}}
   {{- $buttons := slice }}
+  {{- with .Params.website }}{{ $buttons = $buttons | append (dict "icon" "globe" "text" "Website" "url" .) }}{{ end }}
   {{- with .Params.docs }}{{ $buttons = $buttons | append (dict "icon" "document" "text" "Documentation" "url" .) }}{{ end }}
   {{- with .Params.code }}{{ $buttons = $buttons | append (dict "icon" "code" "text" "Code" "url" .) }}{{ end }}
   {{- $several := gt (len (.Params.papers | default slice)) 1 }}

@@ -332,6 +332,7 @@ pages:
       project?: project_page
       image?: card_image
       works_with?: str
+      website?: url
       docs?: url
       code?: url
       tutorial?: url
