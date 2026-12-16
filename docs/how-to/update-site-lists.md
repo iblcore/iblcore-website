@@ -54,8 +54,10 @@ answer changed here changes everywhere.
   `questions.faq` in `content/partners/_index.md` (four).
 - **How to apply** (`/partners/apply/`), from
   `content/partners/apply.md`: `calls.answer` (the text of the Current
-  calls card), `who.faq` (one bullet per answer) and `support.faq` (one
-  paragraph per answer).
+  calls card), `faq` under each of `who.groups` (one bullet per answer,
+  under the group's heading: Project partners) and `support.faq` (one
+  paragraph per answer). The Affiliates group under it is its own
+  `text`, not an FAQ answer.
 - **The band "Have a project in mind?"** (`have-a-project` in
   `data/ctas.yaml`, on `/partners/`) shows the `next-round` answer.
 

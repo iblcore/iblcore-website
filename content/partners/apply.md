@@ -11,8 +11,15 @@ calls:
 who:
   label: Before you apply
   title: Who we work with
-  # Answers from data/faq.yaml, by id, one bullet each.
-  faq: [who-can-apply, kinds-of-project, human-data, data-sharing]
+  # A paragraph under the title, then a small heading for each group
+  intro: "The IBL Core works with the research community in two ways: project partners, who apply to collaborate with the IBL Core on a scientific project, and affiliates, who join by invitation for more focused engagements."
+  # Each group: a small heading, then answers from data/faq.yaml by id
+  # (one bullet each) or text of its own (Markdown).
+  groups:
+    - title: Project partners
+      faq: [who-can-apply, kinds-of-project, data-sharing, human-data]
+    - title: Affiliates
+      text: "Affiliates are researchers and organizations who work with the IBL Core on focused, lighter-weight collaborations, such as consultation, partnering on outreach or developing tools. Affiliation is by invitation only."
 process:
   label: How it works
   title: From application to project

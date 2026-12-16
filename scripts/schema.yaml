@@ -283,7 +283,7 @@ pages:
   - files: [content/partners/apply.md]
     fields:
       calls: { $extends: subsection, status: str, answer: ref:faq }
-      who: { $extends: subsection, faq: [ref:faq] }
+      who: { $extends: subsection, intro?: md, groups: [{ title: str, faq?: [ref:faq], text?: md }] }
       process: { $extends: subsection, steps: [{ title: str, description: md }] }
       support: { $extends: subsection, faq: [ref:faq] }
   - files: [content/partners/case-study.md]

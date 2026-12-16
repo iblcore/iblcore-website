@@ -27,6 +27,11 @@
   question: "When is the next round of applications?"
   answer: "We will likely open a new round of calls in March 2027. The whole process of selecting new partners takes around five months."
 
+- id: becoming-an-affiliate
+  group: applying
+  question: "How do I become an IBL affiliate?"
+  answer: "Affiliation is by invitation only. The IBL Core team reaches out to researchers and organizations whose work aligns with the IBL's goals and invites them to apply."
+
 - id: what-to-expect
   group: support
   question: "What should I expect if my project is selected?"
