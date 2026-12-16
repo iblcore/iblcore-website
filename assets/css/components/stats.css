@@ -1,0 +1,35 @@
+/* Stats: headline figures on navy, a faint line to the left of each, the
+   figure over a small light blue label. Two across on phones, four from
+   700px. Markup: partial components/stats. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) 0;
+  margin: 0;
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-1) var(--space-6);
+  border-left: var(--border-width) solid var(--color-border-inverse-strong);
+}
+
+.stats__value {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-number);
+}
+
+.stats__label {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

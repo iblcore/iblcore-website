@@ -1,0 +1,15 @@
+{{- /* An area's pages as a list: light blue links, pink on hover and for
+   the current page. Used by the header drop-downs and the phone menu.
+
+   {{ partial "components/subnav.html" (dict "pages" $area.pages "page" $page) }}
+   {{ partial "components/subnav.html" (dict "pages" $area.pages "page" $page "id" "mobile-menu-1") }}
+
+   pages   list of {title, url} from data/site_menu.yaml (required)
+   page    the page being shown, to mark the current link
+   id      optional id, for a button's aria-controls */ -}}
+{{- $page := .page }}
+<ul class="subnav"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{- range .pages }}
+  <li><a class="subnav__link" href="{{ .url | relURL }}"{{ if and $page (eq (strings.TrimSuffix "/" $page.RelPermalink) (strings.TrimSuffix "/" .url)) }} aria-current="page"{{ end }}>{{ .title }}</a></li>
+  {{- end }}
+</ul>

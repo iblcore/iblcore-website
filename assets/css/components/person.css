@@ -1,0 +1,108 @@
+/* A person: photo on top, then name and role, centered.
+   Markup: partial components/person. A boxed person is also a panel (the
+   light blue box, panel.css). */
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  height: 100%;
+  text-align: center;
+}
+
+/* A person with a url: the name is a cover link (base.css), its click
+   area covers the person, and hover outlines it pink, as on a card */
+.person:has(.cover-link) {
+  position: relative;
+  outline: var(--border-width-thick) solid transparent;
+  outline-offset: calc(-1 * var(--border-width));
+  transition: outline-color var(--transition);
+}
+
+.person:has(.cover-link):hover {
+  outline-color: var(--color-accent);
+}
+
+/* Every portrait in black and white, whatever the photo, so the faces
+   on a page look alike (a lab's logo, also an avatar, keeps its color) */
+.person .avatar {
+  margin-bottom: var(--space-2);
+  filter: grayscale(1);
+}
+
+.person__name {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.person__role {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.person .tag-list {
+  justify-content: center;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* ---------- Groups of people: a label above each list (About) ---------- */
+.person-group .label {
+  margin-bottom: var(--space-4);
+}
+
+.person-group + .person-group {
+  margin-top: var(--space-6);
+}
+
+/* Faces only, no names, so they pack tighter than named people: four
+   across on phones, eight from 700px (16 staff in two rows) */
+.person-group .person-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.person-group .avatar {
+  margin-bottom: 0;
+}
+
+@media (min-width: 700px) {
+  .person-group .person-list {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* ---------- The list of people: a grid ----------
+   Two columns on phones, four from 700px, six from 1100px (partner pages,
+   About). Boxed people (Team page) get fewer, wider columns: three from
+   700px, four from 1100px. Each person goes in an <li>. */
+.person-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.person-list:has(.panel) {
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 700px) {
+  .person-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .person-list:has(.panel) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .person-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .person-list:has(.panel) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

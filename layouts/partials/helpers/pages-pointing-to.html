@@ -1,0 +1,33 @@
+{{- /* Returns the pages that name a page in one of their fields: the
+   datasets and tools whose project: is this project (its Outputs), the
+   pages whose tools: lists this tool (its Used in). A link is written once, on one
+   side, and shown on the other from here. Pages are compared, not paths,
+   so /x and /x/ both work.
+
+   {{ range partial "helpers/pages-pointing-to.html" (dict "field" "tools" "page" .) }}...{{ end }}
+
+   field  a front-matter field holding a site path or a list of them
+   page   the page they name
+   kind   only pages of this kind (helpers/page-kind), if given
+
+   Order: by kind, as page_kinds in hugo.yaml lists them (projects, then
+   datasets, then tools); within each, the site's order (weight). */ -}}
+{{- $target := .page }}
+{{- $field := .field }}
+{{- $found := slice }}
+{{- range $kind := site.Params.page_kinds }}
+  {{- if or (not $.kind) (eq $.kind $kind) }}
+    {{- range where site.RegularPages "Params.page_kind" $kind }}
+      {{- $page := . }}
+      {{- with index .Params $field }}
+        {{- range (cond (reflect.IsSlice .) . (slice .)) }}
+          {{- if eq (partial "helpers/get-page.html" (dict "path" . "from" $page.File.Path)) $target }}
+            {{- $found = $found | append $page }}
+            {{- break }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $found }}

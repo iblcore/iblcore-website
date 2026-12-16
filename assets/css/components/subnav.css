@@ -1,0 +1,16 @@
+/* An area's pages: light blue links; white with the pink underline on
+   hover and for the current page. Sits on navy, in the header drop-downs and the phone menu.
+   Markup: partial components/subnav. Where it sits is up to its parent. */
+.subnav__link {
+  display: block;
+  padding-block: var(--space-2);
+  color: var(--color-text-inverse-muted);
+  font-weight: var(--font-weight-bold);
+  text-decoration-line: none;
+}
+
+.subnav__link:hover,
+.subnav__link[aria-current] {
+  color: var(--color-pink-text);
+  text-decoration-line: underline;
+}

@@ -1,0 +1,27 @@
+{{- /* The Careers page. Picked by layout: careers in
+   content/about/careers/_index.md.
+
+   Top to bottom: the page header, then one section with two subsections,
+   from front matter: vacancies (header fields; a card for each role in
+   data/roles.yaml, or with none, the empty card: title, description) and
+   enquiries (header fields and text, Markdown). Then the band above the
+   footer (cta). */ -}}
+{{ define "content" }}
+  {{- with .Params.vacancies }}
+  {{ partial "components/subsection-header.html" . }}
+  {{- $cards := slice }}
+  {{- range hugo.Data.roles }}
+    {{- $card := dict "url" .url "label" .team "title" .title "description" .description "tags" .tags }}
+    {{- with .apply_by }}{{ $card = merge $card (dict "subtitle" (printf "Apply by %s" (time.Format "2 January 2006" .))) }}{{ end }}
+    {{- $cards = $cards | append $card }}
+  {{- else }}
+    {{- $cards = slice (dict "icon" "briefcase" "title" .empty.title "description" .empty.description) }}
+  {{- end }}
+  {{ partial "components/card-list.html" (dict "cards" $cards "wide" true) }}
+  {{- end }}
+
+  {{- with .Params.enquiries }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "helpers/markdown.html" (dict "text" .text "block" true) }}
+  {{- end }}
+{{ end }}

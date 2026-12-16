@@ -1,0 +1,18 @@
+---
+title: Partner projects
+description: Partner labs working with the IBL Core on defined research projects.
+# A catalogue (layouts/catalogue.html) of project cards; every project in
+# the folder uses layouts/project.html.
+layout: catalogue
+cards: project
+filter:
+  noun: project
+  groups:
+    - { key: region, label: Region }
+cascade:
+  - target: { kind: page }
+    layout: project
+    page_kind: project        # what these pages are (helpers/page-kind)
+    cta: become-a-partner     # the band on every project page
+cta: become-a-partner   # the band, from data/ctas.yaml
+---

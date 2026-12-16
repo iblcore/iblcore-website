@@ -1,0 +1,19 @@
+# Milestones in the story of IBL and IBL Core, oldest first. Shown on the
+# home page (Our story) and the About landing page (History).
+#
+#   id           a short name for the milestone (required)
+#   year         (required)
+#   description  one sentence; Markdown (required)
+
+- id: ibl-proposed
+  year: "2016"
+  description: "Neuroscientists propose a CERN-style collaboration: shared goals, standard methods and open data."
+- id: ibl-launches
+  year: "2017"
+  description: "The International Brain Laboratory launches, with labs worldwide running one standardized task."
+- id: brainwide-map-published
+  year: "2025"
+  description: "The IBL's first phase concludes with the Brain-wide Map, published in Nature: 699 probe insertions across 241 brain areas."
+- id: ibl-core-opens
+  year: "2026"
+  description: "The IBL moves to a new model, IBL Core, which opens its data, tools and expertise to labs everywhere."

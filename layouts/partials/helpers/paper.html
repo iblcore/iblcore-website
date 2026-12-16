@@ -1,0 +1,29 @@
+{{- /* Returns one paper from data/papers.json, the list downloaded from
+   ibl-publications (scripts/fetch-publications.py), with what this site
+   in a form ready to show.
+
+   {{ $paper := partial "helpers/paper.html" $record }}
+
+   Takes the paper's record in data/papers.json. Returns:
+   id           its id in data/papers.json
+   title        without a final full stop
+   date         the paper's date (its main version's)
+   journal      where its main version appeared (Nature, bioRxiv)
+   url          its main version's address
+   doi          its main version's DOI (none for some conference papers)
+   reference    the Harvard reference, Markdown
+   authors      its authors as the reference writes them (up to three,
+                then et al.)
+
+   Use helpers/paper-by-doi to find a paper by DOI. */ -}}
+{{- $main := index (where .versions "openalex_id" .main) 0 }}
+{{- $paper := dict
+      "id" .id
+      "title" (strings.TrimSuffix "." (trim .title " "))
+      "date" (time.AsTime .date)
+      "journal" $main.venue
+      "url" $main.url
+      "doi" $main.doi
+      "reference" .reference
+      "authors" .authors }}
+{{- return $paper }}

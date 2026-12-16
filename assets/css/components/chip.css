@@ -1,0 +1,28 @@
+/* <button class="chip" aria-pressed="false">Neuropixels</button>
+   Unselected: white with a thin grey-blue outline, navy on hover. Selected:
+   navy with white text, so it cannot be mistaken for a hovered chip. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.125rem;   /* 34px: smaller than buttons, still easy to tap */
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}

@@ -1,0 +1,47 @@
+{{- /* Full-screen phone and tablet menu (below 1100px), opened by the header's
+   Menu button. Each area name (Resources, Partners...) goes to its landing page;
+   its chevron shows the area's pages. The area the reader is in starts open.
+   Without the script it still works: Menu and Close are links (the menu
+   shows when the address ends in #mobile-menu) and every area's pages are
+   listed, without chevrons. So it is written that way, and menu.js closes
+   the other areas and makes Menu and Close buttons.
+   Usage: called by site/header.html. */ -}}
+{{- $page := . }}
+{{- $menu := hugo.Data.site_menu }}
+{{- $chevron := partial "components/icon.html" (dict "name" "chevron-down") }}
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-menu__top">
+    {{ partial "site/logo.html" "IBL Core" }}
+    <a class="mobile-menu__close button outline-inverse" href="#main">
+      {{ partial "components/icon.html" (dict "name" "close") }}
+      Close
+    </a>
+  </div>
+
+  <nav aria-label="Primary">
+    <ul class="mobile-menu__list">
+      {{- range $i, $area := $menu.areas }}
+      {{- $current := partial "helpers/is-current-area.html" (dict "page" $page "area" $area) }}
+      {{- $id := printf "mobile-menu-%d" $i }}
+      <li>
+        <div class="mobile-menu__row">
+          <a class="mobile-menu__link" href="{{ $area.url | relURL }}"{{ if $current }} aria-current="true"{{ end }}>{{ $area.title }}</a>
+          <button class="mobile-menu__toggle" type="button" aria-expanded="true" aria-controls="{{ $id }}"{{ if $current }} data-current{{ end }}>
+            <span class="visually-hidden">Show {{ $area.title }} pages</span>{{ $chevron }}
+          </button>
+        </div>
+        {{ partial "components/subnav.html" (dict "pages" $area.pages "page" $page "id" $id) }}
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__bottom">
+    <a class="button accent block" href="{{ $menu.contact.url | relURL }}">{{ $menu.contact.title }}</a>
+    <div class="mobile-menu__more">
+      {{- range $menu.footer }}
+      <a href="{{ .url | relURL }}"{{ if eq (strings.TrimSuffix "/" $page.RelPermalink) (strings.TrimSuffix "/" .url) }} aria-current="page"{{ end }}>{{ .title }}</a>
+      {{- end }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+{{- /* Builds the chip rows of a filter bar (components/filter-bar) from a
+   page's filter groups and the items it filters (catalogues, Team page).
+
+   {{ $groups := partial "helpers/filter-groups.html" (dict "groups" .Params.filter.groups "items" $cards) }}
+
+   groups  the page's filter groups: key (a block of data/tags.yaml, and the
+           items' filter key) and label. A key with no block there (year)
+           has the values the items have, highest first. values: fixed
+           chips, written in the group (Events: When, set in the browser
+           by assets/js/when.js).
+   items   the cards or people, each with filter: tag names by key
+   Returns key, label and values for each group: the fixed values, or
+   else the tags some item has, in data/tags.yaml's order (years highest
+   first). */ -}}
+{{- $items := .items }}
+{{- $groups := slice }}
+{{- range .groups }}
+  {{- $group := . }}
+  {{- $key := .key }}
+  {{- $used := slice }}
+  {{- /* One by one: append flattens a list into a list only sometimes */}}
+  {{- range $items }}{{ range index .filter $key }}{{ $used = $used | append . }}{{ end }}{{ end }}
+  {{- $values := slice }}
+  {{- with $group.values }}
+    {{- $values = . }}
+  {{- else with index hugo.Data.tags $key }}
+    {{- range . }}{{ if in $used .name }}{{ $values = $values | append .name }}{{ end }}{{ end }}
+  {{- else }}
+    {{- $values = sort (uniq $used) "value" "desc" }}
+  {{- end }}
+  {{- $groups = $groups | append (dict "key" $key "label" .label "values" $values) }}
+{{- end }}
+{{- return $groups }}

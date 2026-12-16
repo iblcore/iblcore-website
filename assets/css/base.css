@@ -1,107 +1,380 @@
+/* IBL Core base styles.
+
+   Plain HTML elements, the page container and two helpers. Everything here
+   uses the variables in tokens.css; no raw colors, sizes or spacing.
+   Components and sections style themselves in their own files. */
+
+/* ---------- Inter ----------
+   A variable font (every weight from 100 to 900 in one file), split by
+   alphabet: the browser downloads latin-ext only for a page that uses one
+   of its letters. From @fontsource-variable/inter 5.3.2, under the SIL
+   Open Font License (static/fonts/inter-LICENSE.txt). */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Reset ---------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-@font-face {
-  font-family: "Ubuntu Condensed";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/ubuntu-condensed-v17-regular.ttf") format("truetype");
-}
-
 html {
-  font-family: var(--font-sans);
-  font-size: 120%;
-  line-height: 1.5;
-  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-body {
+body,
+h1, h2, h3, h4,
+p, figure, blockquote,
+ul, ol, dl, dd {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  overflow-x: clip;
 }
 
-img {
-  max-width: 100%;
+/* Lists start clean; plain lists in page text get their dots and numbers back below. */
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video {
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-a {
+button,
+input,
+select,
+textarea {
+  font: inherit;
   color: inherit;
 }
 
-p,
-ul,
-ol {
+/* ---------- Page ---------- */
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Content is at most 1280px wide, with the side margin from tokens.css. */
+.container {
+  width: 100%;
+  max-width: calc(var(--width-page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-page-title);
+}
+
+h2 {
+  font-size: var(--font-size-heading);
+}
+
+h3 {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-heading);
+}
+
+h4 {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+}
+
+/* ---------- Text ---------- */
+p {
+  max-width: var(--width-text);
+}
+
+/* Page text written in Markdown sits in a .prose wrapper, which spaces out
+   its paragraphs, lists, headings and code. Components and sections space
+   themselves and are not affected. */
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose > :is(h3, h4) {
+  margin-top: var(--space-8);
+}
+
+.prose > :is(h3, h4) + * {
+  margin-top: var(--space-3);
+}
+
+.prose > :first-child {
   margin-top: 0;
 }
 
-main {
-  min-height: 70vh;
+/* Subsections in page text (components/subsection-header): a line and
+   space above every one but the first, and more space between a header
+   and its text than between paragraphs */
+.prose > .subsection-header:not(:first-child) {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: var(--border-width) solid var(--color-border);
 }
 
-.page-home main {
-  min-height: 0;
+.prose > .subsection-header + * {
+  margin-top: var(--space-4);
 }
 
-.shell {
-  width: min(100% - 2rem, var(--shell-width));
-  margin: 0 auto;
+/* Under a header, running text (a paragraph, a plain list, the task's
+   text and picture) follows closely; anything else, a component with
+   blocks of its own (cards, people, columns, links, citations, buttons),
+   gets more room, or it looks cramped. A new component is covered without
+   naming it here. */
+.prose > .subsection-header + :not(p:not([class]), ul:not([class]), ol:not([class]), .task) {
+  margin-top: var(--space-7);
 }
 
-.page-shell {
-  width: min(100% - 2rem, var(--shell-page));
+/* A picture or video written straight after a ## heading sits beside
+   that subsection's text, on the right from 700px (two fifths, as the
+   task on a dataset page), and above it on phones. Anywhere else a
+   figure is full width. */
+@media (min-width: 700px) {
+  /* figure.figure: to outweigh the 32px under a header above, so its
+     top is level with the text beside it (space-4 under the heading) */
+  .prose > .subsection-header + figure.figure {
+    float: right;
+    width: 40%;
+    margin: var(--space-4) 0 var(--space-4) var(--space-7);
+  }
+
+  .prose > .subsection-header {
+    clear: both;
+  }
 }
 
-.narrow-shell {
-  width: min(100%, var(--shell-narrow));
+/* A picture at the top of the text belongs to the first subsection, so no
+   line between them (the illustration on a partner project page) */
+.prose > .figure:first-child + .subsection-header {
+  margin-top: var(--space-8);
+  padding-top: 0;
+  border-top: 0;
 }
 
-.section,
-.page-hero,
-.hero {
-  padding: var(--space-3xl) 0;
+/* Under a section header at the top of the text (the FAQ's "Working with
+   IBL Core"), subsection titles are a step smaller, so they read as parts
+   of it */
+.prose > .section-header ~ .subsection-header .subsection-header__title {
+  font-size: var(--font-size-subheading);
 }
 
-.section--muted {
-  background: var(--color-surface-muted);
+/* Muted prose: the running text of a detail page is grey, so the parts
+   drawn in it (data columns, routes, references) stand out in navy.
+   Headings and links (and buttons that look like links) stay navy. */
+.prose.muted {
+  color: var(--color-text-muted);
 }
 
-.section--accent {
-  background: var(--color-surface-accent);
+.prose.muted :is(h2, h3, h4),
+:where(.prose.muted) :is(a, .text-link):not(:hover) {
+  color: var(--color-text);
 }
 
-.eyebrow {
-  margin-bottom: var(--space-xs);
-  color: var(--color-text-soft);
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+strong,
+b {
+  font-weight: var(--font-weight-bold);
 }
 
-.lead {
-  max-width: 42rem;
-  color: var(--color-text-soft);
-  font-size: 1.125rem;
+small {
+  font-size: var(--font-size-meta);
 }
 
-.prose {
-  font-size: var(--font-size-prose-copy);
-  line-height: 1.28;
+/* Links: navy with a pink underline, 2px thick and 0.3em below the text. This
+   is the one pink-underline treatment; components that want it keep these
+   defaults, and those that don't (cards, buttons, menus) turn it off.
+   A button that should look like a link (Clear filters) uses .text-link. */
+a,
+.text-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: var(--border-width-thick);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: none;   /* one unbroken line, not split around p, j, g */
+  transition: color var(--transition);
 }
 
-.prose>*+* {
-  margin-top: var(--space-md);
+/* On navy, pink text is too faint to read: "pink text" is white there,
+   and hover is marked by the pink underline instead (tokens.css). */
+.site-header,
+.mobile-menu,
+.page-header,
+.hero,
+.cta,
+.site-footer {
+  --color-pink-text: var(--color-text-inverse);
 }
 
-.prose ul,
-.prose ol {
-  padding-left: 1.25rem;
+/* Hover: every text link turns pink on white and light blue, and white
+   with the pink underline on navy (phone menu), except the desktop menu
+   and the footer links, whose text turns pink (site/header.css,
+   site/footer.css); their current page keeps a thicker underline.
+   Buttons, chips and icon circles have their own hover. */
+a:hover,
+.text-link:hover {
+  color: var(--color-pink-text);
+}
+
+:is(.site-header, .mobile-menu, .page-header, .hero, .cta, .site-footer) a:not(.button):hover {
+  text-decoration-line: underline;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+/* Plain lists in running text (no class, as Markdown produces them):
+   a small navy dot (6px) or a number. Lists with a class, such as menus
+   and card grids, style themselves. */
+ul:not([class]),
+ol:not([class]) {
+  padding-left: var(--space-6);
+}
+
+ol:not([class]) {
+  list-style: decimal;
+}
+
+ul:not([class]) > li {
+  position: relative;
+}
+
+ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-4));
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+:is(ul, ol):not([class]) > li {
+  max-width: var(--width-text);
+}
+
+:is(ul, ol):not([class]) > li + li {
+  margin-top: var(--space-2);
+}
+
+/* Code: monospace with a thin blue line on its left. */
+code,
+pre {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-code);
+}
+
+pre {
+  overflow-x: auto;
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--border-width-thick) solid var(--color-border);
+  background: var(--color-background-muted);
+}
+
+/* Figures: rounded corners, no frame, caption underneath. */
+figure img,
+figure video {
+  border-radius: var(--radius-card);
+}
+
+figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-meta);
+  color: var(--color-text-muted);
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+  margin-block: var(--space-8);
+}
+
+/* ---------- Focus ---------- */
+/* Every link, button and card shows a visible outline for keyboard users. */
+:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: var(--border-width-thick);
+}
+
+/* Areas that only take focus from a link or script (the skip link's target)
+   don't need an outline round the whole area. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- Helpers ---------- */
+/* Hidden on screen, still read by screen readers. */
+/* Cover link: a box's one link (a card's title, a person's name), its
+   click area stretched over the whole box, so the whole box is clickable
+   but a screen reader hears only the link text. The box needs position:
+   relative and draws its own hover outline (card.css, person.css).
+   Keyboard focus outlines the whole box, not just the text. */
+.cover-link,
+.cover-link:hover {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+.cover-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.cover-link:focus-visible {
+  outline: none;
+}
+
+.cover-link:focus-visible::after {
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: calc(-1 * var(--border-width));
+}
+
+/* The hidden attribute always hides, whatever display a component sets.
+   (The phone menu without its script is the one exception: mobile-menu.css.) */
+[hidden] {
+  display: none !important;
 }
 
 .visually-hidden {
@@ -111,15 +384,18 @@ main {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
-@media (max-width: 520px) {
-  .section,
-  .page-hero,
-  .hero {
-    padding: var(--space-2xl) 0;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

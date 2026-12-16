@@ -1,0 +1,13 @@
+{{- /* Avatar: a round photo of a person or lab, 72px (112px with large).
+   Decorative (alt ""): the name next to it carries the meaning.
+
+   {{ partial "components/avatar.html" (dict "src" "img/people/adam-tyson.webp") }}
+   {{ partial "components/avatar.html" (dict "src" "img/people/gaelle-chapuis.webp" "large" true) }}
+
+   src    path to the photo, under assets/ or under static/ (required).
+          Under assets/ it is cropped square around the most detailed part
+          (usually the face) and resized to twice the circle, so a photo of
+          any shape and size works; under static/ it is used as it is.
+   large  true: 112px instead of 72px */ -}}
+{{- $image := partial "helpers/image.html" (dict "src" .src "fill" (cond .large "224x224" "144x144")) }}
+<img class="avatar{{ if .large }} large{{ end }}" src="{{ $image.src }}" alt="" loading="lazy">

@@ -1,0 +1,46 @@
+{{- /* One link on its own line, with a pink arrow on the right. Links sit in
+   a link-list (styled at the end of link.css), which draws the faint lines
+   between them.
+
+   {{ partial "components/link.html" (dict "url" "/research/projects/bwb/" "label" "Project" "text" "IBL BrainWideBench") }}
+   {{ partial "components/link.html" (dict "url" "https://github.com/int-brain-lab/ONE" "text" "View on GitHub") }}
+   {{ partial "components/link.html" (dict "url" "..." "text" "ONE" "description" "IBL's own Python API ..." "large" true) }}
+
+   url          link target; site paths and full web addresses both work.
+                Without one, the row is not a link and shows `note` where
+                the arrow would be (a route with no guide yet: Coming soon).
+   text         link text (required)
+   label        pink uppercase line above the text (kind of page: Project, Tool)
+   when         grey line under the text, before the description (an
+                event's dates and place)
+   description  grey line under the text
+   large        true: the text at card-title size, more space around the row
+   note         grey words on the right of a row without a url */ -}}
+{{- $class := cond (.large | default false) "link large" "link" }}
+{{- if .url }}
+{{- /* An #anchor stays on this page: relURL would send it to the home page */}}
+<a class="{{ $class }}" href="{{ if hasPrefix .url "#" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">
+{{- else }}
+<div class="{{ $class }}">
+{{- end }}
+  <span class="link__text">
+    {{- with .label }}
+    <span class="link__label label">{{ . }}</span>
+    {{- end }}
+    <span class="link__title">{{ .text }}</span>
+    {{- with .when }}
+    <span class="link__description">{{ . }}</span>
+    {{- end }}
+    {{- with .description }}
+    <span class="link__description">{{ . }}</span>
+    {{- end }}
+  </span>
+{{- if .url }}
+  {{ partial "components/icon.html" (dict "name" "arrow-right" "large" true) }}
+</a>
+{{- else }}
+  {{- with .note }}
+  <span class="link__note">{{ . }}</span>
+  {{- end }}
+</div>
+{{- end }}

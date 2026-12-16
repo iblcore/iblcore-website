@@ -1,0 +1,61 @@
+{{- /* About landing page (/about/). Picked by layout: landing in
+   content/about/_index.md. Follows the AboutLandingSections mockup.
+
+   Top to bottom: the page header, then four sections, then the band above
+   the footer:
+
+   team        header fields, and groups: ids in data/tags.yaml
+               (team-group), each a list of its people's faces under the
+               group's plural (else its name)
+               (data/people.yaml order); photos only, so anyone without
+               one (photo: false) is left out
+   history     header fields; the milestones from data/milestones.yaml
+   priorities  header fields, and groups: ids in data/tags.yaml
+               (priority-group), each shown as its label and description
+   pages       a row of headers side by side, each with its link
+               (Governance, Funding, Careers)
+   cta         the band: an id in data/ctas.yaml
+
+   Header fields are label, title, description and link (text, url),
+   drawn by components/section-header. */ -}}
+{{ define "main" }}
+  {{ with .Params.team }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "inline/team-groups.html" .groups)) }}
+  {{ end }}
+
+  {{ with .Params.history }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/timeline.html" hugo.Data.milestones)) }}
+  {{ end }}
+
+  {{ with .Params.priorities }}
+    {{- $items := slice }}
+    {{- range .groups }}
+      {{- $group := partial "helpers/lookup.html" (dict "file" "tags/priority-group" "id" .) }}
+      {{- $items = $items | append (dict "title" $group.label "description" $group.description) }}
+    {{- end }}
+    {{ partial "page/section.html" (dict "layout" "split" "header" .
+        "content" (partial "components/numbered-list.html" (dict "items" $items))) }}
+  {{ end }}
+
+  {{ with .Params.pages }}
+    {{ partial "page/section.html" (dict "layout" "row" "headers" .) }}
+  {{ end }}
+{{ end }}
+
+{{- /* Each team group's faces under its name (styled in person.css) */}}
+{{ define "_partials/inline/team-groups.html" }}
+  {{- $pictured := where hugo.Data.people "photo" "ne" false }}
+  {{- range . }}
+    {{- $people := slice }}
+    {{- range where $pictured "group" . }}
+      {{- $people = $people | append (dict "name" .name "photo" (partial "helpers/person.html" .).photo) }}
+    {{- end }}
+    {{- $group := partial "helpers/lookup.html" (dict "file" "tags/team-group" "id" .) }}
+    <div class="person-group">
+      <h3 class="label">{{ $group.plural | default $group.name }}</h3>
+      {{- partial "components/person-list.html" (dict "people" $people "photo_only" true) }}
+    </div>
+  {{- end }}
+{{ end }}

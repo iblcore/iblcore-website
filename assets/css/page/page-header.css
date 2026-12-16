@@ -1,0 +1,26 @@
+/* Page header: navy with a soft blue and pink glow, white title, light blue
+   lead. Markup: partial page/page-header. */
+.page-header {
+  background: var(--gradient-glow);
+  color: var(--color-text-inverse);
+}
+
+.page-header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--section-padding) var(--space-10);
+}
+
+.page-header__description {
+  max-width: var(--width-lead);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--font-size-lead);
+}
+
+/* The stats band: plain navy under the header's gradient bar */
+.page-header__stats {
+  padding-block: var(--space-6);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}

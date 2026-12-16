@@ -1,0 +1,14 @@
+{{- /* The Strategic priorities page. Picked by layout: priorities in
+   content/about/strategic-priorities.md.
+
+   Top to bottom: the page header, then one section with a subsection for
+   each group (priority-group in data/tags.yaml: label, name), its items
+   from data/priorities.yaml (title, description) as a numbered list, side
+   by side; then the band above the
+   footer (cta). */ -}}
+{{ define "content" }}
+  {{- range index hugo.Data.tags "priority-group" }}
+  {{ partial "components/subsection-header.html" (dict "label" .label "title" .name) }}
+  {{ partial "components/numbered-list.html" (dict "items" (where hugo.Data.priorities "group" .id) "across" true) }}
+  {{- end }}
+{{ end }}

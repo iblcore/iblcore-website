@@ -1,0 +1,38 @@
+{{- /* A person: round photo on top, name, and a grey role line. A link only
+   with url.
+   People sit in a person-list (styled at the end of person.css). With boxed,
+   each person sits in a panel, the light blue box (Team page), and the list
+   uses fewer, wider columns.
+
+   {{ partial "components/person.html" (dict
+       "name" "Gaelle Chapuis"
+       "role" "Scientific director, Geneva"
+       "photo" "img/people/gaelle-chapuis.webp"
+       "large" true) }}
+
+   name   (required)
+   role   role, with the place after a comma if wanted
+   url    the person's page elsewhere: the name is the link, its click area
+          stretched over the whole person, as on a card (Governance)
+   photo  path under assets/ (cropped square) or static/ (see components/avatar)
+   large  true: 112px photo instead of 72px (Team page, lead scientists)
+   boxed  true: in a light blue box (Team page)
+   tags   list of words, shown as tags under the text
+   photo_only  true: the photo only; the name is hidden on screen but read
+               by screen readers, and no role or tags (About landing) */ -}}
+<div class="person{{ if .boxed }} panel{{ end }}">
+  {{- with .photo }}
+  {{ partial "components/avatar.html" (dict "src" . "large" $.large) }}
+  {{- end }}
+  {{- if .photo_only }}
+  <p class="visually-hidden">{{ .name }}</p>
+  {{- else }}
+  <p class="person__name">
+    {{- with .url }}<a class="cover-link" href="{{ . }}">{{ $.name }}</a>{{ else }}{{ .name }}{{ end -}}
+  </p>
+  {{- with .role }}
+  <p class="person__role">{{ . }}</p>
+  {{- end }}
+  {{ partial "components/tag.html" .tags }}
+  {{- end }}
+</div>

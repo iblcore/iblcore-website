@@ -1,0 +1,14 @@
+{{- /* A list of links with faint lines between them (styled in link.css).
+
+   {{ partial "components/link-list.html" (dict
+       "links" (slice (dict "url" "..." "label" "Tool" "text" "Lightning Pose") ...)) }}
+
+   links   list of link options, each passed to components/link
+   large   true: every link large (components/link), as in Outputs */ -}}
+{{- with .links }}
+<ul class="link-list">
+  {{- range . }}
+  <li>{{ partial "components/link.html" (cond ($.large | default false) (merge . (dict "large" true)) .) }}</li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,24 @@
+{{- /* Returns the card options for a tool, for components/card (the Tools
+   catalogue and the Resources landing page).
+
+   {{ $card := partial "helpers/tool-card.html" . }}
+
+   Takes the tool's page. Returns:
+   url, title, description
+   label        its status: "Stable", "In development", "Community tool"
+   image        its picture (image in front matter), if it has one
+   tags         its categories' names
+   filter       tag names by vocabulary, for the filter bar: tool-category
+                and tool-status
+   (search is card-list's default: title, description, tags) */ -}}
+{{- $category := partial "helpers/tag-names.html" (dict "file" "tool-category" "ids" .Params.tool_category) }}
+{{- $status := partial "helpers/tag-names.html" (dict "file" "tool-status" "ids" (slice .Params.tool_status)) }}
+{{- $card := dict
+      "url" .RelPermalink
+      "title" .Title
+      "description" .Description
+      "tags" $category
+      "filter" (dict "tool-category" $category "tool-status" $status) }}
+{{- with .Params.tool_status }}{{ $card = merge $card (dict "label" (partial "helpers/tag-name.html" (dict "file" "tool-status" "id" .))) }}{{ end }}
+{{- with .Params.image }}{{ $card = merge $card (dict "image" .) }}{{ end }}
+{{- return $card }}

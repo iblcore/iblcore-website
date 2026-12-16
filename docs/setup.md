@@ -1,6 +1,6 @@
 # Set up your computer for website editing
 
-This is a one-time setup for the computer you will use to edit the IBL-Core
+This is a one-time setup for the computer you will use to edit the IBL Core
 website. You normally do not need to follow these steps yourself: open the
 `iblcore-website` repository with the agent and describe the change you want.
 The agent checks your setup automatically and guides you through anything that
@@ -142,7 +142,7 @@ You can now begin with a short request such as:
 
 > Update the About page introduction to "...".
 
-See [How to update the IBL-Core website](editing-guide.md) for the rest of the
+See [How to update the IBL Core website](editing-guide.md) for the rest of the
 workflow.
 
 ## Changing GitHub accounts later

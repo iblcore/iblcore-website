@@ -1,0 +1,23 @@
+{{- /* An icon from assets/icons/, drawn inline so it takes the text color.
+
+   {{ partial "components/icon.html" (dict "name" "chevron-down") }}
+   {{ partial "components/icon.html" (dict "name" "menu" "large" true) }}
+   {{ partial "components/icon.html" (dict "name" "document" "circle" true) }}
+   {{ partial "components/icon.html" (dict "name" "code" "content" true) }}
+
+   name     file name in assets/icons/ without .svg (required)
+   circle   true: the content style, a navy line icon in a light blue circle
+   content  true: a content icon without the circle, 28px with its thicker
+            line (a tool's How to get started buttons)
+   large    true: 20px instead of 14px (icons that stand alone or lead a
+            button)
+   Icons are decoration (aria-hidden); the link or button around them carries
+   the words. */ -}}
+{{- $file := resources.Get (printf "icons/%s.svg" .name) }}
+{{- if not $file }}{{ errorf "components/icon: no icon called %q in assets/icons/" .name }}{{ end }}
+{{- $svg := $file.Content }}
+{{- if .circle }}
+<span class="icon-circle">{{ $svg | safeHTML }}</span>
+{{- else }}
+{{ replace $svg "<svg " (printf `<svg class="icon%s%s" ` (cond (.large | default false) " large" "") (cond (.content | default false) " content" "")) | safeHTML }}
+{{- end }}

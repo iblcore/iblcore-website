@@ -18,7 +18,7 @@ const source = fs.readFileSync(sourcePath, "utf8");
 const built = fs.readFileSync(builtPath, "utf8");
 
 if (source !== built) fail("the built file differs from static/llms.txt.");
-if (!source.startsWith("# IBL-Core\n")) fail("the file must start with '# IBL-Core'.");
+if (!source.startsWith("# IBL Core\n")) fail("the file must start with '# IBL Core'.");
 if (!/^> .+/m.test(source)) fail("the file needs a blockquote summary.");
 
 const links = [...source.matchAll(/\[[^\]]+\]\((https:\/\/[^)]+)\)/g)].map(

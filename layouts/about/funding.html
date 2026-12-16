@@ -1,0 +1,18 @@
+{{- /* The Funding page. Picked by layout: funding in content/about/funding.md.
+
+   Top to bottom: the page header, then one section with two subsections,
+   from front matter: the funders (header fields; the funders in
+   data/funders.yaml, each its logo, name and what it funds)
+   and support (header fields and text). Then the band above the footer
+   (cta). */ -}}
+{{ define "content" }}
+  {{- with .Params.funders }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "components/funder-list.html" hugo.Data.funders }}
+  {{- end }}
+
+  {{- with .Params.support }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "helpers/markdown.html" (dict "text" .text "block" true) }}
+  {{- end }}
+{{ end }}

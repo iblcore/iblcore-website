@@ -1,0 +1,21 @@
+{{- /* Finds one of IBL's papers by DOI and returns it (helpers/paper: title,
+   url, reference...). Stops the build if no paper has that DOI.
+
+   {{ $paper := partial "helpers/paper-by-doi.html" "10.7554/eLife.63711" }}
+   {{ $paper.title }}
+
+   The DOI can be any of the paper's versions (the preprint's or the
+   article's), case ignored; a DOI without eLife's version number
+   (10.7554/eLife.100840) finds the paper listed with it
+   (10.7554/elife.100840.3). */ -}}
+{{- $doi := lower . }}
+{{- $found := false }}
+{{- range hugo.Data.papers }}
+  {{- $record := . }}
+  {{- range .versions }}
+    {{- $v := lower .doi }}
+    {{- if and $v (or (eq $v $doi) (hasPrefix $v (print $doi "."))) }}{{ $found = $record }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- if not $found }}{{ errorf "DOI %q is not in data/papers.json (the ibl-publications list: run scripts/fetch-publications.py)" . }}{{ end }}
+{{- return partial "helpers/paper.html" $found }}

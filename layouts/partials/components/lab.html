@@ -1,0 +1,33 @@
+{{- /* Lab: the people of a lab, what it studies and its links. A project
+   page draws one for each of its labs, under a header with the lab's name
+   and institution.
+
+   {{ range .Params.labs }}{{ partial "components/lab.html" . }}{{ end }}
+
+   people   person (an id in data/people.yaml) each. Leads (lead: true)
+            are on the first line, larger, with their role
+            (helpers/project-leads); everyone else is on the line under
+            them, with a name only.
+   summary  one or two sentences on what the lab studies
+   links    more links: label and url */ -}}
+{{- $people := partial "helpers/project-leads.html" (slice .) }}
+{{- $leads := slice }}
+{{- range $people.leads }}
+  {{- $leads = $leads | append (dict "name" .name "photo" .photo "large" true "role" .role) }}
+{{- end }}
+{{- $members := slice }}
+{{- range where $people.people "lead" false }}
+  {{- $members = $members | append (dict "name" .name "photo" .photo) }}
+{{- end }}
+<div class="lab">
+  {{ partial "components/person-list.html" (dict "people" $leads) }}
+  {{ partial "components/person-list.html" (dict "people" $members) }}
+  {{- with .summary }}
+  <p>{{ partial "helpers/markdown.html" (dict "text" . "inline" true "from" "a lab's summary") }}</p>
+  {{- end }}
+  {{- with .links }}
+  <p class="lab__links">
+    {{- range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end -}}
+  </p>
+  {{- end }}
+</div>

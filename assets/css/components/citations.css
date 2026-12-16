@@ -1,0 +1,45 @@
+/* Citations: styled like the access routes above them. One entry each,
+   faint lines between: the type in navy bold, the reference in grey under
+   it, then the Copy citation and Copy BibTeX buttons (links with the pink
+   underline). Markup: partial components/citations. */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-5);
+}
+
+.citation:first-child {
+  padding-top: 0;
+}
+
+.citation + .citation {
+  border-top: var(--border-width) solid var(--color-border-muted);
+}
+
+.citation__type {
+  color: var(--color-text);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.citation__reference {
+  max-width: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.citation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+}
+
+/* Left out when it has nothing to show: no Read the paper, and Copy
+   citation still hidden (no JavaScript) */
+.citation__actions:not(:has(a, button:not([hidden]))) {
+  display: none;
+}

@@ -1,0 +1,28 @@
+/* Glance: the rows of the Overview box, a pink label over its value,
+   faint lines between rows.
+   Markup: partial components/glance, inside a panel. */
+.glance__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+.glance__row + .glance__row {
+  border-top: var(--border-width) solid var(--color-border-muted);
+}
+
+/* Space and lines between rows only: the space around the list is its
+   container's (as in a link list) */
+.glance__row:first-child {
+  padding-top: 0;
+}
+
+.glance__row:last-child {
+  padding-bottom: 0;
+}
+
+.glance dd {
+  margin: 0;
+  font-size: var(--font-size-small);   /* plain values and links; tags keep their own size */
+}

@@ -1,0 +1,34 @@
+{{- /* Figure: a picture or a video with an optional caption. Pictures and
+   videos written in a page's Markdown are drawn with it (render-image.html).
+
+   {{ partial "components/figure.html" (dict "src" "img/tasks/ibl-task-schematic.jpg" "alt" "..." "caption" "...") }}
+
+   src      a picture under assets/ (img/...), resized to a few widths so
+            the browser downloads the size it needs; or a .mp4 video under
+            static/, with the .jpg of the same name as its poster (it plays
+            only when the reader starts it). A picture under static/ is
+            used as it is. (required)
+   alt      what it shows, for a reader who cannot see it (required)
+   caption  line under it */ -}}
+{{- if not .alt }}{{ errorf "components/figure: %s has no alt text" .src }}{{ end }}
+{{- $video := strings.HasSuffix .src ".mp4" }}
+{{- $poster := replace .src ".mp4" ".jpg" }}
+{{- if and $video (not (os.FileExists (path.Join "static" $poster))) }}
+  {{- errorf "components/figure: the video %s needs a poster picture, static/%s" .src $poster }}
+{{- end }}
+<figure class="figure">
+  {{- if $video }}
+  <video src="{{ .src | relURL }}" poster="{{ $poster | relURL }}" aria-label="{{ .alt }}"
+    controls muted loop playsinline preload="none"></video>
+  {{- else }}
+    {{- with partial "helpers/image.html" (dict "src" .src) }}
+    {{- /* At most the main column of a detail page (about 56rem); on phones
+           and tablets the screen */}}
+  <img src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="(min-width: 1100px) 56rem, 100vw"{{ end }}
+    {{- if .width }} width="{{ .width }}" height="{{ .height }}"{{ end }} alt="{{ $.alt }}" loading="lazy">
+    {{- end }}
+  {{- end }}
+  {{- with .caption }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

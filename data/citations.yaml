@@ -1,0 +1,43 @@
+# Citations that are not IBL papers, each written out once: registry
+# entries, code, data releases. A page lists its papers by DOI (papers:,
+# from data/papers.json) and these by id (citations:); How to cite
+# (page/how-to-cite) shows the papers, then these, each with a Copy
+# citation button. Several pages can list the same one.
+#
+#   id         what pages write: lower case, hyphens (required)
+#   type       an id from data/tags.yaml (citation-type), shown as a label above
+#              the citation (required)
+#   reference  the full reference as readers should cite it, in Markdown
+#              (required)
+
+- id: brainwide-map-registry
+  type: registry
+  reference: "IBL Neuropixels Brainwide Map on AWS was accessed on [date] from [https://registry.opendata.aws/ibl-brain-wide-map](https://registry.opendata.aws/ibl-brain-wide-map/)."
+
+- id: behavior-registry
+  type: registry
+  reference: "IBL Behavioral Data on AWS was accessed on [date] from [https://registry.opendata.aws/ibl-behavior](https://registry.opendata.aws/ibl-behavior/)."
+
+- id: aging-code
+  type: code
+  reference: "Zang, F. and Rai, P. (2026) *Age-related changes in behavioral and neural variability in a decision-making task*. Zenodo. [https://doi.org/10.5281/zenodo.20102008](https://doi.org/10.5281/zenodo.20102008)."
+
+- id: one-code
+  type: code
+  reference: "International Brain Laboratory. *ONE: Open Neurophysiology Environment*. Zenodo. [https://zenodo.org/records/23731677](https://zenodo.org/records/23731677)."
+
+- id: ephys-autism-data-release
+  type: data-release
+  reference: "International Brain Laboratory and Noel, J.-P. (2025) *Data release - J-P. Noel, Autism*. figshare. [https://doi.org/10.6084/m9.figshare.30024880](https://doi.org/10.6084/m9.figshare.30024880)."
+
+- id: brainsaw-paper
+  type: paper
+  reference: "Campbell, R. A. et al. (2026) *High-throughput serial two-photon tomography with BakingTray and BrainSaw*. bioRxiv. [https://doi.org/10.64898/2026.09.28.748989](https://doi.org/10.64898/2026.09.28.748989)."
+
+- id: bpod-core-code
+  type: code
+  reference: "International Brain Laboratory and bpod-core contributors (2026) *bpod-core*. Zenodo. [https://doi.org/10.5281/zenodo.21497456](https://doi.org/10.5281/zenodo.21497456)."
+
+- id: alyx-code
+  type: code
+  reference: "Rossant, C. et al. (2026) *Alyx*. Zenodo. [https://doi.org/10.5281/zenodo.21513696](https://doi.org/10.5281/zenodo.21513696)."

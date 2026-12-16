@@ -1,7 +1,7 @@
-# How to update the IBL-Core website
+# How to update the IBL Core website
 
 Use this page whenever you want to change text, links, people, projects, images,
-or other IBL-Core website content. You do not need web-development experience
+or other IBL Core website content. You do not need web-development experience
 or Cloudflare access. Claude Code, Codex, or another configured coding agent
 handles the technical workflow for you.
 
@@ -21,11 +21,12 @@ edits: whether this should join the shared development work or receive its own
 direct review. You do not need to ask the agent to create a branch, edit files,
 run commands, start the website, commit, or open a pull request.
 
-Most pages are Markdown files under `content/`. Events, projects, partners and
-affiliates are different: they are records in `data/events.yaml` and
-`data/projects.yaml`, and the agent edits those files rather than creating new
-pages. Describe the event or project in ordinary language and the agent will
-put it in the right place.
+Datasets, tools, research projects, partner projects and affiliates each have
+a page of their own, a Markdown file under `content/`. News items, events,
+people, papers and the other lists are entries in files under `data/`, shown
+as cards or rows, so a new news item or a new team member is an entry, not a
+page. Describe what you want in ordinary language and the agent will put it
+in the right place, following the how-to for it (`docs/how-to/`).
 
 The first time you use the agent on a computer, it checks the required tools,
 your GitHub login, repository access, and commit identity. If anything is

@@ -1,0 +1,82 @@
+/* Hero: the home page's navy opening, with the same glow as the page header.
+   Text and buttons on the left, a picture on the right from 1100px (under
+   the text on phones and tablets). Markup: partial page/hero. */
+.hero {
+  background: var(--gradient-glow);
+  color: var(--color-text-inverse);
+}
+
+.hero__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-10) var(--section-padding);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+/* The label above the title: light blue, a step below the white title
+   (pink is too faint to read on navy) */
+.hero .label {
+  color: var(--color-text-inverse-muted);
+}
+
+.hero__description {
+  max-width: var(--width-lead);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--font-size-lead);
+}
+
+.hero__description strong {
+  color: var(--color-text-inverse);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The picture is drawn on black: screen blending drops the black so the
+   picture sits straight on the navy. Capped and centered in its column, so
+   it does not outweigh the title on wide screens */
+.hero__image {
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  justify-self: center;
+  mix-blend-mode: screen;
+}
+
+/* A video and its pause button, in the corner below it */
+.hero__media {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 35rem;
+}
+
+.hero__media .hero__image {
+  display: block;
+}
+
+.hero__pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--tap-target);
+  padding: 0;
+  border-radius: 50%;
+}
+
+@media (min-width: 1100px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

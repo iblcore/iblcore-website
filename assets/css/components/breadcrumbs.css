@@ -1,0 +1,30 @@
+/* Breadcrumbs on navy: light blue links, the current page in white, slashes
+   between. Markup: partial components/breadcrumbs.
+   On phones the current page is left out: the page title is right below. */
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--font-size-small);
+}
+
+.breadcrumbs__list > li + li::before {
+  content: "/" / "";   /* the slash is not read out */
+  margin-right: var(--space-2);
+}
+
+.breadcrumbs__link {
+  text-decoration-line: none;   /* hover underlines it (base.css) */
+}
+
+.breadcrumbs__current {
+  display: none;
+  color: var(--color-text-inverse);
+}
+
+@media (min-width: 700px) {
+  .breadcrumbs__current {
+    display: list-item;
+  }
+}

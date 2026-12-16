@@ -1,0 +1,23 @@
+{{- /* An event's dates shown like a calendar page: the day (or days) large,
+   the month and year under it. Sits in a card's media slot (event cards).
+
+   {{ partial "components/calendar-date.html" (dict "start" "2026-11-23" "end" "2026-11-26") }}
+
+   start  the first day (required)
+   end    the last day, if it lasts more than one
+
+   23-26 / November 2026; across months 30-2 / June-July 2026; across
+   years 30-2 / December 2026-January 2027. */ -}}
+{{- $start := time.AsTime .start }}
+{{- $end := time.AsTime (.end | default .start) }}
+{{- $day := cond (eq $start $end) (string $start.Day) (printf "%d-%d" $start.Day $end.Day) }}
+{{- $month := $start.Format "January 2006" }}
+{{- if ne $start.Year $end.Year }}
+  {{- $month = printf "%s-%s" ($start.Format "January 2006") ($end.Format "January 2006") }}
+{{- else if ne $start.Month $end.Month }}
+  {{- $month = printf "%s-%s" ($start.Format "January") ($end.Format "January 2006") }}
+{{- end }}
+<time class="calendar-date" datetime="{{ $start.Format "2006-01-02" }}">
+  <span class="calendar-date__day">{{ $day }}</span>
+  <span class="calendar-date__month">{{ $month }}</span>
+</time>

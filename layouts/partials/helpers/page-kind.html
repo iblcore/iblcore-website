@@ -1,0 +1,14 @@
+{{- /* Returns what kind of page a page is: dataset, tool or project, from
+   page_kind, which each folder sets for its pages (cascade in its
+   _index.md). Stops the build for a page with none, or with a kind not
+   in page_kinds in hugo.yaml, so a new folder is given its kind there
+   and not guessed from its path. Used for the label
+   of a link to it, Outputs, How to cite and the Publications catalogue.
+
+   {{ partial "helpers/page-kind.html" $page }}   -> "dataset"
+
+   Takes a page. */ -}}
+{{- $kind := .Params.page_kind }}
+{{- if not $kind }}{{ errorf "%s: the page has no page_kind: set it for its folder (cascade in the folder's _index.md)" .File.Path }}{{ end }}
+{{- if not (in site.Params.page_kinds $kind) }}{{ errorf "%s: page_kind %q is not in page_kinds in hugo.yaml: add it there" .File.Path $kind }}{{ end }}
+{{- return $kind }}

@@ -1,0 +1,36 @@
+{{- /* Returns the card options for a news item (data/news.yaml), for
+   components/card (the News catalogue, the News and events landing).
+
+   {{ $card := partial "helpers/news-card.html" $item }}
+
+   Takes one item. Returns:
+   url          its link, if it has one; a path on this site must be a page
+   label        who it is from, or its type's name (IBL news)
+   title
+   subtitle     its date
+   description  its description
+   image        its picture, if it has one (a logo shown whole)
+   tags         its type's name and year
+   filter       tag names by key, for the filter bar: news-type, year
+   search       the text the search box looks in */ -}}
+{{- $type := partial "helpers/tag-name.html" (dict "file" "news-type" "id" .type) }}
+{{- $year := (time.AsTime .date).Format "2006" }}
+{{- $card := dict
+      "label" (.from | default $type)
+      "title" .title
+      "subtitle" (time.Format "2 January 2006" .date)
+      "description" .description
+      "tags" (slice $type $year)
+      "filter" (dict "news-type" (slice $type) "year" (slice $year))
+      "search" (delimit (slice .title .description (.from | default "")) " ") }}
+{{- with .url }}
+  {{- $url := . }}
+  {{- /* A site path must be a page; the card links to its own address,
+         so /x and /x/ both work */}}
+  {{- if hasPrefix . "/" }}
+    {{- $url = (partial "helpers/get-page.html" (dict "path" . "from" (printf "data/news.yaml: %q" $.title))).RelPermalink }}
+  {{- end }}
+  {{- $card = merge $card (dict "url" $url) }}
+{{- end }}
+{{- with .image }}{{ $card = merge $card (dict "image" .) }}{{ end }}
+{{- return $card }}

@@ -1,0 +1,31 @@
+{{- /* Numbered items that are only read (themes, priorities, steps): a large
+   navy number and a title and a sentence. One under another, the number
+   beside the text and faint lines between the items; or with across, side
+   by side, the number above the text (How to apply, Strategic priorities).
+   Numbers count from 1 in the order given.
+
+   {{ partial "components/numbered-list.html" (dict
+       "items" (slice
+         (dict "title" "The brain in context" "description" "How internal state ... shape brain activity.")
+         (dict "title" "..." "description" "..."))
+       "across" true) }}
+
+   items   each with title (required) and description (a few sentences;
+           may hold a Markdown link)
+   across  true: side by side, one column per item, from 1100px; one
+           under another on narrower screens */ -}}
+{{- with .items }}
+<ol class="numbered-list{{ if $.across }} across{{ end }}">
+  {{- range $i, $item := . }}
+  <li class="numbered-list__item">
+    <span class="numbered-list__number" aria-hidden="true">{{ add $i 1 }}</span>
+    <div class="numbered-list__text">
+      <h3 class="numbered-list__title">{{ $item.title }}</h3>
+      {{- with $item.description }}
+      <p class="numbered-list__description">{{ partial "helpers/markdown.html" (dict "text" . "inline" true) }}</p>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

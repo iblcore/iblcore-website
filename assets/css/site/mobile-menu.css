@@ -1,0 +1,134 @@
+/* Full-screen menu below 1100px, opened by the header's Menu button.
+   Markup: partial site/mobile-menu. */
+
+/* Full-screen menu, opened by the Menu button, on the header's navy and
+   glow, spread over the whole screen. The script keeps focus inside it and
+   sets body.mobile-menu-open so the page behind does not scroll. */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--gradient-glow);
+  color: var(--color-text-inverse);
+}
+
+/* Without the script: the Menu link opens it, Close (a link to the
+   page's main content) closes it, every area's pages are listed and the
+   chevrons, which need the script, are left out. */
+.mobile-menu:not(.has-menu-script):target {
+  display: flex !important;   /* it has the hidden attribute (base.css) */
+}
+
+.mobile-menu:not(.has-menu-script) .mobile-menu__toggle {
+  display: none;
+}
+
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+.mobile-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--gutter);
+  border-bottom: var(--border-width) solid var(--color-border-inverse);
+}
+
+.mobile-menu__list {
+  padding: var(--space-2) var(--gutter);
+}
+
+.mobile-menu__list > li {
+  border-bottom: var(--border-width) solid var(--color-border-inverse);
+}
+
+.mobile-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--height-menu-row);
+}
+
+.mobile-menu__link {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  text-decoration-line: none;
+}
+
+/* As in the desktop menu (site/header.css): hover turns a link pink,
+   without an underline; the current area and page stay white, with a
+   3px pink underline */
+.mobile-menu a:not(.button):hover {
+  color: var(--color-accent);
+}
+
+.mobile-menu a:not(.button, [aria-current]):hover {
+  text-decoration-line: none;
+}
+
+.mobile-menu a[aria-current] {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(3 * var(--border-width));
+}
+
+.mobile-menu__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mobile-menu__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* The area's pages (components/subnav) under its name */
+.mobile-menu .subnav {
+  margin-block: var(--space-3);
+  padding-left: var(--space-4);   /* set in from the area names */
+}
+
+.mobile-menu__bottom {
+  margin-top: auto;   /* sits at the bottom of the menu */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--gutter) var(--space-7);
+}
+
+/* The footer links: two by two on phones, so none wraps onto two lines;
+   one row from 700px */
+.mobile-menu__more {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: var(--space-3) var(--space-7);
+  color: var(--color-text-inverse-muted);   /* set here, not on the links, so the hover in base.css wins */
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.mobile-menu__more a {
+  text-decoration-line: none;
+}
+
+@media (min-width: 700px) {
+  .mobile-menu__more {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+
+@media (min-width: 1100px) {
+  .mobile-menu {
+    display: none;
+  }
+}

@@ -1,0 +1,54 @@
+{{- /* Filter bar for list pages: a search box, rows of filter chips, then a
+   line with the number of results and a Clear filters button. Put it in a
+   section, followed by the card-list it filters (in the same section).
+
+   {{ partial "components/filter-bar.html" (dict
+       "noun" "dataset"
+       "total" (len $pages)
+       "groups" (slice
+         (dict "key" "modality" "label" "Modality" "values" (slice "Neuropixels" "Widefield"))
+         (dict "key" "access" "label" "Access" "values" (slice "ONE" "DANDI")))) }}
+
+   noun    the word for the count and the search box, an s added for more
+           than one ("12 datasets", "Search datasets")
+   plural  the plural, when it is not noun + s ("person", "people")
+   search  the word in the search box, when not the plural ("Search news")
+   total   number of items, shown before the script runs
+   groups  filter rows: key (matches the item's data-filter-KEY), label, values
+
+   Each item in the list it filters carries its values and search text:
+     <li data-filter-item
+         data-filter-modality="neuropixels widefield"
+         data-filter-search="{{ .Title }} {{ .Description }}">
+   Values are written in lower case with hyphens for spaces (urlize).
+
+   The search box and chips are hidden until filter.js runs, so without the
+   script the full list still shows. */ -}}
+{{- $plural := .plural | default (printf "%ss" .noun) -}}
+<div class="filter-bar" data-filter-bar hidden>
+  <label class="filter-bar__search">
+    {{ partial "components/icon.html" (dict "name" "search" "large" true) }}
+    <span class="visually-hidden">Search</span>
+    <input type="search" placeholder="Search {{ .search | default $plural }}" data-filter-input>
+  </label>
+  {{- with .groups }}
+  <div class="filter-bar__groups">
+    {{- range . }}
+    <div class="filter-bar__group" role="group" aria-label="{{ .label }}">
+      <p class="label">{{ .label }}</p>
+      <div class="filter-bar__chips">
+        {{- $key := .key }}
+        {{- range .values }}
+        <button class="chip" type="button" aria-pressed="false" data-filter-group="{{ $key }}" data-filter-value="{{ urlize . }}">{{ . }}</button>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+<div class="filter-bar__status">
+  <p role="status" data-filter-count data-noun="{{ .noun }}" data-plural="{{ $plural }}"><strong>{{ .total }}</strong> {{ cond (eq .total 1) .noun $plural }}</p>
+  <button class="filter-bar__clear text-link" type="button" data-filter-clear hidden>Clear filters</button>
+</div>
+<p class="filter-bar__empty" data-filter-empty hidden>Nothing matches these filters. Try fewer filters or another search.</p>

@@ -1,66 +1,93 @@
-groups:
-  - title: "Applying to work with the IBL Core"
-    items:
-      - question: "Who can apply to work with the IBL Core?"
-        answer: |
-          We welcome applications from neuroscience researchers and teams who would benefit from collaboration with the IBL Core. Projects can involve new data collection, existing datasets, or reuse of data from the IBL repository.
-      - question: "What kind of projects are you looking for?"
-        answer: |
-          We support projects that align with our expertise in data infrastructure, analysis pipelines, and scalable neuroscience workflows. We are particularly interested in collaborations where our engineering capabilities can enable new or more efficient scientific approaches.
-      - question: "Do you work with human data?"
-        answer: |
-          At present, we do not have the infrastructure to support data subject to HIPAA or GDPR regulations.
-      - question: "When is the next round of application?"
-        answer: |
-          We will likely open a new round of calls in November 2026. The whole process of selecting new partners takes 5 months.
+# Frequently asked questions, each written once. The FAQ page
+# (content/partners/faq.md) shows them all, under the groups its front
+# matter lists; other pages pick questions by id (the Partners landing
+# page, How to apply). Fields:
+#   id        what pages write; never change it once used
+#   group     the id of its group on the FAQ page
+#   question
+#   answer    may hold a Markdown link
 
-  - title: "Collaboration and support"
-    items:
-      - question: "What should I expect if my project is selected?"
-        answer: |
-          Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines, and milestones. The collaboration is guided by transparency, mutual respect, and shared scientific goals.
-      - question: "What level of support will I receive?"
-        answer: |
-          Before starting, we agree on the level of support and division of work between teams. Resources are reviewed regularly, and support includes engineering expertise, data processing, and access to shared infrastructure.
-      - question: "Can I use only part of the IBL pipeline?"
-        answer: |
-          Yes. You can use selected components depending on your project needs.
+- id: who-can-apply
+  group: applying
+  question: "Who can apply to work with the IBL Core?"
+  answer: "We welcome applications from neuroscience researchers and teams who would benefit from collaboration with the IBL Core. Projects can involve new data collection, existing datasets or reuse of data from the IBL repository."
 
-  - title: "Data, tools, and open science"
-    items:
-      - question: "What are the expectations around data sharing?"
-        answer: |
-          Partners are expected to release their data publicly, with full technical support from the IBL Core.
-      - question: "How does open science affect my project?"
-        answer: |
-          We follow an open science model. Project summaries may be publicly listed, and tools or data products developed with the IBL Core are shared with the community on an agreed timeline.
-      - question: "How are tools and pipelines shared?"
-        answer: |
-          All jointly developed tools and pipelines are released openly in accordance with IBL policies, and partners are encouraged to participate in dissemination and community engagement.
+- id: kinds-of-project
+  group: applying
+  question: "What kind of projects are you looking for?"
+  answer: "We support projects that align with our expertise in data infrastructure, analysis pipelines and scalable neuroscience workflows. We are particularly interested in collaborations where our engineering capabilities can enable new or more efficient scientific approaches."
 
-  - title: "Authorship and credit"
-    items:
-      - question: "How is authorship determined?"
-        answer: |
-          Authorship follows the IBL publication policy and includes all contributors to a given output. Contributions are described using the CRediT taxonomy to ensure transparency.
-      - question: "Will the IBL be included as an author?"
-        answer: |
-          This is to be discussed at the onset of the project, but generally yes, the IBL is included as a group author on outputs arising from the collaboration.
+- id: human-data
+  group: applying
+  question: "Do you work with human data?"
+  answer: "At present, we do not have the infrastructure to support data subject to HIPAA or GDPR regulations."
 
-  - title: "Funding and resources"
-    items:
-      - question: "Is collaboration with the IBL Core free?"
-        answer: |
-          Thanks to funding from Simons Foundation International and administrative and programmatic support from the Simons Foundation, selected projects can receive collaboration and support at no cost. However, capacity is limited.
-      - question: "Can you support new funding applications?"
-        answer: |
-          Yes. We are interested in partnering on grant proposals to support new projects and expand the number of collaborations we can take on.
+- id: next-round
+  group: applying
+  question: "When is the next round of applications?"
+  answer: "We will likely open a new round of calls in March 2027. The whole process of selecting new partners takes around five months."
 
-  - title: "Working with the IBL Core"
-    items:
-      - question: "What makes the IBL Core different?"
-        answer: |
-          The IBL Core combines engineering, data, and neuroscience expertise to support collaborative, large-scale research. It is a worldwide initiative: we welcome projects from research teams anywhere, and apply experience from the IBL's Brain-wide Map and subsequent projects to a broad range of collaborations across neuroscience.
-      - question: "What kind of relationship should I expect?"
-        answer: |
-          We see collaboration as a partnership. We work closely with research teams to co-develop solutions, share knowledge, and contribute to a broader open scientific community.
+- id: becoming-an-affiliate
+  group: applying
+  question: "How do I become an IBL Core affiliate?"
+  answer: "Affiliation is by invitation only. The IBL Core team reaches out to researchers and organizations whose work aligns with the IBL Core's goals and invites them to apply."
+
+- id: what-to-expect
+  group: support
+  question: "What should I expect if my project is selected?"
+  answer: "Projects are developed as close collaborations between your team and the IBL Core. Together, we define scope, responsibilities, timelines and milestones. The collaboration is guided by transparency, mutual respect and shared scientific goals."
+
+- id: level-of-support
+  group: support
+  question: "What level of support will I receive?"
+  answer: "Before starting, we agree on the level of support and division of work between teams. Resources are reviewed regularly, and support includes engineering expertise, data processing and access to shared infrastructure."
+
+- id: part-of-pipeline
+  group: support
+  question: "Can I use only part of the IBL pipeline?"
+  answer: "Yes. You can use selected components depending on your project needs."
+
+- id: data-sharing
+  group: data-and-open-science
+  question: "What are the expectations around data sharing?"
+  answer: "Partners are expected to release their data publicly, with full technical support from the IBL Core."
+
+- id: open-science
+  group: data-and-open-science
+  question: "How does open science affect my project?"
+  answer: "We follow an open-science model. Project summaries may be publicly listed, and tools or data products developed with the IBL Core are shared with the community on an agreed timeline."
+
+- id: sharing-tools
+  group: data-and-open-science
+  question: "How are tools and pipelines shared?"
+  answer: "All jointly developed tools and pipelines are released openly in accordance with IBL policies, and partners are encouraged to participate in dissemination and community engagement."
+
+- id: authorship
+  group: authorship-and-credit
+  question: "How is authorship determined?"
+  answer: "Authorship follows the IBL publication policy and includes all contributors to a given output. Contributions are described using the CRediT taxonomy to ensure transparency."
+
+- id: ibl-as-author
+  group: authorship-and-credit
+  question: "Will the IBL be included as an author?"
+  answer: "This is to be discussed at the start of the project, but generally yes, the IBL is included as a group author on outputs arising from the collaboration."
+
+- id: cost
+  group: funding
+  question: "Is collaboration with the IBL Core free?"
+  answer: "Thanks to funding from Simons Foundation International and administrative and programmatic support from the Simons Foundation, selected projects can receive collaboration and support at no cost. However, capacity is limited."
+
+- id: funding-applications
+  group: funding
+  question: "Can you support new funding applications?"
+  answer: "Yes. We are interested in partnering on grant proposals to support new projects and expand the number of collaborations we can take on."
+
+- id: what-makes-us-different
+  group: working-with-us
+  question: "What makes the IBL Core different?"
+  answer: "The IBL Core combines engineering, data and neuroscience expertise to support collaborative, large-scale research. It is a worldwide initiative: we welcome projects from research teams anywhere, and apply experience from the IBL's Brain-wide Map and subsequent projects to a broad range of collaborations across neuroscience."
+
+- id: relationship
+  group: working-with-us
+  question: "What kind of relationship should I expect?"
+  answer: "We see collaboration as a partnership. We work closely with research teams to co-develop solutions, share knowledge and contribute to a broader open scientific community."

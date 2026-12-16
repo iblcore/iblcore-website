@@ -1,0 +1,19 @@
+{{- /* A row of logos (funders, partners), straight on the background with no
+   tile. Wraps onto more rows when there is no room.
+
+   {{ partial "components/logo-list.html" hugo.Data.funders }}
+
+   Each organization has image: src (under assets/, resized by
+   helpers/image, or static/) and alt (its name), and optionally url to
+   link to it. */ -}}
+{{- with . }}
+<ul class="logo-list">
+  {{- range $organisation := . }}
+  <li class="logo-list__item">
+    {{- if .url }}<a href="{{ .url }}">{{ end -}}
+    {{- with partial "helpers/image.html" (dict "src" .image.src "height" 144) }}<img src="{{ .src }}" width="{{ .width }}" height="{{ .height }}" alt="{{ $organisation.image.alt }}" loading="lazy">{{ end }}
+    {{- if .url }}</a>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,19 @@
+{{- /* Returns a link to a page of this site for components/link-list:
+   label (what kind of page: "Collaboration-wide project", "Dataset", "Tool"), text
+   and url. Used by the Related box (helpers/related) and a tool's Used in.
+   A path with no page stops the build (helpers/get-page).
+
+   {{ with partial "helpers/page-link.html" (dict "path" "/resources/datasets/brainwide-map" "from" .) }}...{{ end }}
+
+   path  the page's site path
+   from  the page asking, named in the error */ -}}
+{{- $link := dict }}
+{{- with partial "helpers/get-page.html" (dict "path" .path "from" .from.File.Path) }}
+  {{- /* Its kind (helpers/page-kind); a project says which: "Collaboration-wide project" */}}
+  {{- $label := strings.FirstUpper (partial "helpers/page-kind.html" .) }}
+  {{- with .Params.project_type }}
+    {{- $label = printf "%s project" (partial "helpers/tag-name.html" (dict "file" "project-type" "id" .)) }}
+  {{- end }}
+  {{- $link = dict "label" $label "text" .LinkTitle "url" .RelPermalink }}
+{{- end }}
+{{- return $link }}

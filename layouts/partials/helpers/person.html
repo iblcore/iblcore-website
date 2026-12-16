@@ -1,0 +1,21 @@
+{{- /* Finds a person by id in data/people.yaml and returns their entry with
+   photo set to their picture's path under assets/: img/people/<id>.webp
+   (or .jpg, .png). Stops the build on an unknown id, or a missing picture for
+   anyone without photo: false.
+
+   {{ $person := partial "helpers/person.html" "fanny-cazettes" }}
+   {{ $person.name }}, {{ $person.photo }}
+
+   Takes an id (or an entry of data/people.yaml). Returns the entry, with
+   photo the path, or "" for photo: false. */ -}}
+{{- $person := . }}
+{{- if not (reflect.IsMap .) }}{{ $person = partial "helpers/lookup.html" (dict "file" "people" "id" .) }}{{ end }}
+{{- $photo := "" }}
+{{- if ne $person.photo false }}
+  {{- range slice "webp" "jpg" "png" }}
+    {{- $path := printf "img/people/%s.%s" $person.id . }}
+    {{- if and (not $photo) (os.FileExists (printf "assets/%s" $path)) }}{{ $photo = $path }}{{ end }}
+  {{- end }}
+  {{- if not $photo }}{{ errorf "data/people.yaml: %q has no picture: add assets/img/people/%s.webp, or write photo: false" $person.id $person.id }}{{ end }}
+{{- end }}
+{{- return merge $person (dict "photo" $photo) }}

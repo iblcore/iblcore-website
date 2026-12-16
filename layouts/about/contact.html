@@ -1,0 +1,17 @@
+{{- /* The Contact page. Picked by layout: contact in content/about/contact.md.
+
+   Top to bottom: the page header, then one section with two subsections,
+   from front matter: write (header fields and text, Markdown) and online
+   (header fields; the accounts in data/site_menu.yaml, social, as round
+   icons). Then the band above the footer (cta). */ -}}
+{{ define "content" }}
+  {{- with .Params.write }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "helpers/markdown.html" (dict "text" .text "block" true) }}
+  {{- end }}
+
+  {{- with .Params.online }}
+  {{ partial "components/subsection-header.html" . }}
+  {{ partial "components/social-links.html" hugo.Data.site_menu.social }}
+  {{- end }}
+{{ end }}

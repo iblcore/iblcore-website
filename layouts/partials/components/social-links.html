@@ -1,0 +1,14 @@
+{{- /* Our accounts elsewhere, as a row of round icons that turn pink on hover
+   (Contact page).
+
+   {{ partial "components/social-links.html" hugo.Data.site_menu.social }}
+
+   Each has label (what a screen reader hears, and the tooltip), url and
+   icon (a file in assets/icons/). */ -}}
+{{- with . }}
+<ul class="social-links">
+  {{- range . }}
+  <li><a href="{{ .url }}" aria-label="{{ .label }}" title="{{ .label }}">{{ partial "components/icon.html" (dict "name" .icon "circle" true) }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

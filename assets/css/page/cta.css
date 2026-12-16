@@ -1,0 +1,28 @@
+/* CTA (call to action): navy, above the footer after a white gap. Title and one line
+   on the left, a pink button on the right (under the text on phones).
+   Markup: partial page/cta. */
+.cta {
+  margin-top: var(--section-gap);
+  background: var(--gradient-glow);
+  color: var(--color-text-inverse-muted);
+}
+
+.cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+  padding-block: var(--section-padding);
+}
+
+.cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cta__title {
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-subheading);
+}

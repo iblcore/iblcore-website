@@ -1,0 +1,157 @@
+# Every vocabulary the site uses, one block each: the allowed values, in
+# the order readers see them. Front matter and data name a value by its id
+# (modality: [neuropixels]), and helpers/tag-names gives its name.
+#
+# Every entry has:
+#   id           what pages write: lower case, hyphens. Never change it
+#                once pages use it. (required)
+#   name         what readers see on tags, chips and headings. (required)
+#   description  one sentence about it. (optional)
+# A block may add keys of its own, said in its comment. An id that is not
+# here stops the build. Checked by scripts/check-data.mjs (scripts/schema.yaml:
+# tags/<block>).
+
+# How a dataset's data can be reached (datasets: access).
+access:
+  - id: explorer
+    name: IBL Data Explorer
+    description: A browser-based viewer for looking through sessions and units, with no install, download or account, but not a route to the data itself.
+  - id: one
+    name: ONE
+    description: The IBL's own Python API, best for deep, IBL-specific analysis with full QC and metadata access.
+  - id: dandi
+    name: "DANDI & NWB"
+    description: NWB releases on the DANDI Archive, best for a stable, citable release that works with any NWB tool.
+  - id: ibl-ai-agent
+    name: IBL AI Agent
+    description: An AI research assistant that works with a coding agent, best for exploring a compressed copy of the data and testing ideas by asking questions in plain language.
+
+# What a citation in data/citations.yaml is: the label above it.
+citation-type:
+  - { id: paper, name: Paper }
+  - { id: data-release, name: Data release }
+  - { id: registry, name: Registry entry }
+  - { id: code, name: Code }
+
+# The call (application round) a partner project was selected in:
+# Overview, "Call". The block keeps its id, cohort.
+cohort:
+  - { id: cohort-1, name: Q2 2026 }
+
+# Where an event happens: the Events filter and a tag on each card.
+event-format:
+  - { id: in-person, name: In person }
+  - { id: online, name: Online }
+
+# Kind of event: the Events filter and a tag on each card.
+event-type:
+  - { id: course, name: Course }
+  - { id: hackathon, name: Hackathon }
+  - { id: workshop, name: Workshop }
+  - { id: meeting, name: Meeting }
+
+# The groups of data/faq.yaml: the FAQ page's subsections, in this order.
+faq-group:
+  - { id: applying, name: Applying to work with the IBL Core }
+  - { id: support, name: Collaboration and support }
+  - { id: data-and-open-science, name: "Data, tools and open science" }
+  - { id: authorship-and-credit, name: Authorship and credit }
+  - { id: funding, name: Funding and resources }
+  - { id: working-with-us, name: Working with the IBL Core }
+
+# What a project's lead is, as Overview names them, with the plural for
+# several ("Lead PIs"). A lead without lead_role: is a Lead PI.
+lead-role:
+  - { id: lead-pi, name: Lead PI, plural: Lead PIs }
+  - { id: project-lead, name: Project lead, plural: Project leads }
+  - { id: point-of-contact, name: Point of contact, plural: Points of contact }
+
+# The kind of data recorded (datasets and projects: modality).
+modality:
+  - { id: neuropixels, name: Neuropixels }
+  - { id: widefield, name: Widefield }
+  - { id: behavior, name: Behavior }
+  - { id: video, name: Video }
+  - { id: two-photon, name: Two-photon imaging }
+  - { id: fiber-photometry, name: Fiber photometry }
+
+# Kind of news item: the News filter, the card tags, an IBL item's label.
+news-type:
+  - { id: ibl, name: IBL news }
+  - { id: media, name: In the media }
+
+# The groups of data/priorities.yaml: the Strategic priorities page's
+# subsections, in this order. label: the line above the title (name).
+# description: one sentence summing up the group, shown on the About
+# landing page under its label (DECISIONS.md: where this text should live).
+priority-group:
+  - id: themes
+    name: Scientific themes
+    label: What we study
+    description: "The brain in context, how it builds internal models and basic science with real-world relevance."
+  - id: methods
+    name: Methodological commitments
+    label: How we work
+    description: "AI-assisted analysis with humans in the loop, long-term recording and quantitative behavioral video."
+  - id: ethos
+    name: Our ethos
+    label: What we value
+    description: "Resources that last, rigorous quality control and collaboration at scale."
+
+# Kind of project: Overview, cards, the filter. It must fit the page's
+# folder, whose _index.md sets the band and lab label (cascade).
+project-type:
+  - id: platform
+    name: Collaboration-wide
+    description: A project of the whole IBL collaboration, with many labs following shared protocols.
+  - id: personal
+    name: Researcher-led
+    description: A project run by one or two IBL researchers, building on the IBL's data and methods.
+  - id: partner
+    name: Partner
+    description: An external research group working closely with the IBL Core on a clearly defined scientific project, with sustained scientific, technical and operational support.
+  - id: affiliate
+    name: Affiliate
+    description: A research group aligned with the IBL Core's values that receives light-touch strategic and technical guidance and access to the IBL community.
+
+# Region of a lab (its location on a project page): a tag on the card.
+region:
+  - { id: europe, name: Europe }
+  - { id: north-america, name: North America }
+  - { id: south-america, name: South America }
+  - { id: africa, name: Africa }
+
+# Status of a project: Overview and the Research projects filter.
+status:
+  - { id: ongoing, name: Ongoing }
+  - { id: completed, name: Completed }
+
+# The groups of the team (data/people.yaml): the Team filter and a tag on
+# each person. role: the role line of anyone in the group without one.
+# plural: the group's name over several people (the About landing's
+# label), when the name is singular.
+team-group:
+  - { id: staff, name: Staff }
+  - { id: pi, name: Principal investigator, plural: Principal investigators }
+  - { id: sab, name: Scientific Advisory Board }
+  - { id: alumni, name: Alumni }
+
+# What a tool is about: the Tools filter, card tags and Overview. A tool
+# can have several.
+tool-category:
+  - { id: electrophysiology, name: Electrophysiology }
+  - { id: imaging, name: Imaging }
+  - { id: histology, name: Histology }
+  - { id: video, name: Video }
+  - { id: hardware, name: Hardware }
+  - { id: data-management, name: Data management }
+  - { id: compression, name: Compression }
+  - { id: analysis, name: Analysis }
+  - { id: visualisation, name: Visualization }
+
+# How far a tool can be relied on: the label above its card's title and
+# Overview. Every tool has one.
+tool-status:
+  - { id: stable, name: Stable }
+  - { id: in-development, name: In development }
+  - { id: community, name: Community tool }

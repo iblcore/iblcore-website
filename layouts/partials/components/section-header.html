@@ -1,0 +1,26 @@
+{{- /* Section header: the pink label, title, description and optional link at
+   the top of a section on an overview page (home, landing, list), or of an
+   information page's text (the FAQ). On home and landing pages it sits in
+   the left column of a section split.
+
+   {{ partial "components/section-header.html" (dict
+        "label" "What we study"
+        "title" "Scientific themes"
+        "description" "The questions behind our work."
+        "link"  (dict "text" "Explore our research" "url" "/research/")) }}
+
+   title is required; label, description and link are optional. The title is
+   an h2. A final page's subsections have their own header
+   (components/subsection-header). */ -}}
+<div class="section-header">
+  {{- with .label }}
+  <p class="label">{{ . }}</p>
+  {{- end }}
+  <h2 class="section-header__title">{{ .title }}</h2>
+  {{- with .description }}
+  <p class="section-header__description">{{ . }}</p>
+  {{- end }}
+  {{- with .link }}
+  <a class="section-header__link" href="{{ .url | relURL }}">{{ .text }}</a>
+  {{- end }}
+</div>

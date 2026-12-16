@@ -1,6 +1,20 @@
 ---
-title: "News"
-description: "News updates from the International Brain Laboratory."
-body_class: "page-news"
-header_variant: "landing"
+title: News and events
+description: Announcements, articles about our work and the courses, hackathons and workshops we run or co-organize.
+layout: landing   # layouts/news/landing.html
+# The newest news items (data/news.yaml)
+news:
+  label: What's new
+  title: News
+  description: Our announcements and articles about the IBL, newest first.
+  link: { text: All news, url: /news/posts/ }
+  count: 2
+# The newest events (data/events.yaml)
+events:
+  label: What's on
+  title: Events
+  description: Courses, hackathons and workshops.
+  link: { text: All events, url: /news/events/ }
+  count: 4
+cta: follow-our-news   # the band, from data/ctas.yaml
 ---

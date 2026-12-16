@@ -1,0 +1,11 @@
+/* Panel: the light blue box with a thin outline and rounded corners. Cards,
+   the box beside a detail page's text (Overview and Related), and people
+   on the Team page all use it, so the box is defined once. CSS only: a
+   component that is a box adds the class, <div class="card panel">. */
+.panel {
+  padding: var(--card-padding);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background-muted);
+}
+

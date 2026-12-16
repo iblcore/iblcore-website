@@ -1,0 +1,38 @@
+{{- /* The frame of every page, top to bottom: head, the site header, then in
+   <main> the page's own parts, then the site footer.
+
+   A page template fills these blocks; each has a default, so a template
+   defines only the ones that differ:
+
+   header   the page header (page/page-header): title, description,
+            breadcrumbs. The home page puts its hero here; the 404 page
+            its own header.
+   main     the page's sections. By default one section with the prose
+            column, holding the content block: text pages and the simple
+            About and Partners pages fill only content.
+   content  inside that column; by default the Markdown (.Content).
+   band     the band above the footer (page/cta), when front matter names
+            one (cta: an id in data/ctas.yaml). */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{ partial "site/head.html" . }}
+</head>
+<body>
+  {{ partial "site/header.html" . }}
+  <main id="main" tabindex="-1">
+    {{ block "header" . }}{{ partial "page/page-header.html" . }}{{ end }}
+    {{ block "main" . }}
+    <section class="section">
+      <div class="section__inner container">
+        <div class="prose muted">
+          {{ block "content" . }}{{ .Content }}{{ end }}
+        </div>
+      </div>
+    </section>
+    {{ end }}
+    {{ block "band" . }}{{ with .Params.cta }}{{ partial "page/cta.html" . }}{{ end }}{{ end }}
+  </main>
+  {{ partial "site/footer.html" . }}
+</body>
+</html>

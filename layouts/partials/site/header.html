@@ -1,0 +1,44 @@
+{{- /* Site header: logo, desktop menu with drop-downs (1100px and up), Contact
+   button, and the Menu button that opens site/mobile-menu below 1100px.
+   Menu items come from data/site_menu.yaml. The current area is worked out by
+   helpers/is-current-area.
+   Usage: {{ partial "site/header.html" . }} */ -}}
+{{- $page := . }}
+{{- $menu := hugo.Data.site_menu }}
+{{- $chevron := partial "components/icon.html" (dict "name" "chevron-down") }}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="{{ "/" | relURL }}">
+      {{ partial "site/logo.html" "IBL Core home" }}
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {{- range $i, $area := $menu.areas }}
+        {{- $current := partial "helpers/is-current-area.html" (dict "page" $page "area" $area) }}
+        {{- $id := printf "site-nav-%d" $i }}
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="{{ $area.url | relURL }}"{{ if $current }} aria-current="true"{{ end }}>{{ $area.title }}</a>
+          <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="{{ $id }}">
+            <span class="visually-hidden">Show {{ $area.title }} pages</span>{{ $chevron }}
+          </button>
+          <div class="site-nav__dropdown" id="{{ $id }}">
+            {{ partial "components/subnav.html" (dict "pages" $area.pages "page" $page) }}
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <a class="site-header__contact button accent" href="{{ $menu.contact.url | relURL }}">{{ $menu.contact.title }}</a>
+    {{- /* A link, so it opens the menu without the script too (:target);
+           menu.js makes it a button */}}
+    <a class="site-header__menu-button button outline-inverse" href="#mobile-menu" aria-controls="mobile-menu">
+      {{ partial "components/icon.html" (dict "name" "menu" "large" true) }}
+      Menu
+    </a>
+  </div>
+</header>
+<div class="gradient-bar" aria-hidden="true"></div>
+{{ partial "site/mobile-menu.html" . }}

@@ -1,14 +1,13 @@
 {
   "name": "iblcore-website",
   "private": true,
+  "type": "module",
   "scripts": {
-    "capture:landing": "node scripts/capture-landing.mjs",
-    "test:events": "node scripts/check-events.mjs",
-    "check:events-data": "node scripts/check-events-data.mjs",
-    "test:events-data": "node --test scripts/check-events-data.test.mjs"
+    "check:data": "node scripts/check-data.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.54.2",
     "wrangler": "^4.97.0",
     "yaml": "^2.9.0"
   }

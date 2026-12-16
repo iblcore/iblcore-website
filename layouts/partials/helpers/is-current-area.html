@@ -1,0 +1,7 @@
+{{- /* Returns true if the page belongs to an area of the site (Resources,
+   Partners, Research, News and events, About): its URL starts with the
+   area's URL. Used by site/header and site/mobile-menu to mark the current
+   area.
+
+   {{ $current := partial "helpers/is-current-area.html" (dict "page" $page "area" $area) }} */ -}}
+{{- return strings.HasPrefix .page.RelPermalink .area.url -}}

@@ -1,0 +1,19 @@
+{{- /* Finds one entry by its id in a list in data/ and returns it. Stops the
+   build if it is not there, so a typo in front matter cannot quietly
+   become a new tag or an empty row.
+
+   {{ $route := partial "helpers/lookup.html" (dict "file" "tags/access" "id" "one") }}
+   {{ $route.name }}   -> ONE
+   {{ $task := partial "helpers/lookup.html" (dict "file" "tasks" "id" "ibl") }}
+
+   file  the data file's path under data/, without .yaml; for a block of
+         data/tags.yaml, tags/<block> (tags/access)
+   id    the entry's id */ -}}
+{{- $list := hugo.Data }}
+{{- range $part := split .file "/" }}{{ with $list }}{{ $list = index . $part }}{{ end }}{{ end }}
+{{- $name := printf "data/%s.yaml" .file }}
+{{- if hasPrefix .file "tags/" }}{{ $name = printf "data/tags.yaml (%s)" (strings.TrimPrefix "tags/" .file) }}{{ end }}
+{{- if not $list }}{{ errorf "there is no %s" $name }}{{ end }}
+{{- $entry := index (where $list "id" .id) 0 }}
+{{- if not $entry }}{{ errorf "%q is not an id in %s" .id $name }}{{ end }}
+{{- return $entry }}

@@ -1,0 +1,33 @@
+/* Question list: a bold question, its answer in grey under it, faint
+   lines between the items (none above the first or below the last).
+   Markup: partial components/question-list. */
+.question-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  scroll-margin-top: var(--space-7);
+}
+
+.question-list__item:first-child {
+  padding-top: 0;
+}
+
+.question-list__item:last-child {
+  padding-bottom: 0;
+}
+
+.question-list__item + .question-list__item {
+  border-top: var(--border-width) solid var(--color-border-muted);
+}
+
+.question-list__question {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.question-list__answer {
+  max-width: var(--width-text);
+  color: var(--color-text-muted);
+}

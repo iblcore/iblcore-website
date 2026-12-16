@@ -1,0 +1,16 @@
+{{- /* Returns the page at a site path, and stops the build if there is
+   none, so a link to a page that does not exist (yet, or any more) is
+   never quietly left out. A page listed as a card only (build: { render:
+   never }) stops the build too: it has no address, so a link to it
+   would lead to the home page. Every template that looks up a page named in
+   front matter or data uses it.
+
+   {{ $page := partial "helpers/get-page.html" (dict "path" "/research/projects/brainwide-map" "from" .File.Path) }}
+
+   path  the page's site path (/research/projects/brainwide-map)
+   from  where the path is written, named in the error: a file
+         (.File.Path) or a description ("data/news.yaml: BWB item") */ -}}
+{{- $page := site.GetPage .path }}
+{{- if not $page }}{{ errorf "%s: %q is not a page on this site" .from .path }}{{ end }}
+{{- if not $page.RelPermalink }}{{ errorf "%s: %q is listed as a card only (build: { render: never }), so it has no page to link to" .from .path }}{{ end }}
+{{- return $page }}

@@ -1,0 +1,14 @@
+/* Logo list: funder and partner logos in a row that wraps, all the same
+   height, straight on the background (no tile). Markup: partial
+   components/logo-list. */
+.logo-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-7) var(--space-9);
+}
+
+.logo-list img {
+  width: auto;
+  height: var(--logo-list-height);
+}

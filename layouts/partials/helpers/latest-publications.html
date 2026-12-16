@@ -1,0 +1,13 @@
+{{- /* Returns the newest papers (data/papers.json), newest first, as card
+   options for components/card-list: each paper as on the Publications
+   page (helpers/publication-card), plus its date for sorting.
+
+   {{ $cards := partial "helpers/latest-publications.html" 2 }}
+
+   Takes how many to return. */ -}}
+{{- $items := slice }}
+{{- /* Sorted first (date is YYYY-MM-DD), so only the cards shown are built */}}
+{{- range first . (sort hugo.Data.papers "date" "desc") }}
+  {{- $items = $items | append (merge (partial "helpers/publication-card.html" .) (dict "date" (time.AsTime .date))) }}
+{{- end }}
+{{- return $items }}

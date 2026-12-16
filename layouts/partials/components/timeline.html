@@ -1,0 +1,22 @@
+{{- /* Dated milestones: a large navy year and a sentence, oldest first. Two
+   columns from 700px, one on phones. Used on the home page (Our story) and
+   the About page.
+
+   {{ partial "components/timeline.html" (slice
+       (dict "year" "2016" "description" "Neuroscientists propose a CERN-style collaboration.")
+       (dict "year" "2017" "description" "The International Brain Laboratory launches.")) }}
+
+   year         (required) a year or short date
+   description  one sentence, Markdown (a link may sit in it) */ -}}
+{{- with . }}
+<ol class="timeline">
+  {{- range . }}
+  <li class="timeline__item">
+    <p class="timeline__year">{{ .year }}</p>
+    {{- with .description }}
+    <div class="timeline__description">{{ partial "helpers/markdown.html" (dict "text" .) }}</div>
+    {{- end }}
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

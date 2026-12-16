@@ -1,0 +1,23 @@
+/* Section header: pink label, title, description and an optional link, at
+   the top of a section on an overview page. Markup: partial
+   components/section-header. */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stack-gap);
+}
+
+.section-header__title {
+  font-size: var(--font-size-heading);
+}
+
+.section-header__description {
+  max-width: var(--width-lead);
+  color: var(--color-text-muted);
+}
+
+.section-header__link {
+  margin-top: var(--space-1);
+  font-weight: var(--font-weight-bold);
+}

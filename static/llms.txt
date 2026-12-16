@@ -1,47 +1,56 @@
-# IBL-Core
+# IBL Core
 
-> IBL-Core develops and supports open neuroscience software, data infrastructure, experimental tools, and collaborative research projects.
+> The International Brain Laboratory Core (IBL Core) provides open data, tools and expertise for brain-wide neuroscience: datasets and software from the International Brain Laboratory, research projects, and support for partner labs.
 
-Use the canonical pages below for current public information about IBL-Core.
+Use the canonical pages below for current public information about IBL Core.
 
 ## Main
 
-- [IBL-Core home](https://iblcore.org/): Mission, areas of work, selected major publications, funders, and contact information.
-
-## About
-
-- [Our Team](https://iblcore.org/about/team/): IBL-Core staff and the principal investigator scientific board.
-- [History](https://iblcore.org/about/history/): Background and development of IBL-Core.
-- [Strategic Priorities](https://iblcore.org/about/strategic-priorities/): Scientific themes, methodological commitments, and values for 2026-2029.
-- [Governance](https://iblcore.org/about/governance/): IBL Core governance information and downloadable public policies, including the IBL Publication Policy.
-- [FAQ](https://iblcore.org/about/faq/): Frequently asked questions about IBL-Core.
-- [Support](https://iblcore.org/about/support/): Funding and support information.
-- [Contact](https://iblcore.org/about/team/#contact): How to contact IBL-Core.
+- [IBL Core home](https://iblcore.org/): What IBL Core does, its datasets and tools, recent news and publications, and its funders.
 
 ## Resources
 
-- [Resources overview](https://iblcore.org/#resources): Public software, data, analysis, and visualisation resources.
-- [IBL BrainWideBench](https://iblcore.org/resources/benchmarking/ibl-brainwidebench/): A standardized benchmark for models pretrained on brain-wide neural recordings, with links to the preprint, code, documentation, checkpoints, and leaderboard.
+- [Resources](https://iblcore.org/resources/): Open datasets and software from the International Brain Laboratory, free to use in your own research.
+- [Datasets](https://iblcore.org/resources/datasets/): Every dataset IBL Core has released, filtered by modality and access route.
+- [Brain-wide Map](https://iblcore.org/resources/datasets/brainwide-map/): Neural activity recorded across the brain while mice make decisions, collected by 12 laboratories running one standardised task.
+- [Reproducible Ephys](https://iblcore.org/resources/datasets/reproducible-ephys/): Neuropixels recordings from the same brain location repeated across laboratories, to test how well results reproduce.
+- [Behavior](https://iblcore.org/resources/datasets/behavior/): The full training history of 170 mice learning one standardised decision-making task, across 9 laboratories.
+- [Aging](https://iblcore.org/resources/datasets/aging/): Neuropixels recordings and behaviour from mice aged 3 to 20 months making decisions.
+- [Widefield](https://iblcore.org/resources/datasets/widefield/): Calcium imaging across the dorsal cortex while mice make decisions.
+- [Ephys Autism](https://iblcore.org/resources/datasets/ephys-autism/): Neuropixels recordings and training histories from 3 genetic mouse models of autism and wild-type controls.
+- [Tools](https://iblcore.org/resources/tools/): Open-source software built for IBL recordings, by category.
 
-### Datasets
+## Research
 
-- [Datasets](https://iblcore.org/resources/data/): Every released IBL dataset, with the access routes available for each.
-- [Brain-wide Map](https://iblcore.org/resources/data/brainwide-map/): 699 Neuropixels insertions across 241 brain areas during decision-making, with a guide for each access route it is published through.
-- [Reproducible Ephys](https://iblcore.org/resources/data/reproducible-ephys/): Multi-lab Neuropixels dataset testing the reproducibility of electrophysiology recordings.
-- [Behavior](https://iblcore.org/resources/data/behavior/): Behavioral data from mice learning and performing IBL's standardized visual decision-making task.
-- [Aging](https://iblcore.org/resources/data/aging/): Neuropixels and behavioral data from mice aged 3 to 20 months performing IBL's standardized decision-making task.
-- [Widefield](https://iblcore.org/resources/data/widefield/): Widefield calcium imaging of dorsal cortex from mice performing IBL's standardized decision-making task.
-- [Ephys Autism](https://iblcore.org/resources/data/ephys-autism/): Neuropixels recordings from autism model mice performing the standardized decision-making task.
+- [Research](https://iblcore.org/research/): Large collaborations, single-lab projects and partner projects, and the papers that came out of them.
+- [Projects](https://iblcore.org/research/projects/): IBL's own projects and the partner projects it supports, by type and status.
+- [IBL BrainWideBench](https://iblcore.org/research/projects/ibl-brainwidebench/): A benchmark for models pretrained on brain-wide neural recordings, with a public leaderboard.
+- [Publications](https://iblcore.org/research/publications/): Papers from IBL and IBL Core, newest first.
 
-## Projects, publications, and news
+## Partners
 
-- [IBL Research Projects](https://iblcore.org/projects/): Current IBL research projects.
-- [Partners and Affiliates](https://iblcore.org/new-partner-projects/): Collaborative partner projects and affiliate research groups working with IBL-Core, in list and map views.
-- [Publications](https://iblcore.org/publications/): Selected scientific and technical publications, with keyword filters.
-- [Press](https://iblcore.org/publications/press/): Press coverage and external features about the International Brain Laboratory.
-- [Events](https://iblcore.org/events/): Approved outreach events in calendar, list, and map views, with Upcoming and Past filters.
-- [News](https://iblcore.org/news/): News updates from the International Brain Laboratory.
+- [Partners](https://iblcore.org/partners/): How IBL Core works with external labs: partner projects and the Affiliate Programme.
+- [Partner projects](https://iblcore.org/partners/projects/): Collaborations that extend IBL Core's tools and expertise to external groups.
+- [Affiliates](https://iblcore.org/partners/affiliates/): The labs in the Affiliate Programme.
+- [How to apply](https://iblcore.org/partners/apply/): Who can apply, how partners are selected, and what to expect.
+- [FAQ](https://iblcore.org/partners/faq/): Common questions about partnering with IBL Core.
+
+## News and events
+
+- [News](https://iblcore.org/news/posts/): Announcements from IBL and articles about its work, newest first.
+- [Events](https://iblcore.org/news/events/): Courses, hackathons, workshops and meetings IBL runs or co-organises, upcoming and past.
+
+## About
+
+- [About IBL Core](https://iblcore.org/about/): Who we are, our history and priorities, and how the Core is run and funded.
+- [Team](https://iblcore.org/about/team/): Staff, the PIs who guide the science, and the Scientific Advisory Board.
+- [Governance](https://iblcore.org/about/governance/): Public policies, including the IBL Publication Policy, and the Scientific Advisory Board.
+- [Funding](https://iblcore.org/about/funding/): Funders and ways to support IBL Core.
+- [Contact](https://iblcore.org/about/contact/): How to reach the IBL Core team.
 
 ## Optional
 
-- [International Brain Laboratory GitHub](https://github.com/int-brain-lab/): Public source code and technical repositories.
+- [History](https://iblcore.org/about/history/): How a global collaboration grew into an engineering and data platform for neuroscience.
+- [Strategic priorities](https://iblcore.org/about/strategic-priorities/): The scientific direction, methods and values guiding IBL's work.
+- [Careers](https://iblcore.org/about/careers/): Open roles at IBL Core.
+- [International Brain Laboratory GitHub](https://github.com/int-brain-lab/): Public source code.

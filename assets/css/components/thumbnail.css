@@ -1,0 +1,22 @@
+/* Thumbnail: a card's picture, in a white frame with rounded corners.
+   Markup: partial components/thumbnail. Its size is set by where it sits
+   (the card sets width and shape). */
+.thumbnail {
+  display: block;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-background);   /* white frame */
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A logo (news): whole, centered, with white around it */
+.thumbnail.whole img {
+  object-fit: contain;
+  padding: var(--logo-padding);
+}

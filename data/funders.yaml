@@ -1,0 +1,29 @@
+# Funders: their logos on the home page (components/logo-list), and the
+# logo, name and what each funds on the Funding page (components/funder-list).
+# The order here is the order shown.
+#
+#   id           a short name for the funder (required)
+#   name         (required)
+#   description  what it funds, one sentence (required)
+#   image        the logo: src under assets/img/funders/ (resized by
+#                Hugo) and alt, the organization's name (required)
+
+- id: simons-foundation-international
+  name: Simons Foundation International
+  description: Simons Foundation International funds the IBL Core for five years, through 2030.
+  image: { src: img/funders/simons-foundation-international.png, alt: Simons Foundation International logo }
+
+- id: simons-foundation
+  name: Simons Foundation
+  description: The Simons Foundation provides administrative and programmatic support for this funding.
+  image: { src: img/funders/simons-foundation.png, alt: Simons Foundation logo }
+
+- id: wellcome
+  name: Wellcome
+  description: Wellcome supports our community engagement and the sharing of our methods with a three-year grant, through 2028.
+  image: { src: img/funders/wellcome.png, alt: Wellcome logo }
+
+- id: nih-brain-initiative
+  name: NIH BRAIN Initiative
+  description: The NIH BRAIN Initiative supports ongoing IBL projects through a U19 award.
+  image: { src: img/funders/nih.png, alt: National Institutes of Health logo }

@@ -1,0 +1,22 @@
+{{- /* Page not found: shown for any address with no page. The navy header
+   (without breadcrumbs: the page has no place in the site), then the
+   site's areas, from data/site_menu.yaml, so the reader can carry on. */ -}}
+{{ define "header" }}
+  <section class="page-header">
+    <div class="page-header__inner container">
+      <h1 class="page-header__title">Page not found</h1>
+      <p class="page-header__description">There is no page at this address. It may have moved when the site was redesigned.</p>
+    </div>
+  </section>
+  <div class="gradient-bar" aria-hidden="true"></div>
+{{ end }}
+
+{{ define "main" }}
+  <section class="section">
+    <div class="section__inner container">
+      {{- $links := slice (dict "text" "Home" "url" "/") }}
+      {{- range hugo.Data.site_menu.areas }}{{ $links = $links | append (dict "text" .title "url" .url) }}{{ end }}
+      {{ partial "components/link-list.html" (dict "links" $links) }}
+    </div>
+  </section>
+{{ end }}

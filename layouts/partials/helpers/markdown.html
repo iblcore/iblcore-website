@@ -1,0 +1,28 @@
+{{- /* Renders free text from front matter or data as Markdown: the one way
+   the site does it, so a link or emphasis works wherever the text is
+   shown. Titles, names, labels and a page's description are plain text
+   and do not come here; the schema marks Markdown fields md.
+
+   {{ partial "helpers/markdown.html" (dict "text" .answer) }}
+   {{ partial "helpers/markdown.html" (dict "text" .text "block" true) }}
+   <p>{{ partial "helpers/markdown.html" (dict "text" .summary "inline" true "from" $.File.Path) }}</p>
+
+   text    the Markdown
+   block   true: always paragraphs (<p>), however many it has; for a
+           text that stands alone in a column (Contact, Careers)
+   inline  true: no paragraph of its own, for a line the template already
+           makes a paragraph (a card's description, the band). Text with
+           more than one paragraph, or a list, stops the build, so the
+           page never has a paragraph inside a paragraph.
+   from    for inline: where the text comes from, named in that error
+
+   Neither: one paragraph comes back bare, several as paragraphs; for a
+   place that may hold either (an FAQ answer, a quote). */ -}}
+{{- $html := .text | markdownify }}
+{{- $isBlock := findRE `^<(p|ul|ol|blockquote|h[1-6]|div|table|pre|figure|hr)[ >]` $html }}
+{{- if and .block (not $isBlock) }}
+  {{- $html = printf "<p>%s</p>" $html | safeHTML }}
+{{- else if and .inline (or $isBlock (strings.Contains $html "</p>")) }}
+  {{- errorf "%s: this text is shown inside a paragraph, so it must be one paragraph, without lists: %q" (.from | default "a Markdown field") (truncate 60 .text) }}
+{{- end }}
+{{- return $html }}

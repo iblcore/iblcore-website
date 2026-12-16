@@ -1,33 +1,24 @@
 ---
-title: "Resources"
-description: "Data, modalities, analysis tools, and visualisation resources."
-lead: "This landing page will gather the full resource catalog described in the sitemap."
-draft: true
-cascade:
-  draft: true
+title: Resources
+description: Open datasets and tools produced by the IBL and maintained by the IBL Core.
+layout: landing   # layouts/resources/landing.html
+# Datasets shown, by their site path, each with the pink label above its
+# title.
+datasets:
+  label: What we share
+  title: Open datasets
+  description: Publicly available datasets from the IBL and its partners.
+  link: { text: Browse all datasets, url: /resources/datasets/ }
+  featured:
+    - { path: /resources/datasets/brainwide-map, label: Flagship }
+    - { path: /resources/datasets/ephys-autism, label: Disease model }
+    - { path: /resources/datasets/widefield, label: Imaging }
+# Tools shown, by their site path
+tools:
+  label: What we build
+  title: Open-source tools
+  description: Open-source tools that the IBL has developed and used.
+  link: { text: Browse all tools, url: /resources/tools/ }
+  featured: [/resources/tools/iblsorter, /resources/tools/ibl-alignment-gui, /resources/tools/lightning-pose]
+cta: need-help   # the band, from data/ctas.yaml
 ---
-
-## Data
-
-- Brainwide map
-- Other flagship datasets
-- Personal project datasets
-
-## Modalities
-
-- Neuropixels
-- Mesoscope
-- Fiberphotometry
-- Widefield
-- Behavior
-- Video
-
-## Visualisation
-
-- Datoviz
-- Website renderer
-
-## Analysis
-
-- Brainbox
-- Model of Zoe

@@ -1,0 +1,49 @@
+/* Interface icons (chevron, close, arrow, menu) come in two sizes:
+   14px for icons beside text, the default;
+   20px with large, for icons that stand alone or lead a button. */
+.icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.icon.large {
+  width: var(--icon-large);
+  height: var(--icon-large);
+}
+
+/* A content icon without its circle (a tool's How to get started
+   buttons): bigger, with the thicker line of the icon circles */
+.icon.content {
+  width: var(--icon-content);
+  height: var(--icon-content);
+  stroke-width: var(--icon-stroke-content);
+}
+
+/* The one icon style for content: a navy line icon in a light blue circle with a
+   thin outline. 56px. */
+.icon-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-circle);
+  height: var(--icon-circle);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-background-muted);
+  color: var(--color-primary);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.icon-circle svg {
+  width: 50%;   /* 28px in the 56px circle */
+  height: 50%;
+  stroke-width: var(--icon-stroke-content);
+}
+
+/* A clickable icon (social links) turns the icon and outline pink on hover. */
+a:hover > .icon-circle {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
