@@ -5,7 +5,7 @@ weight: 18
 tool_category: [electrophysiology, visualisation]
 tool_status: community
 works_with: Brain reference atlases such as the mouse CCF, and robotic manipulators
-website: https://data.virtualbrainlab.org/Pinpoint/
+website: https://pinpoint.allenneuraldynamics.org/
 docs: https://virtualbrainlab.org/pinpoint/installation_and_use.html
 code: https://github.com/VirtualBrainLab/Pinpoint
 papers:
