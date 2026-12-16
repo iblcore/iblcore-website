@@ -194,7 +194,7 @@ column is an inline partial in the same file.
 | `layouts/partials/components/` | The styled pieces (card, icon, timeline...) |
 | `layouts/partials/helpers/` | Partials that return values, not HTML |
 | `assets/css/` | One CSS file per partial, at the same path, plus `tokens.css` and `base.css` |
-| `assets/js/` | `menu.js` (header drop-downs and phone menu), `copy.js` (Copy citation), `filter.js` (the filter bar's search and chips) |
+| `assets/js/` | `menu.js` (header drop-downs and phone menu), `copy.js` (Copy citation), `filter.js` (the filter bar's search and chips), `external-links.js` (links to other websites open in a new tab), `hero-video.js` (the home page video's pause button) |
 | `assets/icons/` | One SVG per icon, drawn with `components/icon` |
 | `assets/img/` | Pictures, by kind (`datasets/`, `funders/`, `news/`, `partners/`, `people/`, `projects/`, `tasks/`). Hugo resizes them (`helpers/image`), and portraits are cropped square, so supply them large. Write paths from here: `img/partners/cazettes-project.webp` |
 | `static/` | Files used exactly as they are: videos and their `.jpg` posters, the logo SVG, and files to download |
