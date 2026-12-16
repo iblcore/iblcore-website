@@ -33,9 +33,12 @@ The card (and the Outputs entry) links to the event's site when it has
 **Upcoming or Past is not written anywhere.** `assets/js/when.js`
 works it out in the visitor's browser from today's date: an event is
 Upcoming until its last day (`end`, or `date` for a one-day event) is
-over, then Past. It adds the word as the first tag on the Events page
-and sets the When filter. So an event moves to Past by itself, with no
-edit and no rebuild. Without JavaScript a card shows neither.
+over, then Past. It adds the word as the first tag on the Events page,
+sets the When filter, and splits the page in two, each under its word:
+Upcoming soonest first, then Past most recent first. So an event moves
+to Past by itself, with no edit and no rebuild. Without JavaScript a
+card shows neither, in one list, newest first. The order of
+`data/events.yaml` does not matter.
 
 ## What to ask for
 

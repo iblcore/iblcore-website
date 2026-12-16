@@ -202,3 +202,22 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- Events: Upcoming, then Past ----------
+   assets/js/when.js splits the events list in two, each under a pink label
+   (<h2 class="label">), with a line and space before Past. A group the
+   filter has emptied hides its label too. */
+.card-group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card-group + .card-group {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.card-group:not(:has(.card-list > li:not([hidden]))) {
+  display: none;
+}
