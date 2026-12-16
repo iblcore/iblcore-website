@@ -15,6 +15,12 @@
   background: var(--color-background-muted);
 }
 
+/* The last section of a page with no band above the footer (the home page,
+   detail pages) keeps the same white gap before the footer */
+main > .section:last-child {
+  margin-bottom: var(--section-gap);
+}
+
 .section__inner {
   display: flex;
   flex-direction: column;
