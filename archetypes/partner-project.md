@@ -51,7 +51,7 @@ tools: []
 # One entry per lab, shown one after another; a collaboration has several.
 labs:
   - name: ""                    # e.g. Cazettes Lab
-    institution: ""             # grey line under the lab name
+    institution: ""             # grey line under the lab name: the institution only, no city
     # Where the lab is: one entry, or one per place for a group in several.
     # region: id in data/tags.yaml (region) (europe, north-america, ...), a
     # tag on the project's card. The coordinates are kept for a map; no page draws one yet.

@@ -4,11 +4,13 @@
    and for the boxes beside the text (Overview, Related).
 
    {{ partial "components/subsection-header.html" (dict
-        "label" "The project"
-        "title" "Why these data were collected"
+        "label" "Why it was collected"
+        "title" "Decision-making across the whole brain"
         "description" "One line under the title.") }}
 
-   title is required; label and description are optional. The title is an
+   title is required; label and description are optional. description
+   may be a list, drawn as lines of one paragraph (a lab: its institution,
+   then its place). The title is an
    h2; the three are an <hgroup>, so the label is read as part of the
    heading. The header gets an id from its label (or title), so a link can
    jump to it: "How to cite" -> #how-to-cite. Pass id to set it
@@ -19,7 +21,11 @@
   <p class="label">{{ . }}</p>
   {{- end }}
   <h2 class="subsection-header__title">{{ .title }}</h2>
-  {{- with .description }}
-  <p class="subsection-header__description">{{ . }}</p>
+  {{- $lines := slice }}
+  {{- range (cond (reflect.IsSlice .description) .description (slice .description)) }}
+    {{- with . }}{{ $lines = $lines | append (htmlEscape .) }}{{ end }}
+  {{- end }}
+  {{- with $lines }}
+  <p class="subsection-header__description">{{ delimit . "<br>" | safeHTML }}</p>
   {{- end }}
 </hgroup>

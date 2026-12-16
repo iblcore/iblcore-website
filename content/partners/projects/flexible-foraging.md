@@ -9,7 +9,7 @@ modality: [neuropixels, behavior, video]
 image: { src: img/partners/cazettes-project.webp }   # the card picture (Research landing and projects)
 labs:
   - name: Cazettes Lab
-    institution: Institut de Neurosciences de la Timone, Marseille
+    institution: Institut de Neurosciences de la Timone
     locations:
       - { city: Marseille, country: France, region: europe, latitude: 43.2965, longitude: 5.3698 }
     summary: The lab studies how distributed cortical and subcortical circuits generate and switch between decision strategies, combining mouse behavior, large-scale recordings, imaging and computational theory.

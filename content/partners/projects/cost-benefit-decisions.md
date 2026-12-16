@@ -9,7 +9,7 @@ image: { src: img/partners/mahn-project.webp }   # the card picture (Research la
 modality: [neuropixels, behavior]
 labs:
   - name: Mahn Research Group
-    institution: Friedrich Miescher Institute, Basel
+    institution: Friedrich Miescher Institute
     locations:
       - { city: Basel, country: Switzerland, region: europe, latitude: 47.5596, longitude: 7.5886 }
     summary: The group combines systems neuroscience, protein engineering, optics and electronics to study how brain circuits assign value and influence decisions and behavior.

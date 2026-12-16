@@ -111,7 +111,11 @@
   {{- with $labs }}
   {{- $label := cond (gt (len .) 1) "Who co-leads it" "Who leads it" }}
   {{- range . }}
-  {{ partial "components/subsection-header.html" (dict "label" $label "title" .name "description" .institution "id" (anchorize .name)) }}
+  {{- /* Under the name: its institution, then its place ("Marseille,
+         France"; several: "Lusaka, Zambia and Abuja, Nigeria") */}}
+  {{- $places := slice }}
+  {{- range .locations }}{{ $places = $places | append (printf "%s, %s" .city .country) }}{{ end }}
+  {{ partial "components/subsection-header.html" (dict "label" $label "title" .name "description" (slice .institution (delimit $places "; " " and ")) "id" (anchorize .name)) }}
   {{ partial "components/lab.html" . }}
   {{- end }}
   {{- end }}

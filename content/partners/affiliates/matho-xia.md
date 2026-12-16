@@ -7,7 +7,7 @@ project_type: affiliate
 build: { render: never }   # a card only, with no page of its own
 labs:
   - name: Matho Lab
-    institution: Children's Hospital Los Angeles / USC
+    institution: Children's Hospital Los Angeles and USC
     locations:
       - { city: Los Angeles, country: United States, region: north-america, latitude: 34.0522, longitude: -118.2437 }
     links:

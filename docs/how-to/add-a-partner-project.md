@@ -24,8 +24,8 @@ the page: each is an id in `data/people.yaml`
   affiliate?", set for the whole folder in its `_index.md`). The text
   column is the page's own sections, then Outputs (only once there is
   something in it), How to cite (only with `papers:` or `citations:`),
-  and then each lab, one after another: its name and institution under
-  the label "Who leads it", or "Who co-leads it" over each when there
+  and then each lab, one after another: its name, institution and place
+  ("Marseille, France", from its `locations`) under the label "Who leads it", or "Who co-leads it" over each when there
   are several; the leads' photos, larger, each with
   a role line; the other members' photos and names; the summary; the
   links.
@@ -130,7 +130,7 @@ the page: each is an id in `data/people.yaml`
    tools: [/resources/tools/iblsorter]
    labs:
      - name: Moreau Lab
-       institution: Institut de la Vision, Paris
+       institution: Institut de la Vision
        locations:
          - { city: Paris, country: France, region: europe, latitude: 48.8566, longitude: 2.3522 }
        summary: The lab studies how touch signals from the whiskers become a sense of where objects are.
@@ -164,8 +164,8 @@ the page: each is an id in `data/people.yaml`
    | Field | Value |
    | --- | --- |
    | `name` | The lab's name, the header over its people ("Cazettes Lab", "Neuroinformatics Unit"; for one person, their name) |
-   | `institution` | The grey line under the name: institution and city, as the lab writes it |
-   | `locations` | One entry per place; a group in several places has several (ACNEI: Lusaka and Abuja). `city` and `country` in full ("United States"). `region`: `europe`, `north-america`, `south-america` or `africa` (`region` in `data/tags.yaml`): the card's tag and the catalogue's filter. A place in another region needs a new tag, which adds a filter chip: ask first. `latitude` and `longitude`: the city's, in decimal degrees, negative for south and west (Montevideo: `-34.9011`, `-56.1645`) |
+   | `institution` | The grey line under the name: the institution's name only, no city or country (the card shows those, from the people's places). A department may come first, after a comma ("GIGA Neuroscience, University of Liège"); two institutions are joined with "and", never "/"; a short form only where it is the usual name (UCL, EPFL, UC Berkeley) |
+   | `locations` | One entry per place; a group in several places has several (ACNEI: Lusaka and Abuja). `city` and `country` in full ("United States"), shown under the lab's institution and on the card. `region`: `europe`, `north-america`, `south-america` or `africa` (`region` in `data/tags.yaml`): the card's tag and the catalogue's filter. A place in another region needs a new tag, which adds a filter chip: ask first. `latitude` and `longitude`: the city's, in decimal degrees, negative for south and west (Montevideo: `-34.9011`, `-56.1645`) |
    | `summary` | Optional: one or two sentences on what the lab studies. Markdown links allowed |
    | `links` | Optional, in the order to show: `{ label, url }`, the label as it should read ("Lab website", "CNRS profile"; "Website" for a group that is not a lab). The url is a full `https://` address |
    | `people` | Everyone to show, leads first, each `{ person: <id> }` (below) |

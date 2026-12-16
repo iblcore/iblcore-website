@@ -16,7 +16,7 @@ labs:
     people:
       - { person: joaquin-gonzalez, lead: true }
   - name: Sleep Neurobiology Research Group
-    institution: Universidad de la República, Uruguay
+    institution: Universidad de la República
     locations:
       - { city: Montevideo, country: Uruguay, region: south-america, latitude: -34.9011, longitude: -56.1645 }
     summary: The group studies sleep and consciousness, including how brain state and nasal respiration shape sensory processing, memory-related networks and brain-wide activity.
