@@ -11,8 +11,8 @@ the page's own text.
 - The page at `/resources/datasets/<name>/`, top to bottom: the title and
   description, four stats, then the text column beside Overview and
   Related, then the band above the footer. The text column is the page's
-  own sections, then, drawn from front matter: The task (if it has
-  `task:`), What's in the dataset, Access the data and How to cite.
+  own sections, then, drawn from front matter: What the mice did (if it
+  has `task:`), What's in it, How to get it and What to cite.
 - A card in the Datasets catalogue (`/resources/datasets/`), with its
   picture and modality tags, filtered by modality and access route.
 - On its project's page, a link under Outputs (from `project:`).
@@ -71,16 +71,16 @@ the page's own text.
    | `related` | Site paths of other projects or datasets worth reading next. Not its own project, not tools. At most 4 in the Related box, tools included. Only this page shows them: the other page links back only if it lists this one in its own `related:` |
 
 4. **Write the text** under the front matter. Each `##` heading starts a
-   section, with its pink label in braces. The archetype suggests "The
-   project" and "The experiment"; other labels are fine if they fit
-   better:
+   section, with its pink label in braces. The archetype suggests "Why
+   it was collected" and "How it was recorded"; other labels are fine if
+   they fit better, as a short What/How/Why phrase (AGENTS.md, Writing):
 
    ```markdown
-   ## Decision-making across the whole brain {label="The project"}
+   ## Decision-making across the whole brain {label="Why it was collected"}
 
    What the study set out to do and what it found.
 
-   ## Recordings in 12 labs {label="The experiment"}
+   ## Recordings in 12 labs {label="How it was recorded"}
 
    What was particular to these sessions.
    ```

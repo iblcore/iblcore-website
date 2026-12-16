@@ -18,7 +18,7 @@ example, changing and removing, and common mistakes.
 | A date in our story (2016, 2017…) | [Milestones](#milestones) |
 | A strategic priority or theme | [Strategic priorities](#strategic-priorities) |
 | A behavioral task | [Tasks](#tasks) |
-| A row of a dataset's "What's in the dataset" | [Dataset contents](#dataset-contents) |
+| A row of a dataset's Contents | [Dataset contents](#dataset-contents) |
 
 Other lists have a guide of their own: news
 ([add-a-news-item.md](add-a-news-item.md)), people
@@ -307,8 +307,8 @@ that has a page (AGENTS.md): `content/about/careers/<id>.md`, at
 `/about/careers/<id>/`, with About › Careers in its breadcrumbs. Follow
 [add-a-text-page.md](add-a-text-page.md): its `title` is the role's,
 its `description` one sentence on the role, each part of the advert a
-`## Title {label="..."}` (The role, What you'll do, What we're looking
-for, Practical details, How to apply), and its path goes on the text
+`## Title {label="..."}` (What the role is, What you'll do, What we're
+looking for, What to know, How to apply), and its path goes on the text
 pages' line in `scripts/schema.yaml`. Keep the requester's words; fix
 only typos, and list them in the hand-back. The card's `url` is then
 `/about/careers/<id>`. `content/about/careers/research-program-manager-2027-01.md`
@@ -529,7 +529,7 @@ task), used by every dataset.
 
 **Where it shows.** On each dataset page whose front matter has
 `task: <id>`: the Task row of Overview (its name), and the subsection
-"The task" after the page's own text (its name as the title, its
+"What the mice did" after the page's own text (its name as the title, its
 description, and its picture with a caption).
 
 **What to ask for.** The task's name, a paragraph describing it, the
@@ -583,7 +583,7 @@ described once. Each entry has `id`, `modality` (a `modality` id from
 `data/tags.yaml`), `name` and `description` (plain text).
 
 **Where it shows.** On each dataset page that lists its id in
-`contents:`, under What's in the dataset: one column per modality, in
+`contents:`, under Contents: one column per modality, in
 the order of `modality` in `data/tags.yaml`, each row its name and
 description, in the order the page lists them.
 

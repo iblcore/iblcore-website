@@ -8,7 +8,7 @@ leads: [IBL]
 modality: [neuropixels]
 ---
 
-## Can a recording tell you where in the brain it was made? {label="The question"}
+## Can a recording tell you where in the brain it was made? {label="What we asked"}
 
 This project is building a brain-wide reference atlas of electrophysiological signatures from the IBL's large, standardized datasets. By characterizing spike shapes, spike trains and local field potentials, and how they relate across brain areas, it aims to match neural signals to their anatomical location and to genetically defined cell types. The atlas will support analyses both after and during recordings: for example, helping guide a probe to its target, and adapting algorithms such as spike sorting to the signals of each region.
 

@@ -15,7 +15,7 @@ cta: could-your-lab-be-next   # the band, from data/ctas.yaml
 
 ![A mouse weighs whether to stay or go, choosing between decision strategies. Large-scale recordings follow activity across a network of brain regions, and targeted manipulations act on selected neurons.](img/partners/cazettes-project.webp "Illustration from the Cazettes Lab partner project.")
 
-## How do mice decide when to move on? {label="The lab and its question"}
+## How do mice decide when to move on? {label="What the lab is asking"}
 
 The Cazettes Lab in Marseille studies how brain circuits generate and switch between decision strategies. In this project, head-fixed mice forage in a virtual environment, deciding when to stay with a reward source and when to leave for a new one.
 
@@ -23,7 +23,7 @@ The lab records with Neuropixels probes and films facial movements, and wants to
 
 Read more on the [Flexible foraging project page](/partners/projects/flexible-foraging/).
 
-## Large, complex data that needed a common format {label="The challenge"}
+## Large, complex data that needed a common format {label="What made it hard"}
 
 Answering the question means comparing neural activity across many animals and tasks. That needs large datasets that are processed the same way, checked for quality and easy for others to reuse, which is hard for a single lab to build on its own.
 

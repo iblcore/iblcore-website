@@ -27,7 +27,7 @@ labs:
       - { person: sofia-minano }
 ---
 
-## How can labs stop rebuilding the same software? {label="The question"}
+## How can labs stop rebuilding the same software? {label="What the lab is asking"}
 
 This project, led jointly by the Neuroinformatics Unit (NIU) at UCL, the Allen Institute and the International Brain Laboratory (IBL), aims to build sustainable, general-purpose software infrastructure for systems neuroscience. The collaboration focuses on developing tools that allow researchers to more easily compare analysis pipelines and build flexible workflows for large-scale behavioral and imaging datasets.
 

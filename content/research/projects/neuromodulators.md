@@ -8,7 +8,7 @@ leads: [IBL]
 modality: [fiber-photometry, behavior]
 ---
 
-## What does each neuromodulator add to a decision? {label="The question"}
+## What does each neuromodulator add to a decision? {label="What we asked"}
 
 This project investigates how four key neuromodulators (dopamine, serotonin, norepinephrine and acetylcholine) shape decision-making and adaptive behavior. It uses the IBL's standardized decision-making task, already shown to give reproducible behavior and neural recordings across labs, to measure neuromodulator activity across multiple brain regions and task events. This links neuromodulator dynamics to learning, to shifts in behavioral strategy and to theoretical models of decision-making.
 

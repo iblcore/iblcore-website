@@ -15,6 +15,5 @@ cascade:
     layout: project
     page_kind: project        # what these pages are (helpers/page-kind)
     cta: become-an-affiliate  # the band on every affiliate page
-    lab_label: affiliate lab  # above each lab: "The affiliate lab"
 cta: become-an-affiliate   # the band, from data/ctas.yaml
 ---

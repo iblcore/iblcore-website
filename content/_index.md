@@ -25,7 +25,7 @@ what_we_do:
       description: "Standardized datasets, free to download and reuse."
       url: "/resources/datasets/"
       icon: "database"
-    - title: "Open software"
+    - title: "Open tools"
       description: "Open-source tools developed and adopted by the IBL."
       url: "/resources/tools/"
       icon: "code"
@@ -39,15 +39,15 @@ what_we_do:
       icon: "graduation-cap"
 
 research:
-  label: "Research"
-  title: "What we study"
+  label: "What we study"
+  title: "Research projects"
   description: "The scientific questions that motivate our work."
   link: { text: "Explore our research", url: "/research/" }
   # The three themes, by id in data/priorities.yaml (their short text)
   items: [brain-in-context, internal-models, real-world-relevance]
 
 story:
-  label: "About"
+  label: "Who we are"
   title: "Our story"
   description: "From a new model for neuroscience to a team that supports labs worldwide."
   link: { text: "More about the IBL Core", url: "/about/" }
@@ -56,14 +56,14 @@ story:
 # The newest news items and papers together (data/news.yaml,
 # data/papers.json)
 news:
-  label: "Latest"
-  title: "What's new"
+  label: "What's new"
+  title: "Latest news and events"
   description: "Our latest announcements and papers."
   link: { text: "View all news and events", url: "/news/" }
   count: 2
 
 funders:
-  label: "Our funders"
+  label: "Who funds us"
   title: "Supported by"
   description: "The IBL Core is funded by these organizations."
   link: { text: "About our funding", url: "/about/funding/" }

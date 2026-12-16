@@ -4,8 +4,8 @@ description: Who can apply, how partners are selected and what to expect if your
 weight: 4
 layout: apply   # layouts/partners/apply.html
 calls:
-  label: Open calls
-  title: Current calls
+  label: What's open now
+  title: Calls for proposals
   status: No open calls at the moment
   answer: next-round   # under it, this answer from data/faq.yaml (the date)
 who:
@@ -14,7 +14,7 @@ who:
   # Answers from data/faq.yaml, by id, one bullet each.
   faq: [who-can-apply, kinds-of-project, human-data, data-sharing]
 process:
-  label: The process
+  label: How it works
   title: From application to project
   # A description may hold a Markdown link.
   steps:

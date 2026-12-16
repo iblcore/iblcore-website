@@ -75,11 +75,11 @@ accessibility statement, a longer story. It is not for:
    We want every meeting, course and hackathon to be a place where
    anyone can take part.
 
-   ## What we expect of everyone {label="Our standards"}
+   ## What we expect of everyone {label="What we ask"}
 
    Be kind, and give credit. Read our [policies](/about/governance).
 
-   ## How to report a problem {label="Reporting"}
+   ## How to report a problem {label="Who to tell"}
 
    Write to [info@iblcore.org](mailto:info@iblcore.org).
    ```
@@ -98,7 +98,8 @@ accessibility statement, a longer story. It is not for:
 
    - Text before the first `##` is an introduction, with no header.
    - `## Title {label="Label"}` starts a subsection. The label is
-     optional and free (History uses years); add
+     optional, a short What/How/Who phrase (AGENTS.md, Writing; History
+     uses years); add
      `description="One line."` for a line under the title.
    - Links to pages on this site are site paths (`/about/governance`);
      a link to a section of a page adds its id

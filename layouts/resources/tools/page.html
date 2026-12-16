@@ -50,7 +50,7 @@
   {{- end }}
   {{- with .Params.tutorial }}{{ $buttons = $buttons | append (dict "icon" "graduation-cap" "text" "Tutorial" "url" .) }}{{ end }}
   {{- with $buttons }}
-  {{ partial "components/subsection-header.html" (dict "label" "Use the tool" "title" "How to get started") }}
+  {{ partial "components/subsection-header.html" (dict "label" "How to use it" "title" "Getting started") }}
   <p class="button-row">
     {{- range . }}
     <a class="button outline" href="{{ .url }}">{{ partial "components/icon.html" (dict "name" .icon "content" true) }}{{ .text }}</a>
@@ -64,7 +64,7 @@
     {{- $used = $used | append (partial "helpers/page-link.html" (dict "path" .Path "from" $)) }}
   {{- end }}
   {{- with $used }}
-  {{ partial "components/subsection-header.html" (dict "label" "Used in" "title" "Projects and data built with it") }}
+  {{ partial "components/subsection-header.html" (dict "label" "Where it's used" "title" "Projects and data built with it") }}
   {{ partial "components/link-list.html" (dict "links" .) }}
   {{- end }}
 

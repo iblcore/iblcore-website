@@ -12,8 +12,7 @@
    whose project: does, and outputs.links), How to cite (its papers:
    and citations:, page/how-to-cite), and the labs, one after another
    (research projects have none). The folder's _index.md sets, through
-   cascade, what differs between them: the band (cta) and the label above
-   each lab (lab_label).
+   cascade, what differs between them: the band (cta).
    See archetypes/partner-project.md for the fields. */ -}}
 {{ define "main" }}
   {{- $type := partial "helpers/lookup.html" (dict "file" "tags/project-type" "id" .Params.project_type) }}
@@ -101,16 +100,16 @@
     {{- end }}
   {{- end }}
   {{- with $outputs }}
-  {{ partial "components/subsection-header.html" (dict "label" "Outputs" "title" "What has come out so far") }}
+  {{ partial "components/subsection-header.html" (dict "label" "What has come out" "title" "Papers, data and tools") }}
   {{ partial "components/link-list.html" (dict "links" . "large" true) }}
   {{- end }}
 
   {{- /* How to cite: its papers, then other citations */}}
   {{ partial "page/how-to-cite.html" . }}
 
-  {{- /* The labs: "The partner lab", or "Partner lab" above each of several */}}
+  {{- /* The labs: "Who leads it", or "Who co-leads it" above each of several */}}
   {{- with $labs }}
-  {{- $label := cond (gt (len .) 1) (strings.FirstUpper $.Params.lab_label) (printf "The %s" $.Params.lab_label) }}
+  {{- $label := cond (gt (len .) 1) "Who co-leads it" "Who leads it" }}
   {{- range . }}
   {{ partial "components/subsection-header.html" (dict "label" $label "title" .name "description" .institution "id" (anchorize .name)) }}
   {{ partial "components/lab.html" . }}

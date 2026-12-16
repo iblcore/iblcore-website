@@ -5,7 +5,7 @@ layout: landing   # layouts/resources/landing.html
 # Datasets shown, by their site path, each with the pink label above its
 # title.
 datasets:
-  label: Datasets
+  label: What we share
   title: Open datasets
   description: Publicly available datasets from the IBL and its partners.
   link: { text: Browse all datasets, url: /resources/datasets/ }
@@ -15,7 +15,7 @@ datasets:
     - { path: /resources/datasets/widefield, label: Imaging }
 # Tools shown, by their site path
 tools:
-  label: Tools
+  label: What we build
   title: Open-source tools
   description: Open-source tools that the IBL has developed and used.
   link: { text: Browse all tools, url: /resources/tools/ }

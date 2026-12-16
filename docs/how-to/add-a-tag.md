@@ -19,14 +19,14 @@ it**.
 
 | Block | Written in | Shown as | Filter |
 | --- | --- | --- | --- |
-| `access` | the keys of a dataset's `access:` | Access the data on the dataset page (name and description, a link each); Overview, Access | Datasets: Access route |
+| `access` | the keys of a dataset's `access:` | Access on the dataset page (name and description, a link each); Overview, Access | Datasets: Access route |
 | `citation-type` | `type:` in `data/citations.yaml` | The small label above each citation in How to cite | none |
 | `cohort` | `cohort:` on a partner project or affiliate | Overview, Call ("Q2 2026") | none |
 | `event-format` | `format:` in `data/events.yaml` | A tag on the event's card (Events page) | Events: Format |
 | `event-type` | `type:` in `data/events.yaml` | A tag on the event's card (Events page); the label of the event in its project's Outputs | Events: Type |
 | `faq-group` | `group:` in `data/faq.yaml` | The FAQ page's subsections: the name is the heading, the id its anchor (`/partners/faq/#applying`) | none |
 | `lead-role` | `lead_role:` of a lab member on a project page | Overview, one row per role ("Lead PI", or `plural` for several: "Lead PIs") | none |
-| `modality` | `modality:` on datasets and projects; `modality:` in `data/dataset_contents.yaml` | Tags on dataset cards (Datasets) and research cards (Research projects); Overview, Modality, on datasets and projects; the column headings of What's in the dataset | Datasets: Modality; Research projects: Modality |
+| `modality` | `modality:` on datasets and projects; `modality:` in `data/dataset_contents.yaml` | Tags on dataset cards (Datasets) and research cards (Research projects); Overview, Modality, on datasets and projects; the column headings of a dataset's Contents | Datasets: Modality; Research projects: Modality |
 | `news-type` | `type:` in `data/news.yaml` | A tag on the news card (News page); the card's label when the item has no `from:` ("IBL news"), on the News page, News and events and the home page | News: Type |
 | `priority-group` | `group:` in `data/priorities.yaml`; `priorities.groups` on the About page | The Strategic priorities page's subsections: `label` above, `name` as the title; the About page's numbered list: `label` and `description` | none |
 | `project-type` | `project_type:` on projects | Overview, Project type; the label on research cards ("Collaboration-wide project": Research projects, Research landing); the label of a project in Related boxes and a tool's Used in | Research projects: Project type |
@@ -68,8 +68,8 @@ The order of a block is the order of:
 
 - the chips in a filter row;
 - the FAQ page's groups, and the Strategic priorities page's groups;
-- the columns of What's in the dataset (`modality`);
-- the routes in Access the data, and the Access row of Overview
+- the columns of a dataset's Contents (`modality`);
+- the routes in a dataset's Access, and the Access row of Overview
   (`access`).
 
 A page's own tags (the tags on its card, its Overview rows) are in the

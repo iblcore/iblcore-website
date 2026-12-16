@@ -1,4 +1,4 @@
-# Data items: the rows of a dataset page's What's in the dataset list.
+# Data items: the rows of a dataset page's Contents list.
 # Each kind of data is described once here, and a dataset page lists the ids
 # it contains (contents:). The page groups them into columns by modality.
 #

@@ -13,7 +13,7 @@ papers:
 tools: [/resources/tools/iblsorter]
 ---
 
-## Does the aging brain become noisier? {label="The question"}
+## Does the aging brain become noisier? {label="What we asked"}
 
 Age-related decline in learning and decision-making has long been thought to arise from noisier, more variable neural activity. The evidence has been mixed: human brain imaging gives contradictory results, and single-neuron studies in animals have recorded a few hundred neurons, in one or a few areas, often under anesthesia. The project asked how aging changes the variability of behavior, and of single neurons across the brain, while mice make decisions.
 

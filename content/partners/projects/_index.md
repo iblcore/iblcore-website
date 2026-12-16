@@ -14,6 +14,5 @@ cascade:
     layout: project
     page_kind: project        # what these pages are (helpers/page-kind)
     cta: become-a-partner     # the band on every project page
-    lab_label: partner lab    # above each lab: "The partner lab"
 cta: become-a-partner   # the band, from data/ctas.yaml
 ---

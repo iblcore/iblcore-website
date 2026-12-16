@@ -124,13 +124,13 @@ their own folder by itself.
    leave `image` out.
 
 5. **Write the text** under the front matter. Each `##` heading starts a
-   section, with its pink label in braces. The archetype suggests "The
-   question", "What we did" ("What we are doing" while the project is
+   section, with its pink label in braces. The archetype suggests "What
+   we asked", "What we did" ("What we are doing" while the project is
    ongoing) and "What we found"; other labels are fine if they fit
    better (IBL BrainWideBench uses "What it is"):
 
    ```markdown
-   ## Does the brain sleep all at once? {label="The question"}
+   ## Does the brain sleep all at once? {label="What we asked"}
 
    What the project asks, in one short paragraph.
 
@@ -220,8 +220,9 @@ papers on `/research/publications/`.
   `content/partners/projects/`; the check allows only `platform` or
   `personal` in this folder.
 - **A `#` heading** in the text. The build stops: sections start at `##`.
-  A `##` heading called "Overview", "Related", "Outputs" or "How to
-  cite" also fails `just check`, as those ids are the template's: give
-  it another id with `{#an-id}`.
+  A `##` heading whose id is one the template uses ("Overview",
+  "Related", "What has come out", "What to cite"…, the list in
+  `_markup/render-heading.html`) also fails `just check`: give it
+  another id with `{#an-id}`.
 - **Leaving the archetype's title case** ("Sleep States") or its empty
   fields and comments in.

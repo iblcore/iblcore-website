@@ -4,15 +4,15 @@ description: Announcements, articles about our work and the courses, hackathons 
 layout: landing   # layouts/news/landing.html
 # The newest news items (data/news.yaml)
 news:
-  label: News
-  title: Latest news
+  label: What's new
+  title: News
   description: Our announcements and articles about the IBL, newest first.
   link: { text: All news, url: /news/posts/ }
   count: 2
 # The newest events (data/events.yaml)
 events:
-  label: Events
-  title: Recent events
+  label: What's on
+  title: Events
   description: Courses, hackathons and workshops.
   link: { text: All events, url: /news/events/ }
   count: 4

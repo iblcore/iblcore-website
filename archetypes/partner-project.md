@@ -7,8 +7,9 @@
 # Front matter holds data: the card, Overview, the labs, Outputs and
 # Related. The Markdown below is the page's own text: each ## heading
 # starts a subsection, with its pink label as an attribute. The labels
-# below are suggestions (affiliates use "The project" and "With the IBL
-# Core"): write ones that fit the page better. The
+# below are suggestions (affiliates use "What the project asks" and "What
+# the IBL Core does"): write ones that fit the page better, as a short
+# What/How/Who phrase (AGENTS.md, Writing). The
 # page then ends with Outputs (only if there are some), How to cite and
 # the labs, drawn by the template.
 # How pages link: the field says what it links to. A dataset, tool or
@@ -93,7 +94,7 @@ citation_note: ""
 related: []
 ---
 
-## Write the question as a title {label="The question"}
+## Write the question as a title {label="What the lab is asking"}
 
 What the project asks and how it goes about it, in two short paragraphs.
 

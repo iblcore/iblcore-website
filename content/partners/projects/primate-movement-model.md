@@ -28,7 +28,7 @@ labs:
       - { person: james-cotton, lead: true }
 ---
 
-## Can a model capture how a primate moves? {label="The question"}
+## Can a model capture how a primate moves? {label="What the lab is asking"}
 
 This project aims to develop a foundation model of primate behavior that captures the biomechanics and neural control of complex movements. Using multiview video recordings of macaques performing dexterous tasks, the project will build models that reconstruct detailed limb kinematics and infer underlying biomechanical states such as joint angles and muscle dynamics. By combining multiview pose estimation with biomechanical modeling and simulation, the project seeks to generate anatomically meaningful representations of movement that go beyond conventional keypoint tracking. These models will support the study of naturalistic motor behavior and provide a framework for linking detailed movement dynamics with neural activity.
 

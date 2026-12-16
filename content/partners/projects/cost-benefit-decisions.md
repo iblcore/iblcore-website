@@ -22,7 +22,7 @@ labs:
       - { person: andres-devicente }
 ---
 
-## How do emotional signals bias a decision? {label="The question"}
+## How do emotional signals bias a decision? {label="What the lab is asking"}
 
 ![A mouse stands at the center of a balance in a forest. One pan holds a reward of nuts and berries; the other holds the costs: effort, delay and punishment.](img/partners/mahn-project.webp "Illustration from the Mahn Research Group partner project.")
 

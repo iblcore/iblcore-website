@@ -23,7 +23,7 @@ labs:
       - { person: kyle-daruwalla }
 ---
 
-## What does the face reveal about activity in the brain? {label="The question"}
+## What does the face reveal about activity in the brain? {label="What the lab is asking"}
 
 This project aims to link detailed facial biomechanics with brain-wide neural activity by integrating the Cheese3D multiview facial tracking system with the International Brain Laboratory (IBL) ecosystem. Cheese3D is a high-speed, multi-camera system that reconstructs three-dimensional facial kinematics of head-fixed mice with micron-scale precision across multiple anatomical landmarks, including the eyes, ears, whisker pad and jaw. By capturing coordinated motion across the face, the system provides a rich behavioral readout that can reflect internal states and neural activity. The project will combine these multiview facial recordings with electrophysiology to investigate how facial muscle dynamics relate to neural population activity across distributed motor and limbic circuits.
 

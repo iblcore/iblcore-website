@@ -10,7 +10,7 @@
    this dataset". */ -}}
 {{- $page := . }}
 {{- if or $page.Params.papers $page.Params.citations }}
-{{ partial "components/subsection-header.html" (dict "label" "How to cite" "title" (print "Citing this " (partial "helpers/page-kind.html" $page))) }}
+{{ partial "components/subsection-header.html" (dict "label" "What to cite" "title" (print "Citing this " (partial "helpers/page-kind.html" $page))) }}
 {{ partial "components/citations.html" (dict "papers" $page.Params.papers "citations" $page.Params.citations) }}
 {{- with $page.Params.citation_note }}
 {{ partial "helpers/markdown.html" (dict "text" . "block" true) }}

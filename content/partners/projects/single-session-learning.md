@@ -21,7 +21,7 @@ labs:
       - { person: axel-bisi }
 ---
 
-## How does the brain change as a mouse learns? {label="The question"}
+## How does the brain change as a mouse learns? {label="What the lab is asking"}
 
 This project investigates how distributed brain circuits support rapid learning during reward-based sensorimotor decision-making. In a head-fixed behavioral paradigm, mice learn within a single session to respond appropriately to sensory stimuli associated with reward. The task relies on active whisker-based sensing, where mice detect sensory cues and receive feedback through whisker contact with the environment during learning. Using simultaneous Neuropixels recordings from multiple brain regions, the project will measure neuronal activity across the brain while animals perform the task, allowing researchers to examine how neural dynamics evolve during learning. By analyzing activity across cortical and subcortical structures, the study aims to reveal how sensory signals, whisker-based feedback, motor planning and reward-related information interact across large-scale brain networks to guide behavior during learning.
 

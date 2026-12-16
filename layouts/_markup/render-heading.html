@@ -14,7 +14,7 @@
    heading stops the build (the page title is the only h1).
 
    ### and smaller headings are plain headings. */ -}}
-{{- $templateIds := slice "overview" "related" "outputs" "how-to-cite" "access-the-data" "whats-in-the-dataset" "the-task" "use-the-tool" "used-in" }}
+{{- $templateIds := slice "overview" "related" "what-has-come-out" "what-to-cite" "how-to-get-it" "whats-in-it" "what-the-mice-did" "how-to-use-it" "where-its-used" }}
 {{- if eq .Level 1 }}
   {{- errorf "%s: the # heading %q: the page's title is its only top heading; start subsections with ##" .Page.File.Path .Text }}
 {{- end }}

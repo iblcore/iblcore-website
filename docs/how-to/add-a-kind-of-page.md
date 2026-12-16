@@ -222,7 +222,7 @@ desktop and a phone width (the boxes come first on a phone), at:
   The other page shows it by itself.
 - **A new template for something an existing kind already draws.** A
   project that differs only in its band or labels is a project: its
-  folder's cascade sets those (`cta`, `lab_label`).
+  folder's cascade sets those (`cta`).
 - **Looking a page up with `site.GetPage`,** a picture with
   `resources.Get`, or Markdown with `markdownify`. Use `helpers/get-page`,
   `helpers/image` and `helpers/markdown`: they stop the build on a bad

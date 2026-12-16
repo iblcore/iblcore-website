@@ -6,9 +6,9 @@
    Related; then the band above the footer (cta, set for every dataset in
    the folder's _index.md). The text column is the page's own Markdown
    (its ## headings are subsections, see _markup/render-heading.html),
-   then, drawn here from front matter: The task (when it has task:), What
-   you get, Where to get it and How to cite. See archetypes/dataset.md for
-   the fields. */ -}}
+   then, drawn here from front matter: What the mice did (when it has
+   task:), What's in it, How to get it and What to cite. See
+   archetypes/dataset.md for the fields. */ -}}
 {{ define "main" }}
   {{- /* ---------- Overview: a row per fact the page has ---------- */}}
   {{- $rows := slice }}
@@ -41,14 +41,14 @@
 
   {{- /* The task the mice performed (data/tasks.yaml), after the page's own text */}}
   {{- with .Params.task }}
-  {{ partial "components/subsection-header.html" (dict "label" "The task" "title" (partial "helpers/lookup.html" (dict "file" "tasks" "id" .)).name) }}
+  {{ partial "components/subsection-header.html" (dict "label" "What the mice did" "title" (partial "helpers/lookup.html" (dict "file" "tasks" "id" .)).name) }}
   {{ partial "components/task.html" . }}
   {{- end }}
 
-  {{ partial "components/subsection-header.html" (dict "label" "What's in the dataset" "title" "What you get") }}
+  {{ partial "components/subsection-header.html" (dict "label" "What's in it" "title" "Raw and processed data") }}
   {{ partial "components/contents.html" .Params.contents }}
 
-  {{ partial "components/subsection-header.html" (dict "label" "Access the data" "title" "Where to get it") }}
+  {{ partial "components/subsection-header.html" (dict "label" "How to get it" "title" "Load, download or browse") }}
   {{ partial "components/access.html" .Params.access }}
 
   {{ partial "page/how-to-cite.html" . }}

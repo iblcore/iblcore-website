@@ -107,6 +107,13 @@ page for its full advert, under `content/about/careers/`
   expectation and action"), unless the sentence is unclear without one.
 - Titles and headings in sentence case: "Open datasets", not "Open
   Datasets".
+- A section's pink label is a short phrase saying what the section
+  answers, usually starting with What, How, Who, Why or Where ("What we
+  found", "How to get it", "Who funds us"); the heading under it gives
+  the answer, without repeating the label ("What we found" over
+  "Decisions are distributed across the brain", not over "Our
+  findings"). On every page, landing pages included. Dates may stand as
+  labels (History).
 - A page's or item's `description` is one plain sentence (two or three
   for news, one or two for events): no Markdown, no line breaks. It is shown on cards
   and to search engines.

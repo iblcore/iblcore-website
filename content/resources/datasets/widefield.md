@@ -30,10 +30,10 @@ papers:
 related: [/resources/datasets/brainwide-map]
 ---
 
-## Prior expectations across the cortex {label="The project"}
+## Prior expectations across the cortex {label="Why it was collected"}
 
 The widefield recordings come from a researcher-led project, which imaged calcium activity across the dorsal cortex of mice performing the IBL task, capturing 32 regions at once in every session. The data were later analyzed alongside the Brain-wide Map Neuropixels recordings in "Brain-wide representations of prior information in mouse decision-making" (*Nature*, 2025), which found that the mouse's expectation of where the stimulus will appear is represented in at least 20% to 30% of brain regions, from early sensory areas to motor and high-level cortical areas.
 
-## The whole dorsal cortex at once {label="The experiment"}
+## The whole dorsal cortex at once {label="How it was recorded"}
 
 Widefield calcium imaging recorded activity across the dorsal cortex in mice expressing GCaMP6s in excitatory forebrain neurons (Camk2a-tTA x tetO-GCaMP6s; JAX 007004 and 024742).

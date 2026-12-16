@@ -33,7 +33,7 @@ labs:
       - { person: diego-gallo }
 ---
 
-## Can breathing be read from video of the face? {label="The question"}
+## Can breathing be read from video of the face? {label="What the lab is asking"}
 
 This project aims to investigate the role of breathing rhythms in behavior and brain activity by integrating respiration measurements into the standardized decision-making task of the International Brain Laboratory (IBL). Breathing is increasingly recognized as an important physiological signal that can coordinate neural activity across brain regions and influence sensory processing, cognition and decision-making. The project will develop computational methods to decode respiration directly from orofacial video recordings collected during behavior. By combining ground-truth breathing measurements with high-resolution behavioral video, the team will train and validate models capable of reconstructing breathing signals from video features. If successful, this approach would enable respiration to be inferred from existing video recordings, potentially adding a new physiological dimension to the IBL brain-wide dataset.
 

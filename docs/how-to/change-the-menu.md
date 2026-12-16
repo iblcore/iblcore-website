@@ -119,7 +119,7 @@ page moves.
 
 Many bands above the footer also link to the Contact page
 (`data/ctas.yaml`: "Contact us" buttons, and "Follow us" to
-`/about/contact/#follow-us`). They are not tied to this entry: if the
+`/about/contact/#where-to-follow-us`). They are not tied to this entry: if the
 address changes, search for it (`grep -rn "/about/contact" content data`)
 and ask whether they should change too.
 
@@ -191,9 +191,9 @@ for an area change.
   follow a renamed entry). They are written separately.
 - **Contact in `footer`.** It is already the first footer link, from
   `contact`.
-- **Changing the "Follow us" label on the Contact page**
+- **Changing the "Where to follow us" label on the Contact page**
   (`online.label` in `content/about/contact.md`). It makes the
-  `#follow-us` anchor the News pages' band links to; the link check then
-  fails.
+  `#where-to-follow-us` anchor the News pages' band links to; the link
+  check then fails.
 - **`.svg` in `icon`**, or an icon that is not in `assets/icons/`. Write
   the bare name of a file that is there.

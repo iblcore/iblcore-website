@@ -16,7 +16,7 @@ tools: [/resources/tools/iblsorter]
 related: [/research/projects/ibl-brainwidebench, /research/projects/reproducible-ephys]
 ---
 
-## How does the whole brain take part in one decision? {label="The question"}
+## How does the whole brain take part in one decision? {label="What we asked"}
 
 Decisions draw on sensory input, prior expectations and motor planning, which are handled by regions spread across the brain. Most studies record from one or a few of these regions, in different tasks, so their results are hard to combine. The project asked how regions across the whole brain work together to turn these signals into a decision.
 

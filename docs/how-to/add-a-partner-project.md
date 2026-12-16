@@ -25,8 +25,8 @@ the page: each is an id in `data/people.yaml`
   column is the page's own sections, then Outputs (only once there is
   something in it), How to cite (only with `papers:` or `citations:`),
   and then each lab, one after another: its name and institution under
-  the label "The partner lab" ("The affiliate lab"), or "Partner lab"
-  over each when there are several; the leads' photos, larger, each with
+  the label "Who leads it", or "Who co-leads it" over each when there
+  are several; the leads' photos, larger, each with
   a role line; the other members' photos and names; the summary; the
   links.
 - Overview: Status, Project type, Call (`cohort`, if set), Modality, then a row
@@ -194,12 +194,13 @@ the page: each is an id in `data/people.yaml`
 
 4. **Write the text** under the front matter. Each `##` heading starts
    a section, with its pink label in braces. The archetype suggests
-   "The question" and "What the IBL Core is doing" (partner projects use
-   these); affiliates use "The project" and "With the IBL Core". Other
-   labels are fine if they fit better:
+   "What the lab is asking" and "What the IBL Core is doing" (partner
+   projects use these); affiliates use "What the project asks" and "What
+   the IBL Core does". Other labels are fine if they fit better, as a
+   short What/How/Who phrase (AGENTS.md, Writing):
 
    ```markdown
-   ## Where is the object? {label="The question"}
+   ## Where is the object? {label="What the lab is asking"}
 
    What the project asks and how it goes about it, in two short paragraphs.
 
@@ -319,8 +320,10 @@ partner project its card on `/partners/` and in `/research/projects/`.
 - **A site path in a lab's `links`.** They are outside addresses
   (`https://…`); a page on this site goes in `related:` or in the text.
 - **A `#` heading** in the text. The build stops: sections start at
-  `##`. A `##` heading called "Overview", "Related", "Outputs" or "How
-  to cite" also fails `just check`: give it another id with `{#an-id}`.
+  `##`. A `##` heading whose id is one the template uses ("Overview",
+  "Related", "What has come out", "What to cite"…, the list in
+  `_markup/render-heading.html`) also fails `just check`: give it
+  another id with `{#an-id}`.
 - **Copying a partner project into `content/research/projects/`** to
   list it under Research. It is listed there already, from its own
   folder.

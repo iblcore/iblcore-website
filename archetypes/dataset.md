@@ -6,8 +6,8 @@
 # page's own text: each ## heading starts a subsection, with its pink label
 # and an optional description as attributes. The labels below are
 # suggestions: write ones that fit the page better. The
-# page then ends with The task (with task:), What's in the dataset, Access
-# the data and How to cite, drawn by the template.
+# page then ends with The task (with task:), Contents, Access and How to
+# cite, drawn by the template.
 # How pages link: the field says what it links to. The project it came
 # from: project:. A tool: tools:. Any other project or dataset worth
 # reading next: related:. The project shows this dataset in its Outputs
@@ -50,13 +50,13 @@ task: ibl
 tools: []
 
 # Where the data can be reached: route -> link, with the routes as ids from
-# data/tags.yaml (access). Also the catalogue's filter and the Access the
-# data part. An empty link shows "Coming soon".
+# data/tags.yaml (access). Also the catalogue's filter and the Access
+# part. An empty link shows "Coming soon".
 access:
   one: ""
 
 # ---------- The fixed parts at the end of the page ----------
-# What's in the dataset: the data items this dataset contains, as ids from
+# Contents: the data items this dataset contains, as ids from
 # data/dataset_contents.yaml. The page groups them into columns by modality
 # and shows each one's name and description from that file.
 contents:
@@ -82,11 +82,11 @@ citation_note: ""
 related: []
 ---
 
-## Write a title {label="The project"}
+## Write a title {label="Why it was collected"}
 
 What the study set out to do and what it found.
 
-## Write a title {label="The experiment"}
+## Write a title {label="How it was recorded"}
 
 What was particular to these sessions: the animals, the protocol, the
 recordings.

@@ -14,7 +14,7 @@ papers:
 tools: [/resources/tools/iblsorter]
 ---
 
-## Can 10 labs record the same result? {label="The question"}
+## Can 10 labs record the same result? {label="What we asked"}
 
 Reproducibility is a cornerstone of science, but it is hard to test in systems neuroscience: recordings are complex to repeat, and negative results are hard to publish. Large institutes had shown that standardized recordings reproduce within one organization, yet most neuroscience data is collected in small, independent labs. The project asked whether separate labs following the same methods would get the same results, setting an upper bound on how well findings in the wider literature can be expected to reproduce.
 

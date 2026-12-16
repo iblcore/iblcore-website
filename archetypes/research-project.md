@@ -56,7 +56,7 @@ citation_note: ""
 related: []
 ---
 
-## Write the question as a title {label="The question"}
+## Write the question as a title {label="What we asked"}
 
 To write: what the project asks, in one short paragraph.
 

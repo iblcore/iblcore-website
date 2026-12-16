@@ -22,7 +22,7 @@ labs:
       - { person: aurelien-aberlenc }
 ---
 
-## How do mice decide when to stay and when to move on? {label="The question"}
+## How do mice decide when to stay and when to move on? {label="What the lab is asking"}
 
 ![A mouse weighs whether to stay or go, choosing between decision strategies. Large-scale recordings follow activity across a network of brain regions, and targeted manipulations act on selected neurons.](img/partners/cazettes-project.webp "Illustration from the Cazettes Lab partner project.")
 

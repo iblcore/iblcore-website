@@ -12,7 +12,7 @@ papers:
   - 10.7554/eLife.63711
 ---
 
-## Do mice trained the same way behave the same in every lab? {label="The question"}
+## Do mice trained the same way behave the same in every lab? {label="What we asked"}
 
 Progress in science depends on assays whose results can be shared, compared and reproduced across laboratories, yet measurements of mouse behavior have proved hard to reproduce: even simple tests can be swayed by factors such as who runs them. The IBL set out to record from many labs during the same behavior, so it first needed a decision-making task that gives the same results wherever it is run: demanding enough to engage perception and cognition, simple enough for mice to learn, and with head fixation for recordings.
 

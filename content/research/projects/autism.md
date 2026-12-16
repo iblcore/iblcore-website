@@ -13,7 +13,7 @@ papers:
 tools: [/resources/tools/iblsorter]
 ---
 
-## Do different autism genes change decisions in the same way? {label="The question"}
+## Do different autism genes change decisions in the same way? {label="What we asked"}
 
 Computational psychiatry suggests that autistic people update their expectations less flexibly than others. Yet autism is highly varied, and many different genes are linked to it. The project asked whether mice carrying different autism-linked mutations share this same difference in how they use expectations, and if so, what brain activity they have in common.
 

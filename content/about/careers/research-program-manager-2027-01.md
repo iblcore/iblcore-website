@@ -11,11 +11,11 @@ cta: questions   # the band, from data/ctas.yaml
 
 The International Brain Laboratory Core (IBL Core) is a virtual, cross-institutional neuroscience collaboration combining expertise in systems neuroscience, data science and research software engineering. We develop and share standardized datasets, reproducible tools and collaborative infrastructure. Our work spans hardware, data infrastructure, processing pipelines, analysis and visualization, across recording modalities from Neuropixels and mesoscope imaging to behavior and video. We work with partner labs and affiliates around the world, with support from the Simons Foundation, NIH and the Wellcome Trust.
 
-## The role {label="The position"}
+## Research program manager {label="What the role is"}
 
 The Research Program Manager keeps a distributed, multi-institution collaboration running well, so that scientists and engineers can focus on their work. Working closely with the Executive Director and the engineering team, you'll keep projects on track and look after the policies, meetings and systems that help a team spread across many countries and time zones work as one.
 
-## What you'll do {label="Responsibilities"}
+## Responsibilities {label="What you'll do"}
 
 - Work with the Executive Director on the IBL Core's annual priorities; work out what needs to happen when, and help keep projects moving.
 - Work closely with IBL Core engineers and neuroscience researchers to plan and execute high-impact projects.
@@ -26,7 +26,7 @@ The Research Program Manager keeps a distributed, multi-institution collaboratio
 - Track milestones and deliverables across the IBL Core's projects and partner labs, and coordinate progress reporting to funders. Contribute to funder presentations and reports.
 - Support operational goals in developing and maintaining organizational policies.
 
-## What we're looking for {label="Requirements"}
+## Requirements {label="What we're looking for"}
 
 - 5+ years in operations, program management or research administration, ideally in a scientific, academic or nonprofit setting.
 - Strategic thinking: the ability to gauge how today's decisions affect next year's plans, and to set priorities accordingly.
@@ -41,7 +41,7 @@ The Research Program Manager keeps a distributed, multi-institution collaboratio
 
 Experience in a research consortium or multi-site collaboration; familiarity with open science; experience running international outreach or training programs; proven experience in public speaking and leading workshops and courses; experience managing budgets and contracts.
 
-## Practical details {label="The details"}
+## Practical details {label="What to know"}
 
 - **Location:** New York metropolitan area / London / Lisbon
 - **Team:** No direct reports; works alongside the IBL Core's scientists, engineers and admin staff
@@ -49,6 +49,6 @@ Experience in a research consortium or multi-site collaboration; familiarity wit
 - **Start date:** Spring 2027
 - **Travel:** Regular international travel (5–6 trips a year) for collaboration meetings, partner programs and courses
 
-## How to apply {label="Apply"}
+## Apply by 15 January 2027 {label="How to apply"}
 
 Send a CV and a cover letter to [info@iblcore.org](mailto:info@iblcore.org) by 15 January 2027. Applications are reviewed on a rolling basis.

@@ -98,7 +98,7 @@
 - id: follow-our-news
   title: Follow our news
   description: Announcements, new datasets, courses and hackathons, on LinkedIn and YouTube.
-  button: { text: Follow us, url: /about/contact/#follow-us }
+  button: { text: Follow us, url: /about/contact/#where-to-follow-us }
 
 - id: run-an-event
   title: Want to run an event with us?

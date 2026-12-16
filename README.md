@@ -68,11 +68,31 @@ Projects, datasets and tools name their papers the same way:
       - brainwide-map-registry
     citation_note: ""          # optional, Markdown
 
-Each page shows them in one place, How to cite (`page/how-to-cite`): the
+Each page shows them in one place, How to cite (`page/how-to-cite`,
+labeled "What to cite" on the page): the
 papers first, each with Read the paper and Copy citation, then the other
 citations, then the note. The Publications page links each paper back to
 the pages that list it ("See project", "See dataset", "See tool",
 `helpers/paper-pages`). Related boxes link to pages only, not papers.
+
+## Section names in these guides
+
+The guides call the parts the templates draw by short names; on the page
+they carry a phrase as their label (AGENTS.md, Writing):
+
+| Name in the guides | Label on the page | Heading on the page |
+| --- | --- | --- |
+| Outputs (projects) | What has come out | Papers, data and tools |
+| Used in (tools) | Where it's used | Projects and data built with it |
+| How to cite (projects, datasets, tools) | What to cite | Citing this project (dataset, tool) |
+| The task (datasets) | What the mice did | the task's name |
+| Contents (datasets) | What's in it | Raw and processed data |
+| Access (datasets) | How to get it | Load, download or browse |
+| Getting started (tools) | How to use it | Getting started |
+| The labs (partner projects, affiliates) | Who leads it (Who co-leads it) | the lab's name |
+
+The boxes beside the text, Overview and Related, have a heading and no
+label.
 
 ## Links between pages
 
@@ -224,14 +244,14 @@ Make one with `hugo new content resources/datasets/<name>.md --kind dataset`.
 - The Markdown body is the page's own text. Each `##` heading starts a
   subsection, drawn by `_markup/render-heading.html` with its pink label
   and optional description written as attributes:
-  `## Decision-making across the whole brain {label="The project"}`.
+  `## Decision-making across the whole brain {label="Why it was collected"}`.
   Its id is Hugo's, from the title (or `{#an-id}`); a `#` heading stops
   the build. A dataset's task (`task:`) is drawn by the template after
-  the text, as the subsection "The task".
+  the text, as the subsection "What the mice did".
 - A picture on a line of its own is a figure, its quoted title the
   caption (`_markup/render-image.html`); a `.mp4` is shown as a video.
 - The template then adds the parts every dataset has, from front matter:
-  What's in the dataset, Access the data and How to cite.
+  What's in it, How to get it and What to cite (How to cite).
 
 Changed from the current site's dataset pages, for the move back:
 `lead` dropped (`description` is shown under the title); `card_image` is
@@ -297,8 +317,7 @@ or `research-project` archetype.
   the research card uses its dataset's picture when the project has none.
 
 - What differs between research, partner and affiliate pages is set by
-  their folder's `_index.md` (`cascade`): the band (`cta`) and the label
-  above each lab (`lab_label`). The project type
+  their folder's `_index.md` (`cascade`): the band (`cta`). The project type
   (`project-type` in `data/tags.yaml`: platform, personal, partner, affiliate)
   is only the tag, and must fit the folder (the data check). Platform
   projects name IBL as their lead (`leads: [IBL]`).

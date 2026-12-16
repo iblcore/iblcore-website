@@ -11,7 +11,7 @@ filter:
     - { key: team-group, label: Group }
 # A group shown apart, below everyone else and outside the filter: its id
 # in data/tags.yaml (team-group), and its section's label and title
-alumni: { group: alumni, label: Alumni, title: Former team members }
+alumni: { group: alumni, label: Who has moved on, title: Alumni }
 cta: join-the-team   # the band, from data/ctas.yaml
 ---
 
