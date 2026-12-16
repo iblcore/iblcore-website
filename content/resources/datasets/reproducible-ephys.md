@@ -37,6 +37,6 @@ related: [/resources/datasets/brainwide-map]
 
 The [Reproducible Ephys project](/research/projects/reproducible-ephys) asked whether labs following the same methods record the same results: each inserted Neuropixels probes along one path through visual cortex, hippocampus and thalamus, while mice performed the IBL task. This dataset is its full release: 88 sessions from 12 laboratories, ready for testing new measures of reproducibility.
 
-## The recording strategy {label="How it was recorded"}
+## The same brain location in every lab {label="How it was recorded"}
 
 Every probe was aimed at the same coordinates, the "repeated site" of the Brain-wide Map grid: 2.0 mm behind and 2.24 mm to the side of bregma, 4.0 mm deep, at a 15° angle. Its path passes through the anterior and anteromedial visual areas (VISa/am), the hippocampus (CA1 and dentate gyrus) and the thalamus (LP and PO), regions involved in visual decisions. Every probe track was traced in 3D from whole-brain histology and aligned to the Allen atlas through one shared pipeline, so the position of each recording could be compared across labs.

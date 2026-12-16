@@ -13,6 +13,12 @@ The README says how the site works; this file says why it is that way.
 - **"the IBL Core" in running text** (decided December 2026), as "the
   IBL"; "IBL Core" alone only as a name: titles, headings, the logo, or
   where the name is introduced. Older text is changed page by page.
+- **"the IBL" or "the IBL Core"** (decided December 2026): the IBL is
+  the collaboration and what it produced; the IBL Core is the
+  organization acting today. So the strategic priorities, Datoviz and
+  the news are the IBL Core's; the tools were developed by the IBL and
+  are maintained by the IBL Core; the group author on papers stays "the
+  IBL" (The International Brain Laboratory).
 - **One template per landing page** . Home, Research,
   Resources, Partners, About and News each have their own template,
   20 to 40 lines calling `page/section` for each part. One landing

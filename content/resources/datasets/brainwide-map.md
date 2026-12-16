@@ -45,6 +45,6 @@ related: [/research/projects/ibl-brainwidebench, /resources/datasets/reproducibl
 
 The [Brain-wide Map project](/research/projects/brainwide-map) studied decision-making across the entire mouse brain: 12 laboratories followed shared protocols to record from 139 mice performing one standardized task. This dataset is its full release: 699 Neuropixels insertions covering 241 brain regions. It comes with standardized processing, ready for exploring how neural activity relates to perception, expectation and action.
 
-## The recording strategy {label="How it was recorded"}
+## A grid of probes across one hemisphere {label="How it was recorded"}
 
 Spiking activity was recorded with Neuropixels probes targeted on a grid of insertions, spaced 500 µm apart, across a single hemisphere (the left). The grid was designed to cover the hemisphere evenly while favoring areas that share anatomical connections, which is why the cerebellum and medulla were sampled in the right hemisphere instead. Every site was recorded in at least two laboratories. A repeated site, targeted in many mice, tested how reproducible recordings are across mice and labs, and bilateral sites captured interactions between the two hemispheres.

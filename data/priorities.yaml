@@ -1,4 +1,4 @@
-# The IBL's strategic priorities for 2026 to 2029, each written once.
+# The IBL Core's strategic priorities for 2026 to 2029, each written once.
 #
 # The Strategic priorities page shows them by group (priority-group in
 # data/tags.yaml: the group's label and title, in its order), each group's
@@ -27,7 +27,7 @@
   group: themes
   title: Rigorous basic science with real-world relevance
   short: "Decision-making, motivation, flexibility, learning and affect, studied with an eye to their broader significance."
-  description: "We study fundamental questions about brain and behavior in rodents (decision-making, motivation, cognitive flexibility, learning and affect regulation), with an eye to their broader significance. The IBL does not conduct human research, but we aim to establish circuit-level mechanisms with enough rigor and generalizability to inform human neuroscience."
+  description: "We study fundamental questions about brain and behavior in rodents (decision-making, motivation, cognitive flexibility, learning and affect regulation), with an eye to their broader significance. The IBL Core does not conduct human research, but we aim to establish circuit-level mechanisms with enough rigor and generalizability to inform human neuroscience."
 
 - id: ai-accelerated-science
   group: methods
@@ -57,4 +57,4 @@
 - id: collaboration-at-scale
   group: ethos
   title: Collaboration at scale
-  description: "Multi-site collaboration is central to how the IBL works: it's what makes our findings generalizable and lets us pool expertise, procedures and quality standards across labs. It also lets us build tools and infrastructure that serve the broader neuroscience community, not just our own network. We're growing this collaborative model deliberately: deepening partnerships and building shared expertise in our current priority directions as the foundation for an expanding network in the years ahead."
+  description: "Multi-site collaboration is central to how the IBL Core works: it's what makes our findings generalizable and lets us pool expertise, procedures and quality standards across labs. It also lets us build tools and infrastructure that serve the broader neuroscience community, not just our own network. We're growing this collaborative model deliberately: deepening partnerships and building shared expertise in our current priority directions as the foundation for an expanding network in the years ahead."

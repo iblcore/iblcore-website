@@ -99,6 +99,11 @@ page for its full advert, under `content/about/careers/`
   ("About IBL Core"), the logo, or introducing the name ("the
   International Brain Laboratory Core (IBL Core)"). Never "the Core"
   on its own, not even in a label ("What the IBL Core is doing").
+- Which one: "the IBL" is the collaboration and what it produced (its
+  experiments, task, datasets, papers, community); "the IBL Core" is the
+  organization acting today (its plans, team, support, partners, news,
+  the tools it maintains). "Developed by the IBL and maintained by the
+  IBL Core".
 - Numbers under 10 in words, 10 and over in numerals ("three labs",
   "12 labs"), except measurements (500 µm, 15°), ranges that end at 10
   or more ("3 to 20 months") and millions ("5 million"). Stats strips

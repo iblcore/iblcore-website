@@ -1,6 +1,6 @@
 ---
 title: Resources
-description: A collection of open datasets and tools produced, maintained and used by the IBL.
+description: Open datasets and tools produced by the IBL and maintained by the IBL Core.
 layout: landing   # layouts/resources/landing.html
 # Datasets shown, by their site path, each with the pink label above its
 # title.

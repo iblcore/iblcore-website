@@ -86,7 +86,7 @@ they carry a phrase as their label (AGENTS.md, Writing):
 | Used in (tools) | Where it's used | Projects and data built with it |
 | How to cite (projects, datasets, tools) | What to cite | Citing this project (dataset, tool) |
 | The task (datasets) | What the mice did | the task's name |
-| Contents (datasets) | What's in it | Raw and processed data |
+| Contents (datasets) | What's in it | The datasets available |
 | Access (datasets) | How to get it | Load, download or browse |
 | Getting started (tools) | How to use it | Getting started |
 | The labs (partner projects, affiliates) | Who leads it (Who co-leads it) | the lab's name |

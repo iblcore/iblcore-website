@@ -13,7 +13,7 @@ hero:
       url: "/partners/"
   image:
     src: "images/brainwide-map-hero.mp4"
-    alt: "A translucent mouse brain turning slowly, with points of activity recorded in the Brain-wide Map lighting up across its regions"
+    alt: "A translucent mouse brain turning slowly, with neurons recorded in the Brain-wide Map lighting up across its regions"
 
 what_we_do:
   label: "What we do"
