@@ -34,7 +34,7 @@ it**.
 | `status` | `status:` on projects | Overview, Status; the first tag on research cards (Research projects) | Research projects: Status |
 | `team-group` | `group:` in `data/people.yaml` | The Team page: a tag on each person, and the role line of anyone without a `role` | Team: Group |
 | `tool-category` | `tool_category:` on tools | Tags on tool cards (Tools, Resources landing); Overview, Category | Tools: Category |
-| `tool-status` | `tool_status:` on tools | The label above the tool card's title; Overview, Status | none |
+| `tool-status` | `tool_status:` on tools | The label above the tool card's title; Overview, Status | Tools: Status |
 
 A value's `description` is shown only for `access` (under the route's
 name on dataset pages). In the other blocks it is a note for authors.

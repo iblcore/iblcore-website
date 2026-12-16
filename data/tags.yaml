@@ -141,6 +141,7 @@ team-group:
 tool-category:
   - { id: electrophysiology, name: Electrophysiology }
   - { id: imaging, name: Imaging }
+  - { id: histology, name: Histology }
   - { id: video, name: Video }
   - { id: hardware, name: Hardware }
   - { id: data-management, name: Data management }

@@ -1,6 +1,6 @@
 ---
 title: ibl-neuropixel
-description: "A Python library for reading, cleaning and preparing raw Neuropixels 1.0 and 2.0 recordings for spike sorting and analysis."
+description: "A Python toolbox for reading and processing raw Neuropixels recordings."
 weight: 9
 tool_category: [electrophysiology, analysis]
 tool_status: stable
@@ -10,19 +10,15 @@ papers:
 - 10.6084/m9.figshare.19705522
 ---
 
-## Raw Neuropixels data, ready to analyze {label="What it does"}
 
-ibl-neuropixel holds the tools the IBL uses to handle raw Neuropixels recordings, from the files SpikeGLX writes to clean signals ready for spike sorting:
+## A signal processing library for Neuropixels data {label="What it is"}
 
-- **Reading recordings.** Loads any stretch of a SpikeGLX recording as an array, from compressed or uncompressed files, with the probe's channel map and the position of every channel.
-- **Compression.** Compresses binary files losslessly with [mtscomp](/resources/tools/mtscomp), and reads them back directly.
-- **Preprocessing.** Cleans and filters the raw signal: high-pass and band-pass filters, common average referencing and destriping, which removes the noise shared across channels.
-- **Bad channels.** Detects dead and noisy channels and those outside the brain, and replaces them with values interpolated from their neighbors.
-- **Saturation.** Finds the moments when the amplifiers saturated, so they can be muted.
-- **Neuropixels 2.0.** Extracts the LFP from Neuropixels 2.0 recordings, which record a single wide band, and splits four-shank recordings into one file per shank.
-- **LFP.** Resamples and denoises the LFP, and computes the current source density.
-- **Synchronization.** Extracts the sync pulses that align a recording with the behavior and other devices.
-- **Waveforms.** Extracts spike waveforms from the raw data and measures their shape.
-- **Quality control.** Computes per-channel features of the raw data, such as noise levels before and after cleaning.
+ibl-neuropixel is a Python package developed and maintained by the IBL Core team. It provides tools for handling raw data from Neuropixels 1.0 and 2.0 probes, from reading SpikeGLX files to the signal processing steps that come before spike sorting. You use it from your own Python scripts and pipelines, working either on short snippets loaded as NumPy arrays or on whole recording files.
 
-The methods it implements are described in the IBL's white paper on its spike sorting pipeline.
+## Read, clean and characterize recordings {label="What you can do"}
+
+- **Read and compress SpikeGLX files.** Load any section of a recording with its metadata and probe geometry, and compress the raw files losslessly.
+- **Remove noise from raw data.** Destripe the AP and LFP bands to remove artifacts shared across channels before spike sorting.
+- **Detect bad channels and saturation.** Find faulty channels and saturated periods, and interpolate the bad channels from their neighbors.
+- **Process the LFP.** Resample and denoise the LFP band, and estimate the current source density along the probe.
+- **Extract and measure spike waveforms.** Pull out the waveforms of sorted units and compute features such as spike width, amplitude and spatial spread.

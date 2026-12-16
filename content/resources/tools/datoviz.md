@@ -1,6 +1,6 @@
 ---
 title: Datoviz
-description: A fast GPU engine for interactive visualization of large scientific datasets.
+description: "A GPU-powered engine for visualizing large scientific datasets."
 weight: 5
 tool_category: [visualisation]
 tool_status: in-development
@@ -9,11 +9,15 @@ code: https://github.com/datoviz/datoviz
 papers: []
 ---
 
-## Fast visualization of large data {label="What it does"}
 
-Datoviz is an open-source engine for interactive 2D and 3D visualization of large, frequently updated scientific data, developed by Cyrille Rossant at the IBL Core:
+## Fast, interactive graphics for scientific data {label="What it is"}
 
-- **Fast.** It renders on the GPU with Vulkan, for applications that need more performance than an ordinary plotting library.
-- **Direct control.** You choose what is drawn (points, images, meshes, volumes and text), rather than using a high-level plotting interface.
-- **From C or Python.** It can be used directly from C, or from Python with NumPy.
-- **Cross-platform.** It runs on Linux, macOS and Windows.
+Datoviz is an open-source visualization library written in C with Python bindings, developed by Cyrille Rossant, a member of the IBL Core staff. It uses the graphics card, through the Vulkan graphics API, to display large 2D and 3D datasets that you can explore interactively. In Python you pass it NumPy arrays and build up a scene from elements such as points, images and meshes. It runs on Linux, macOS and Windows.
+
+## Visualize and explore large datasets {label="What you can do"}
+
+- **Display large datasets.** Draw dense data such as point clouds, images and paths while keeping the view interactive.
+- **Explore data in 3D.** View meshes, spheres and volumes, such as the Allen mouse brain, and rotate or fly through the scene.
+- **Build multi-panel figures.** Combine linked 2D and 3D panels with axes, color bars and legends.
+- **Create interactive applications.** Select items with the mouse, animate and update data live, or embed a view in a Qt application.
+- **Export images and videos.** Save screenshots and videos, including without opening a window.

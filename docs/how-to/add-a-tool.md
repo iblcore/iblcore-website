@@ -2,7 +2,7 @@
 
 A tool is **a page of its own**: `content/resources/tools/<name>.md`,
 made from the `tool` archetype. Its front matter holds the facts; its
-Markdown body is a short introduction and a list of its uses. The archetype's comments say what
+Markdown body says what it is and what you can do with it. The archetype's comments say what
 each field is for.
 
 ## Does it belong here?
@@ -33,7 +33,7 @@ Related. Under the text, each left out when empty:
 - **What to cite — Citing this tool:** its `papers` and `citations`.
 
 It also appears, by itself, as a card in the Tools catalogue (by
-`weight`, filtered by category), under its project's **What has come
+`weight`, filtered by category and status), under its project's **What has come
 out**, first in the Related box of each page that uses it, and as "See
 tool" under its papers on Publications.
 
@@ -43,9 +43,9 @@ tool" under its papers on Publications.
 | --- | --- |
 | Name and one-sentence description | What the tool does, for whom |
 | Why it belongs here, and its status | See above |
-| Categories | One or more of: Electrophysiology, Imaging, Video, Hardware, Data management, Compression, Analysis, Visualization |
+| Categories | One or more of: Electrophysiology, Imaging, Histology, Video, Hardware, Data management, Compression, Analysis, Visualization |
 | Links | Documentation, code (GitHub), a tutorial: those it has |
-| Text | What it does: its main uses, a few words each. A GitHub link is enough to start: draft them from its README and documentation, and say what you drew from the code rather than the README |
+| Text | What it is, and what you can do with it. A GitHub link is enough to start: draft them from its README and documentation, and say what you drew from the code rather than the README |
 | Optional | The project that made it, what it works with, its papers (DOIs), the projects and datasets on this site that use it, a card picture (landscape, at least 960px wide) |
 
 ## Steps
@@ -100,20 +100,30 @@ tool" under its papers on Publications.
    is decoration. The card crops it to 4:3 (16:9 on phones): keep what
    matters in the middle.
 
-4. **Write the text** under the front matter: one section labeled
-   "What it does", with a heading that gives the answer. Every tool's
-   text has the same shape: one sentence saying what the tool is, then
-   three to six bullets, each starting with a short bold phrase, then,
-   if needed, one closing line (a paper it implements, "a work in
-   progress").
+4. **Write the text** under the front matter. Every tool has the same
+   two sections, each with a heading that gives the answer:
+
+   - **What it is:** a short paragraph. What the tool is, who makes it
+     and what the IBL uses it for; anything the reader must know first
+     (what it needs, "in alpha", what to cite).
+   - **What you can do:** two to seven bullets, only things a user can
+     do with it, each starting with a short bold phrase ("**Sort a
+     recording.**") and one plain sentence.
+
+   Write for a neuroscientist who has not used the tool: leave out the
+   technical detail (file formats, libraries, internal methods) that its
+   own documentation covers.
 
    ```markdown
-   ## Wheel movements, measured the same way in every lab {label="What it does"}
+   ## Wheel movements, measured the same way in every lab {label="What it is"}
 
-   Wheel tracker turns the signal from the task's wheel into clean wheel movements:
+   Wheel tracker turns the signal from the task's wheel into clean wheel
+   movements. The IBL uses it for every session of its task.
 
-   - **Position and velocity.** One sentence on what it gives.
-   - **Movement times.** One sentence each.
+   ## Clean wheel data from any session {label="What you can do"}
+
+   - **Get position and velocity.** One sentence on it.
+   - **Find movement times.** One sentence each.
    ```
 
    A picture on a line of its own becomes a figure; the bracketed text

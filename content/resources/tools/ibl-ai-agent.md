@@ -1,6 +1,6 @@
 ---
 title: IBL AI Agent
-description: "Instructions that let a coding agent such as Claude Code or OpenAI Codex analyze IBL data with you, from a question in plain language to a written report."
+description: "An AI research assistant for analyzing IBL data."
 weight: 7
 tool_category: [analysis]
 tool_status: in-development
@@ -10,13 +10,15 @@ code: https://github.com/int-brain-lab/ibl-ai-agent
 related: [/resources/datasets/brainwide-map]
 ---
 
-## Ask a scientific question of IBL data {label="What it does"}
 
-IBL AI Agent gives a coding agent the instructions it needs to work on IBL data. Clone the repository, start your agent inside it and ask a scientific question:
+## A guided workflow for AI-assisted data analysis {label="What it is"}
 
-- **Analysis.** The agent writes the analysis code, makes plots, writes a report and, if you choose, publishes it on the web.
-- **Data.** It works mainly from a compressed copy of the Brain-wide Map, with the spike times of all high-quality neurons and the behavior, in under 10 GB, so large analyses run quickly.
-- **Exploration, then confirmation.** The data are split into an exploration set, which you can analyze as often as you like to refine your question, and a confirmation set, held out for one final test of the hypothesis you lock in.
-- **A scientist in the loop.** It is not built to run unattended, and you remain responsible for the results: check the assumptions, plots, statistics and code before relying on them.
+The IBL AI Agent is an open-source repository of instructions, tools and datasets, developed by members of the IBL Core team. It works with a coding agent, such as Claude Code or OpenAI Codex, and gives it what it needs to analyze IBL data. You start the coding agent inside the repository and ask a scientific question in plain language. It is designed to be used interactively, so you refine the question and check the results with the agent at each step. It is specialized for the IBL Brain-wide Map, a large dataset of neural activity recorded across the mouse brain during a decision-making task.
 
-The tool is a work in progress: feedback, issues and pull requests are welcome.
+## Go from a scientific question to a report {label="What you can do"}
+
+- **Ask questions in plain language.** Describe what you want to find out, and work with the agent to turn it into an analysis plan.
+- **Explore the Brain-wide Map quickly.** Analyze spikes, behavior and video tracking from a compressed copy of the dataset, under 10 GB in size.
+- **Test hypotheses rigorously.** Refine your ideas on one part of the data, then run a final test on data that were held back.
+- **Generate code and plots.** Have the agent write and run the analysis code, which you can inspect and adjust.
+- **Write and share reports.** Turn the results into a web report, and publish it online if you choose.

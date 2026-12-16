@@ -9,6 +9,7 @@ filter:
   noun: tool
   groups:
     - { key: tool-category, label: Category }
+    - { key: tool-status, label: Status }
 cta: need-help-with-a-tool   # the band, from data/ctas.yaml
 cascade:
   cta: need-help-with-a-tool

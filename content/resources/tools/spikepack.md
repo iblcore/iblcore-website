@@ -1,6 +1,6 @@
 ---
 title: spikepack
-description: "Compact storage for spike times, about 7 to 10 times smaller than plain arrays, with each spike's time kept to within 50 µs."
+description: "A Python tool for compressing spike times from sorted recordings."
 weight: 10
 tool_category: [compression, electrophysiology]
 tool_status: in-development
@@ -11,11 +11,15 @@ tutorial: https://int-brain-lab.github.io/spikepack/tutorials/first-compression.
 related: [/resources/datasets/brainwide-map]
 ---
 
-## Millions of spike times in a few megabytes {label="What it does"}
 
-spikepack compresses sorted spike times, or any sorted event times, with the unit each spike belongs to:
+## Compact storage for spike trains {label="What it is"}
 
-- **Compression.** Stores spike times 7 to 10 times smaller than plain 64-bit times in seconds, by rounding each to a set resolution and storing only the gaps between successive spikes.
-- **Precision you choose.** At the default resolution of 100 µs, no spike moves by more than 50 µs, and the order of spikes is kept exactly.
-- **Two formats.** A simple folder of files with no extra dependencies, or a standard Zarr group, for use with other tools and reading in chunks.
-- **Used for the Brain-wide Map.** It is the format of the compressed Brain-wide Map spikes used by [IBL AI Agent](/resources/tools/ibl-ai-agent), from which it was extracted.
+spikepack is an open-source Python package developed and maintained by the IBL Core team. It compresses the spike times produced by spike sorting, along with a label for each spike, such as the unit it belongs to. Spike times are rounded to a resolution you choose, 100 microseconds by default, and stored as the small differences between one spike and the next. The order of the spikes is always kept, and at the default setting each time is within 50 microseconds of the original. It was first developed to store the spikes in the IBL Brain-wide Map dataset used by the [IBL AI Agent](/resources/tools/ibl-ai-agent).
+
+## Compress, store and load spike data {label="What you can do"}
+
+- **Shrink spike time files.** Make spike times around 7 to 10 times smaller than in their standard uncompressed format.
+- **Choose the timing precision.** Set the resolution to balance file size against accuracy for your analysis.
+- **Keep spikes and labels together.** Save the unit or cluster of each spike alongside its time.
+- **Load data back into NumPy.** Read the spike times and labels back as arrays with one command.
+- **Choose a storage format.** Save to a simple folder of compressed files, or to Zarr for use with other tools.

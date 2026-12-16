@@ -1,6 +1,6 @@
 ---
 title: iblsorter
-description: The IBL's spike sorting pipeline for Neuropixels recordings.
+description: "A Python tool for spike sorting Neuropixels recordings."
 weight: 2
 tool_category: [electrophysiology, analysis]
 tool_status: stable
@@ -10,13 +10,15 @@ papers:
 - 10.6084/m9.figshare.19705522
 ---
 
-## A robust spike sorting pipeline {label="What it does"}
 
-iblsorter is the spike sorting pipeline the IBL developed for its brain-wide electrophysiology, tailored to over a thousand Neuropixels recordings collected across many labs. It implements the pipeline described in the IBL's spike sorting white paper:
+## The IBL spike sorting pipeline {label="What it is"}
 
-- **Consistent across labs.** It was built when growing volumes and diversity of data revealed inconsistencies in spike sorting with earlier approaches.
-- **Built on Kilosort.** Its clustering is based on Kilosort 2.5, by Marius Pachitariu.
-- **Quality control at each stage.** A modular, reproducible workflow, with tools to visualize, score and troubleshoot sorting performance systematically.
-- **One command.** It runs on a raw recording with a single command; the default parameters can be changed in a settings file.
-- **On the GPU.** It needs an NVIDIA GPU with at least 8 GB of memory.
-- **Test data.** Example recordings, the smallest a 100-second excerpt, to check an installation and try out parameters.
+iblsorter is an open-source Python package developed and maintained by the IBL Core team. It takes a raw Neuropixels recording and identifies the spikes fired by individual neurons, a process known as spike sorting. It combines the IBL's own preprocessing with a clustering method based on Kilosort 2.5, originally written in MATLAB by Marius Pachitariu. You run it from the command line or from Python, on a computer with an NVIDIA graphics card.
+
+## Go from raw recordings to sorted units {label="What you can do"}
+
+- **Sort a recording with one command.** Run the whole pipeline on a raw data file, from cleaning the signal to saving the sorted units.
+- **Clean the data before sorting.** Remove noise shared across channels and detect bad channels automatically.
+- **Correct for probe movement.** Estimate how the brain moved relative to the probe during the recording and account for it when sorting.
+- **Adjust the settings for your data.** Change the default parameters by placing a settings file next to the recording.
+- **Use the results in other IBL tools.** Save the output in the standard IBL format, ready to load with [ONE](/resources/tools/one) or open in the [alignment GUI](/resources/tools/ibl-alignment-gui).

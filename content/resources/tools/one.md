@@ -1,6 +1,6 @@
 ---
 title: ONE
-description: "The Open Neurophysiology Environment: search, download and load IBL data from Python, with full metadata and quality control."
+description: "A Python toolbox for searching and loading standardized neurophysiology data."
 weight: 1
 tool_category: [data-management]
 tool_status: stable
@@ -11,11 +11,15 @@ citations:
 - one-code
 ---
 
-## One way to find and load neurophysiology data {label="What it does"}
 
-ONE, the Open Neurophysiology Environment, is a standard for sharing neurophysiology data, with a Python API to search for and load it:
+## A shared standard for neurophysiology data {label="What it is"}
 
-- **Search and load.** Finds sessions and datasets and loads them into Python, with one set of commands.
-- **Local or remote.** The same commands work for a few files on your own computer or for large collections on a remote server.
-- **IBL data by default.** It connects to the IBL's public database and keeps downloaded files in a local cache.
-- **Your own data.** Any lab can share its data with ONE by saving files following its naming convention and putting them on a website, without running a database server.
+ONE, the Open Neurophysiology Environment, is a Python package developed and maintained by the IBL Core team. It combines a file naming convention for organizing neurophysiology data with an API for searching and loading any data that follows it. The same commands work whether the data are in a folder on your own computer or on a remote database, such as the IBL public database, where files are downloaded when you need them.
+
+## Find, load and share data {label="What you can do"}
+
+- **Search for experiments.** Find sessions by criteria such as subject, date, project or the datasets they contain.
+- **Load data straight into Python.** Load a single dataset, or a group of related ones such as all the wheel data, with one command.
+- **Access IBL public data.** Connect to the IBL public database with a free account, and download only the files you need.
+- **Work offline with local files.** Search and load data on your own computer without connecting to a database.
+- **Share your own data.** Organize your files with the ONE naming convention so that others can search and load them in the same way.

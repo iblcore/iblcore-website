@@ -1,6 +1,6 @@
 ---
 title: iblatlas
-description: "A Python library for the Allen mouse brain atlas: find the brain region of any coordinate, and show results per region on slices and flat maps."
+description: "A Python toolbox for working with mouse brain atlases."
 weight: 11
 tool_category: [analysis, visualisation]
 tool_status: stable
@@ -10,15 +10,15 @@ code: https://github.com/int-brain-lab/iblatlas
 tutorial: https://int-brain-lab.github.io/iblatlas/tutorials/from-coordinates-to-a-brain-figure.html
 ---
 
-## Every point and result placed in the brain {label="What it does"}
 
-iblatlas is the IBL's Python package for working with the Allen mouse brain atlas:
+## Brain anatomy for electrophysiology experiments {label="What it is"}
 
-- **Points to regions.** Gives the brain region of any coordinate, such as a cell, a probe channel or an injection site, and converts coordinates from the Allen atlas or from registration tools.
-- **Region names and groups.** Converts between acronyms, Allen ids and names, navigates the hierarchy of brain regions, and groups regions into coarser sets such as Beryl and Cosmos.
-- **Brain figures.** Draws values per region, per cell or per voxel on slices, the cortical flat map or the Swanson flat map, with different values in each hemisphere if needed.
-- **What is known about a region.** Gene expression, cell types, lipids and connectivity are registered to the same space, so results per region can be compared with them directly.
-- **Probe insertions.** Describes a probe's path, lists the regions it crosses and shows the slice along it.
-- **A desktop viewer.** The IBL Atlas GUI scrolls through slices, searches the region tree and shows which region is under the cursor.
+iblatlas is an open-source Python package developed and maintained by the IBL Core team. It provides the mouse brain as a 3D volume, along with the hierarchy of brain regions, so you can relate positions in the brain to anatomy. It is mainly based on the Allen Common Coordinate Framework (CCF), and other atlases can also be used. You use it from your own Python scripts and notebooks, with ready-made functions for plotting results on brain slices and flatmaps.
 
-It needs only standard scientific Python libraries. The atlas and the data it brings together come from other groups: its documentation lists what to cite for each.
+## Locate, map and plot data in the brain {label="What you can do"}
+
+- **Find the brain region at any location.** Look up the region for a set of 3D coordinates, such as the channels of a probe.
+- **Convert between coordinate systems.** Move between Allen CCF coordinates and positions relative to bregma.
+- **Group regions at different levels of detail.** Switch between the full Allen regions and coarser groupings, such as the IBL's Beryl and Cosmos mappings.
+- **Plot data on the brain.** Show values by region, or individual points, on brain slices, and display region values on flatmaps such as the Swanson map.
+- **Compare with other brain-wide datasets.** Load gene expression, cell type, lipid and connectivity data to set alongside your own results.

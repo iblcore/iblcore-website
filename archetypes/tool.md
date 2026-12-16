@@ -3,8 +3,8 @@
 #   hugo new content resources/tools/<name>.md --kind tool
 # Front matter holds data: the card, Overview, the Getting started
 # buttons and Related. The Markdown below is the page's own text: a short
-# introduction, as one ## subsection labeled "What it does": one
-# sentence, then three to six bullets with a bold start. The page
+# two ## subsections: "What it is" (a short paragraph) and "What you
+# can do" (bullets of what a user can do, each with a bold start). The page
 # then ends with Getting started (a button for each of docs, code,
 # papers and tutorial it has), Where it's used and What to cite, drawn by
 # the template; each is left out when empty. docs/how-to/add-a-tool.md
@@ -51,12 +51,15 @@ citation_note: ""
 related: []
 ---
 
-## What the tool does, in a few words {label="What it does"}
+## What the tool is, in a few words {label="What it is"}
 
-One sentence saying what the tool is:
+A short paragraph: what the tool is, who makes it and what the IBL uses
+it for.
 
-- **A use.** One sentence on it.
-- **Another use.** Three to six in all.
+## What you can do with it, in a few words {label="What you can do"}
+
+- **Do one thing.** One plain sentence on it.
+- **Do another.** Two to seven in all.
 
 A picture is optional: write it on a line of its own, under
 assets/img/tools/, with its caption in quotes.

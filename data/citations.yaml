@@ -29,3 +29,15 @@
 - id: ephys-autism-data-release
   type: data-release
   reference: "International Brain Laboratory and Noel, J.-P. (2025) *Data release - J-P. Noel, Autism*. figshare. [https://doi.org/10.6084/m9.figshare.30024880](https://doi.org/10.6084/m9.figshare.30024880)."
+
+- id: brainsaw-paper
+  type: paper
+  reference: "Campbell, R. A. et al. (2026) *High-throughput serial two-photon tomography with BakingTray and BrainSaw*. bioRxiv. [https://doi.org/10.64898/2026.09.28.748989](https://doi.org/10.64898/2026.09.28.748989)."
+
+- id: bpod-core-code
+  type: code
+  reference: "International Brain Laboratory and bpod-core contributors (2026) *bpod-core*. Zenodo. [https://doi.org/10.5281/zenodo.21497456](https://doi.org/10.5281/zenodo.21497456)."
+
+- id: alyx-code
+  type: code
+  reference: "Rossant, C. et al. (2026) *Alyx*. Zenodo. [https://doi.org/10.5281/zenodo.21513696](https://doi.org/10.5281/zenodo.21513696)."
