@@ -23,8 +23,8 @@ access:
     name: "DANDI & NWB"
     description: NWB releases on the DANDI Archive, best for a stable, citable release that works with any NWB tool.
   - id: ibl-ai-agent
-    name: IBL-AI-Agent
-    description: A small, ready-to-use data subset, delivered by describing what you need in plain language.
+    name: IBL AI Agent
+    description: An AI research assistant that works with a coding agent, best for exploring a compressed copy of the data and testing ideas by asking questions in plain language.
 
 # What a citation in data/citations.yaml is: the label above it.
 citation-type:
