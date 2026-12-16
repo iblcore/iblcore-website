@@ -40,7 +40,7 @@
     <a class="button accent block" href="{{ $menu.contact.url | relURL }}">{{ $menu.contact.title }}</a>
     <div class="mobile-menu__more">
       {{- range $menu.footer }}
-      <a href="{{ .url | relURL }}">{{ .title }}</a>
+      <a href="{{ .url | relURL }}"{{ if eq (strings.TrimSuffix "/" $page.RelPermalink) (strings.TrimSuffix "/" .url) }} aria-current="page"{{ end }}>{{ .title }}</a>
       {{- end }}
     </div>
   </div>

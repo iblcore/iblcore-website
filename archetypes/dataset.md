@@ -35,7 +35,7 @@ stats:
   - { value: "", label: "Trials" }
 
 # ---------- Overview ----------
-# The project the data was collected for: the site path of its page
+# The project the data were collected for: the site path of its page
 # (/research/projects/brainwide-map). Its title is the link text, and the
 # project page lists this dataset under Outputs.
 project: ""

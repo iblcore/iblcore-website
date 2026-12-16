@@ -5,7 +5,7 @@
 # Same keys as the entries of data/tags.yaml, plus one:
 #   id           what dataset pages write in contents: (required)
 #   name         the row's title (required)
-#   description  what the data is (required here)
+#   description  what the data are (required here)
 #   modality     an id from data/tags.yaml (modality): the column the row sits in
 # Where datasets really differ (no Lightning Pose output) there
 # is a separate entry with its own id. Rows are grouped by modality; within

@@ -26,4 +26,6 @@ The IBL coordinated a large-scale, standardized effort across 12 laboratories, r
 
 ## Decisions are distributed across the brain {label="What we found"}
 
-The project revealed broad and overlapping representations of stimuli, movement and reward throughout the brain, alongside more selective encoding of prior expectations in specific regions. The data are openly available, with standardized preprocessing pipelines and metadata, so that researchers can explore how computations are distributed across the brain.
+- **Activity throughout the brain.** Representations of stimuli, movement and reward were broad and overlapping across the whole brain.
+- **Expectations in specific regions.** Prior expectations were encoded more selectively, in specific regions.
+- **Open to everyone.** The data are openly available, with standardized preprocessing pipelines and metadata, so that researchers can explore how computations are distributed across the brain.

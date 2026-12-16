@@ -25,7 +25,7 @@ papers:
 ![Animated overview of IBL BrainWideBench: the dataset, the three task suites and how to submit.](images/ibl-brainwidebench.mp4 "A 34-second overview of the dataset, the task suites and the submission route.")
 
 IBL BrainWideBench is an evaluation suite for models trained on brain-wide
-spiking activity. The data comes from the [Brain-wide Map](/research/projects/brainwide-map), Neuropixels
+spiking activity. The data come from the [Brain-wide Map](/research/projects/brainwide-map), Neuropixels
 recordings from 139 mice performing a sensory-guided decision-making task, with
 behavior measured at the same time.
 
@@ -49,7 +49,7 @@ predictions to the [leaderboard](https://bwb.iblcore.org), and see how it
 compares. The [documentation](https://brainbench-org.github.io/ibl-bwb) covers each stage in full.
 
 1. **Set up.** Clone the [repository](https://github.com/brainbench-org/ibl-bwb), create
-   the environment, and download the recordings. The data is public and needs
+   the environment, and download the recordings. The data are public and need
    no credentials.
 2. **Pretrain, or start from a checkpoint.** Train one shared model for all three suites, or download a released
    [checkpoint](https://huggingface.co/collections/nerdslab/ibl-bwb) and go

@@ -151,7 +151,7 @@ agreed.
   list link point to /about/contact/.
 - **Affiliates to confirm.** Alex Gideon (ACNEI) is shown as "Point of
   contact": the old data only marks him as the contact, with no role.
-  Olivia Masseck has no portrait (the old data has only the lab's logo),
+  Olivia Masseck has no portrait (the old data have only the lab's logo),
   so her card has no photo. Kevin Cross was captioned "IBL Core
   correspondent" on the old site; here he is a team member, name only.
   Nedah Nemati's card shows her name twice (title and PI line), as she is

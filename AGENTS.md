@@ -103,6 +103,8 @@ page for its full advert, under `content/about/careers/`
   "12 labs"), except measurements (500 µm, 15°), ranges that end at 10
   or more ("3 to 20 months") and millions ("5 million"). Stats strips
   are numerals.
+- "Data" is plural: "the data are public", "these data". "Dataset" is
+  singular.
 - No comma before the last "and" or "or" of a list ("perception,
   expectation and action"), unless the sentence is unclear without one.
 - Titles and headings in sentence case: "Open datasets", not "Open

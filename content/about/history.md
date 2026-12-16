@@ -8,7 +8,7 @@ cta: meet-the-team   # the band, from data/ctas.yaml
 
 ## Our mission {label="Why we exist"}
 
-The **International Brain Laboratory Core (IBL Core)** aims to accelerate neuroscience by transforming how data is collected, processed and shared, enabling researchers to focus on discovery while relying on a robust, scalable engineering backbone. This mission builds on the original vision of the International Brain Laboratory: to understand how the brain gives rise to behavior through coordinated, large-scale collaboration. Achieving this requires integrating complex data across many regions and scales, an effort that cannot be accomplished by isolated laboratories.
+The **International Brain Laboratory Core (IBL Core)** aims to accelerate neuroscience by transforming how data are collected, processed and shared, enabling researchers to focus on discovery while relying on a robust, scalable engineering backbone. This mission builds on the original vision of the International Brain Laboratory: to understand how the brain gives rise to behavior through coordinated, large-scale collaboration. Achieving this requires integrating complex data across many regions and scales, an effort that cannot be accomplished by isolated laboratories.
 
 Central to this approach is the Research Software Engineer (RSE) team. As highlighted in [The Transmitter](https://doi.org/10.53053/XGRG8885), modern neuroscience depends on dedicated engineering expertise to develop reliable, reusable and scalable software systems. RSEs bridge the gap between research and infrastructure, enabling reproducibility, collaboration and the long-term sustainability of scientific workflows.
 

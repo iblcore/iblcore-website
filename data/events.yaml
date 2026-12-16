@@ -63,7 +63,7 @@
   location: Ashburn, United States
   format: in-person
   type: hackathon
-  description: New discoveries in neurophysiology through secondary analysis of open neuroscience datasets.
+  description: A hackathon on making new discoveries in neurophysiology through secondary analysis of open neuroscience datasets.
   url: https://nwb.org/events/hck26-2026-janelia-ndrh/
 
 - id: spikeinterface-hackathon-2026-07
@@ -73,7 +73,7 @@
   location: Edinburgh, United Kingdom
   format: in-person
   type: hackathon
-  description: New spike-sorting components, a better user experience and the long-term direction of SpikeInterface.
+  description: A hackathon on new spike-sorting components, a better user experience and the long-term direction of SpikeInterface.
 
 - id: pre-fens-brainhack-2026-07
   title: Pre-FENS Brainhack
@@ -81,7 +81,7 @@
   location: Barcelona, Spain
   format: in-person
   type: hackathon
-  description: Reproducibility in systems neuroscience data analysis, working together on a shared electrophysiology dataset.
+  description: A hackathon on reproducibility in systems neuroscience data analysis, with participants working together on a shared electrophysiology dataset.
   url: https://pre-fens-brainhack.github.io/brainhack2026/posts/about/
   project: /partners/affiliates/chini-lab
 
@@ -91,7 +91,7 @@
   location: Lausanne, Switzerland
   format: in-person
   type: meeting
-  description: Growing the research software engineering network in Switzerland and advocating for the RSE core model.
+  description: A meeting to grow the research software engineering network in Switzerland and advocate for the RSE core model.
   url: https://rse.swiss/events/2026_06_02_rse_suisse_romand_meetup/
 
 - id: pre-cosyne-brainhack-2026-03
@@ -101,6 +101,6 @@
   location: Lisbon, Portugal
   format: in-person
   type: hackathon
-  description: Two days of analysis on a shared electrophysiology dataset, as a pilot of the CON²PHYS study.
+  description: A two-day hackathon analyzing a shared electrophysiology dataset, run as a pilot of the CON²PHYS study.
   url: https://pre-cosyne-brainhack.github.io/hackathon2026/posts/about/
   project: /partners/affiliates/chini-lab

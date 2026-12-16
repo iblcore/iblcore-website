@@ -59,6 +59,22 @@ body.mobile-menu-open {
   text-decoration-line: none;
 }
 
+/* As in the desktop menu (site/header.css): hover turns a link pink,
+   without an underline; the current area and page stay white, with a
+   3px pink underline */
+.mobile-menu a:not(.button):hover {
+  color: var(--color-accent);
+}
+
+.mobile-menu a:not(.button, [aria-current]):hover {
+  text-decoration-line: none;
+}
+
+.mobile-menu a[aria-current] {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(3 * var(--border-width));
+}
+
 .mobile-menu__toggle {
   display: flex;
   align-items: center;
@@ -89,10 +105,13 @@ body.mobile-menu-open {
   padding: var(--space-5) var(--gutter) var(--space-7);
 }
 
+/* The footer links: two by two on phones, so none wraps onto two lines;
+   one row from 700px */
 .mobile-menu__more {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   justify-content: center;
-  gap: var(--space-7);
+  gap: var(--space-3) var(--space-7);
   color: var(--color-text-inverse-muted);   /* set here, not on the links, so the hover in base.css wins */
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
@@ -100,6 +119,12 @@ body.mobile-menu-open {
 
 .mobile-menu__more a {
   text-decoration-line: none;
+}
+
+@media (min-width: 700px) {
+  .mobile-menu__more {
+    grid-template-columns: repeat(4, max-content);
+  }
 }
 
 @media (min-width: 1100px) {

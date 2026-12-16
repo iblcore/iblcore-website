@@ -34,7 +34,7 @@
 
 /* The icons sit right on wide screens, under the links on phones */
 .site-footer .social-links {
-  --icon-circle: var(--icon-circle-small);   /* smaller than on the Contact page */
+  --icon-circle: var(--tap-target);   /* 44px, smaller than on the Contact page */
   flex-wrap: nowrap;
   flex-shrink: 0;
   gap: var(--space-3);

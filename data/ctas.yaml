@@ -15,7 +15,7 @@
   button: { text: Collaborate with us, url: /partners/ }
 
 - id: build-on-this-data
-  title: Want to build on this data?
+  title: Want to build on these data?
   description: Partner labs work with our engineers and scientists on defined research projects.
   button: { text: Collaborate with us, url: /partners/ }
 

@@ -35,9 +35,9 @@
   date: 2026-10-07
   type: ibl
   description: >-
-    A standardized benchmark for models pretrained on brain-wide neural
-    recordings, with three task suites and a public leaderboard open to any
-    submission. As of 7 October, the leaderboard has 53 submissions,
+    IBL BrainWideBench is a standardized benchmark for models pretrained on
+    brain-wide neural recordings, with three task suites and a public
+    leaderboard open to any submission. As of 7 October, the leaderboard has 53 submissions,
     including runs of open-source models such as CEBRA.
   url: /research/projects/ibl-brainwidebench
   image: { src: img/news/ibl-brainwidebench.png, logo: true }

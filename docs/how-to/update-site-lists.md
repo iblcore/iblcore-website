@@ -9,7 +9,7 @@ example, changing and removing, and common mistakes.
 | The request is about | Section |
 | --- | --- |
 | A question on the FAQ | [FAQ questions](#faq-questions) |
-| The navy band above the footer ("Want to build on this data?") | [Bands above the footer](#bands-above-the-footer) |
+| The navy band above the footer ("Want to build on these data?") | [Bands above the footer](#bands-above-the-footer) |
 | An IBL paper | [Papers](#papers) |
 | A registry entry, code or data release to cite | [Other citations](#other-citations) |
 | A job opening | [Job openings](#job-openings) |
