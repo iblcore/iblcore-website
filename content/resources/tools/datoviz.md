@@ -1,7 +1,7 @@
 ---
 title: Datoviz
 description: A fast GPU engine for interactive visualization of large scientific datasets.
-weight: 6
+weight: 5
 tool_category: [visualisation]
 tool_status: in-development
 docs: https://datoviz.org/

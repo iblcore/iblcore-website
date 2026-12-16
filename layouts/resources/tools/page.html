@@ -7,17 +7,17 @@
    project:) and Related.
    The text column is the page's own Markdown (a short introduction; its
    ## headings are subsections, and a picture may sit in it), then three
-   parts drawn here, each left out when empty: How to get started, a
+   parts drawn here, each left out when empty: Getting started, a
    button with an icon each for its documentation, code, papers and
-   tutorial; Used in, the pages whose tools: names this tool; and How
-   to cite (page/how-to-cite). Then the band above the footer (cta, set
+   tutorial; Where it's used, the pages whose tools: names this tool;
+   and What to cite (page/how-to-cite). Then the band above the footer (cta, set
    for every tool in the folder's _index.md). */ -}}
 {{ define "main" }}
   {{- /* ---------- Overview: the boxes beside the text ---------- */}}
   {{- $rows := slice (dict "label" "Category" "tags" (partial "helpers/tag-names.html" (dict "file" "tool-category" "ids" .Params.tool_category))) }}
   {{- with .Params.tool_status }}{{ $rows = $rows | append (dict "label" "Status" "text" (partial "helpers/tag-name.html" (dict "file" "tool-status" "id" .))) }}{{ end }}
   {{- with .Params.works_with }}{{ $rows = $rows | append (dict "label" "Works with" "text" .) }}{{ end }}
-  {{- /* Made by: the project the tool came from; the project lists it under Outputs */}}
+  {{- /* Made by: the project the tool came from; the project lists it under What has come out */}}
   {{- with .Params.project }}
     {{- with partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
       {{- $rows = $rows | append (dict "label" "Made by" "link" (dict "text" .LinkTitle "url" .RelPermalink)) }}
@@ -32,7 +32,7 @@
 {{ define "_partials/inline/tool-text.html" }}
   {{ .Content }}
 
-  {{- /* How to get started: a button with an icon each for the
+  {{- /* Getting started: a button with an icon each for the
          documentation, code, papers and tutorial, those the tool has */}}
   {{- $buttons := slice }}
   {{- with .Params.docs }}{{ $buttons = $buttons | append (dict "icon" "document" "text" "Documentation" "url" .) }}{{ end }}
@@ -58,7 +58,7 @@
   </p>
   {{- end }}
 
-  {{- /* Used in: the pages whose tools: lists this tool */}}
+  {{- /* Where it's used: the pages whose tools: lists this tool */}}
   {{- $used := slice }}
   {{- range partial "helpers/pages-pointing-to.html" (dict "field" "tools" "page" .) }}
     {{- $used = $used | append (partial "helpers/page-link.html" (dict "path" .Path "from" $)) }}

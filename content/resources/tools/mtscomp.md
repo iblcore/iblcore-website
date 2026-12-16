@@ -1,7 +1,7 @@
 ---
 title: mtscomp
 description: Lossless compression for multichannel time series, such as Neuropixels recordings.
-weight: 7
+weight: 6
 tool_category: [compression, electrophysiology]
 tool_status: stable
 works_with: Neuropixels recordings
