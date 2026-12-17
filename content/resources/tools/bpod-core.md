@@ -7,7 +7,6 @@ tool_status: in-development
 works_with: Bpod Finite State Machines, by Sanworks
 docs: https://int-brain-lab.github.io/bpod-core/
 code: https://github.com/int-brain-lab/bpod-core
-tutorial: https://int-brain-lab.github.io/bpod-core/state_machines/examples/two_choice/
 citations: [bpod-core-code]
 ---
 
