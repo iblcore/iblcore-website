@@ -38,9 +38,38 @@ needed by each job.
   not run privileged deployment steps for pull requests from forks.
 - `deploy.yml` builds and deploys `main` to production. It can also be started
   manually from the Actions tab for recovery or redeployment.
+- `update-papers.yml` runs `scripts/fetch-publications.py` every day at
+  07:17 UTC (and on demand from the Actions tab) and, if `data/papers.json`
+  changed, opens or updates a pull request from the `bot/papers-update` branch.
+  See "Papers update" below.
 
 The Hugo version is pinned in all workflows. Update all three workflow values
 together after testing a Hugo upgrade locally.
+
+## Papers update
+
+`update-papers.yml` opens its pull request with a GitHub App's token rather
+than `GITHUB_TOKEN`, because GitHub starts no workflows for a pull request
+opened with `GITHUB_TOKEN`: `check.yml` and `preview.yml` would not run.
+
+To set it up (once; an organization owner, or a GitHub App manager):
+
+1. Create a GitHub App owned by `iblcore` (Organization settings, Developer
+   settings, GitHub Apps, New GitHub App). Homepage URL: this repository.
+   Untick Webhook, Active. Repository permissions: Contents, Read and write;
+   Pull requests, Read and write; nothing else. Installable only on this
+   account.
+2. On the App's page, note its **Client ID** and generate a private key
+   (a `.pem` file downloads).
+3. Install the App on `iblcore`, with access to `iblcore-website` only.
+4. In this repository, Settings, Secrets and variables, Actions: add the
+   variable `PUBLICATIONS_APP_CLIENT_ID` (the Client ID) and the secret
+   `PUBLICATIONS_APP_PRIVATE_KEY` (the whole `.pem` file, BEGIN and END
+   lines included). Then delete the downloaded file.
+5. Run `Update papers` from the Actions tab to try it.
+
+If the key is lost or leaked, generate a new one on the App's page, replace
+the secret, and delete the old key there.
 
 ## Preview review notes
 

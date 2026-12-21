@@ -58,6 +58,12 @@ reference (doi.org's own formatted references drop the consortium as
 first author and add an empty "Edited by", so the script writes them). It takes
 about a minute. Never edit `data/papers.json` by hand.
 
+This also happens by itself: every day the `Update papers` workflow
+(`.github/workflows/update-papers.yml`) runs the script and, if the list
+changed, opens a pull request from the `bot/papers-update` branch, or updates
+the one already open, listing the papers added, removed and changed.
+Review it and merge it like any other.
+
 ## Papers on pages
 
 Projects, datasets and tools name their papers the same way:

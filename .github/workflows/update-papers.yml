@@ -1,0 +1,84 @@
+# Keeps data/papers.json up to date with ibl-publications
+# (https://int-brain-lab.github.io/ibl-publications/publications.json).
+#
+# Every day, and on demand from the Actions tab, it runs
+# scripts/fetch-publications.py on main. If the list changed, it opens a pull
+# request from the `bot/papers-update` branch to main, or updates the one already
+# open: each run rebuilds the branch from main plus the new list, so the pull
+# request always holds every change since main, and nothing pushed to the
+# branch by hand survives. If nothing changed, it does nothing.
+#
+# The pull request is opened with a GitHub App's token, not GITHUB_TOKEN, so
+# that check.yml and preview.yml run on it (GitHub does not start workflows
+# for events made with GITHUB_TOKEN). The App needs Contents and Pull requests
+# (read and write) on this repository, and two settings here
+# (docs/admin-deployment.md, "Papers update"):
+#   variable PUBLICATIONS_APP_CLIENT_ID     the App's Client ID
+#   secret   PUBLICATIONS_APP_PRIVATE_KEY   one of the App's private keys
+name: Update papers
+
+on:
+  schedule:
+    # 07:17 UTC daily: after ibl-publications' Monday 06:00 refresh, and off the hour
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-papers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Keep the list on main
+        run: cp data/papers.json "$RUNNER_TEMP/papers-main.json"
+
+      # Fails, and so stops here, if doi.org could not be read for a paper
+      - name: Fetch the papers from ibl-publications
+        run: python3 scripts/fetch-publications.py
+
+      - name: Has the list changed?
+        id: diff
+        run: |
+          if git diff --quiet -- data/papers.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "data/papers.json is up to date: nothing to do."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Describe the change
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 scripts/describe-papers-change.py "$RUNNER_TEMP/papers-main.json" data/papers.json > "$RUNNER_TEMP/pr-body.md"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Get the App's token
+        if: steps.diff.outputs.changed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.PUBLICATIONS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLICATIONS_APP_PRIVATE_KEY }}
+
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: bot/papers-update
+          base: main
+          add-paths: data/papers.json
+          commit-message: Update papers from ibl-publications
+          title: Update papers from ibl-publications
+          body-path: ${{ runner.temp }}/pr-body.md
+          delete-branch: true
