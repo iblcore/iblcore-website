@@ -19,7 +19,8 @@ The item appears, newest first by its date, on:
 - the News page (`/news/posts/`), with its picture, text and tags, filtered
   by type and year;
 - the News and events page (`/news/`), if it is one of the 2 newest;
-- the home page (`/`), if it is among the 2 newest news items and papers.
+- the home page (`/`), if it is the newest news item (the home page shows
+  the newest news item and the newest paper).
 
 ## What to ask for
 

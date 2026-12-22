@@ -1,19 +1,20 @@
-{{- /* Returns the newest news items (data/news.yaml) and papers
-   (data/papers.json) together, newest first, as card options for
-   components/card-list (the home page), all text, without a picture or
-   date block: each news item as on the News page (helpers/news-card)
-   but with only its label, title and description, each paper as on the Publications
-   page (helpers/latest-publications).
+{{- /* Returns the newest news items (data/news.yaml) and the newest papers
+   (data/papers.json), the same number of each, newest first, as card
+   options for components/card-list (the home page), all text, without a
+   picture or date block: each news item as on the News page
+   (helpers/news-card) but with only its label, title and description,
+   each paper as on the Publications page (helpers/latest-publications).
 
-   {{ $cards := partial "helpers/latest-news.html" 2 }}
+   {{ $cards := partial "helpers/latest-news.html" 1 }}
 
-   Takes how many to return. */ -}}
-{{- $items := partial "helpers/latest-publications.html" . }}
+   Takes how many of each to return: 1 gives one news item and one paper. */ -}}
+{{- $news := slice }}
 {{- range hugo.Data.news }}
-  {{- $items = $items | append (merge (partial "helpers/news-card.html" .) (dict "date" (time.AsTime .date) "subtitle" "" "tags" slice)) }}
+  {{- $news = $news | append (merge (partial "helpers/news-card.html" .) (dict "date" (time.AsTime .date) "subtitle" "" "tags" slice)) }}
 {{- end }}
+{{- $items := (partial "helpers/latest-publications.html" .) | append (first . (sort $news "date" "desc")) }}
 {{- $cards := slice }}
-{{- range first . (sort $items "date" "desc") }}
+{{- range sort $items "date" "desc" }}
   {{- $cards = $cards | append (merge . (dict "image" "" "media" "")) }}
 {{- end }}
 {{- return $cards }}
