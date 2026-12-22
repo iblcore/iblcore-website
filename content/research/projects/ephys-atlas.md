@@ -6,6 +6,9 @@ status: ongoing
 project_type: platform
 leads: [IBL]
 modality: [neuropixels]
+# How to cite: its papers, by DOI (data/papers.json)
+papers:
+  - 10.64898/2026.12.12.773144
 ---
 
 ## Can a recording tell you where in the brain it was made? {label="What we asked"}

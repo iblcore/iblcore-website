@@ -4,6 +4,7 @@ description: "An interactive tool for aligning neural probe recordings to histol
 weight: 3
 tool_category: [electrophysiology, histology, visualisation]
 tool_status: stable
+project: /research/projects/ephys-atlas
 docs: https://int-brain-lab.github.io/ibl-alignment-gui/
 code: https://github.com/int-brain-lab/ibl-alignment-gui/tree/main
 papers:
