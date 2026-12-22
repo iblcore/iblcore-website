@@ -14,6 +14,6 @@ cascade:
   - target: { kind: page }
     layout: project
     page_kind: project        # what these pages are (helpers/page-kind)
-    cta: become-an-affiliate  # the band on every affiliate page
-cta: become-an-affiliate   # the band, from data/ctas.yaml
+    cta: read-the-faq         # the band on every affiliate page
+cta: read-the-faq   # the band, from data/ctas.yaml
 ---

@@ -42,7 +42,7 @@ their own folder by itself.
 - Its Outputs list its papers (`papers:`, each linking to the article,
   with its journal and year; How to cite gives their references), then
   every dataset and tool whose `project:` names it, and every event in `data/events.yaml` whose `project:` does. Those pages
-  link back to it in their own Overview (Project; Made by on a tool).
+  link back to it in their own Overview (Project).
 
 ## What to ask for
 

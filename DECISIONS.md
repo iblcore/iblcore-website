@@ -33,7 +33,7 @@ The README says how the site works; this file says why it is that way.
 
   | Linking to | Field | On | Shown here | Shown there |
   | --- | --- | --- | --- | --- |
-  | the project it came from | `project:` | datasets, tools, events | Overview (Project; Made by on a tool) | the project's Outputs |
+  | the project it came from | `project:` | datasets, tools, events | Overview (Project) | the project's Outputs |
   | a tool it uses | `tools:` | projects, datasets | first in Related, as Tool | the tool's Used in |
   | another project or dataset worth reading next | `related:` | projects, datasets, tools | Related, after the tools (at most 4 in all) | nothing |
 

@@ -34,11 +34,6 @@
   description: Read how to apply before the next application round.
   button: { text: How to apply, url: /partners/apply/ }
 
-- id: become-an-affiliate
-  title: Want to become an affiliate?
-  description: Affiliates get strategic and technical guidance and access to the IBL community.
-  button: { text: How to apply, url: /partners/apply/ }
-
 - id: read-the-faq
   title: Have more questions?
   description: Read the answers to common questions about applying and collaborating.

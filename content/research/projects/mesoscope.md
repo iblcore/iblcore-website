@@ -1,7 +1,7 @@
 ---
 title: Mesoscope
 description: Calcium imaging of defined cortical populations during the standardized IBL decision-making task.
-weight: 8
+weight: 9
 status: ongoing
 project_type: platform
 leads: [IBL]

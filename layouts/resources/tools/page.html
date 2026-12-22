@@ -3,7 +3,7 @@
    archetypes/tool.md for the fields.
 
    Top to bottom: the page header (title, description), then one section:
-   the text column beside a column of two boxes, Overview (Made by is its
+   the text column beside a column of two boxes, Overview (Project is its
    project:) and Related.
    The text column is the page's own Markdown (a short introduction; its
    ## headings are subsections, and a picture may sit in it), then three
@@ -17,10 +17,10 @@
   {{- $rows := slice (dict "label" "Category" "tags" (partial "helpers/tag-names.html" (dict "file" "tool-category" "ids" .Params.tool_category))) }}
   {{- with .Params.tool_status }}{{ $rows = $rows | append (dict "label" "Status" "text" (partial "helpers/tag-name.html" (dict "file" "tool-status" "id" .))) }}{{ end }}
   {{- with .Params.works_with }}{{ $rows = $rows | append (dict "label" "Works with" "text" .) }}{{ end }}
-  {{- /* Made by: the project the tool came from; the project lists it under What has come out */}}
+  {{- /* Project: the project the tool came from (all or part of it); the project lists it under What has come out */}}
   {{- with .Params.project }}
     {{- with partial "helpers/get-page.html" (dict "path" . "from" $.File.Path) }}
-      {{- $rows = $rows | append (dict "label" "Made by" "link" (dict "text" .LinkTitle "url" .RelPermalink)) }}
+      {{- $rows = $rows | append (dict "label" "Project" "link" (dict "text" .LinkTitle "url" .RelPermalink)) }}
     {{- end }}
   {{- end }}
 

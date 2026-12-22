@@ -110,7 +110,7 @@ The field says what it links to:
 
 | Linking to | Field | Written on | Shown on this page | Shown on the other page |
 | --- | --- | --- | --- | --- |
-| the project it came from | `project:` | dataset, tool, event (`data/events.yaml`) | Overview: Project (Made by on a tool; nothing on an event card) | the project's Outputs |
+| the project it came from | `project:` | dataset, tool, event (`data/events.yaml`) | Overview: Project (nothing on an event card) | the project's Outputs |
 | a tool it uses | `tools:` | project, dataset | first in Related, as Tool | the tool's Used in |
 | another project or dataset worth reading next | `related:` | project, dataset, tool | Related, after the tools (at most 4 in all) | nothing |
 | its papers | `papers:` | project, dataset, tool | How to cite | Publications ("See project") |
@@ -181,7 +181,7 @@ column is an inline partial in the same file.
 | `layouts/baseof.html` | The frame of every page: head, site header, page header, main, the band, footer (blocks `header`, `main`, `content`, `band`) |
 | `layouts/home.html` | The home page template |
 | `layouts/resources/datasets/page.html` | The dataset page template |
-| `layouts/resources/tools/page.html` | The tool page template: introduction, How to get started, Used in, How to cite, Overview (Made by: its `project:`) |
+| `layouts/resources/tools/page.html` | The tool page template: introduction, How to get started, Used in, How to cite, Overview (Project: its `project:`) |
 | `layouts/catalogue.html` | A catalogue (`layout: catalogue`): a folder's pages as cards with a filter bar (Datasets, Tools, Research projects, Partner projects, Affiliates, News, Events, Publications). See Catalogues |
 | `layouts/project.html` | The project page (research, partner, affiliate), picked by a cascade in each folder's `_index.md` |
 | `layouts/partners/faq.html` | The FAQ page: its groups, each with its questions from `data/faq.yaml` |

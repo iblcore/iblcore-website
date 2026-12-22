@@ -1,5 +1,5 @@
 ---
-title: ElectRA
+title: ElectRA web viewer
 description: "An interactive website for exploring electrophysiology across the mouse brain."
 weight: 16
 tool_category: [electrophysiology, visualisation]
@@ -14,7 +14,7 @@ related: [/resources/datasets/brainwide-map]
 
 ## A reference atlas in the browser {label="What it is"}
 
-ElectRA, the Electrophysiology Reference Atlas, is a website developed and maintained by the IBL Core team. It brings together measures of electrophysiology, responses to task events and gene expression in one view of the mouse brain. The data come from IBL recordings, including the Brain-wide Map, and from external sources such as the Allen Institute. You can use it without an account or installing anything.
+The ElectRA web viewer is a website for the Electrophysiological Reference Atlas (ElectRA) project, developed and maintained by the IBL Core team. It brings together measures of electrophysiology, responses to task events and gene expression in one view of the mouse brain. The data come from IBL recordings, including the Brain-wide Map, and from external sources such as the Allen Institute. You can use it without an account or installing anything.
 
 ## Explore brain-wide data in one place {label="What you can do"}
 

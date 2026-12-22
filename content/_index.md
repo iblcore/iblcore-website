@@ -54,13 +54,14 @@ story:
   # The milestones: data/milestones.yaml
 
 # The newest news items and papers together (data/news.yaml,
-# data/papers.json)
+# data/papers.json); count is how many of each, so 1 shows one news
+# item and one paper
 news:
   label: "What's new"
   title: "Latest news and events"
   description: "Our latest announcements and papers."
   link: { text: "View all news and events", url: "/news/" }
-  count: 2
+  count: 1
 
 funders:
   label: "Who funds us"

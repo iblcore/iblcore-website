@@ -1,7 +1,7 @@
 ---
 title: Neuromodulators
 description: How dopamine, serotonin, norepinephrine and acetylcholine shape decisions.
-weight: 7
+weight: 8
 status: ongoing
 project_type: platform
 leads: [IBL]

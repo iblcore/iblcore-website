@@ -124,7 +124,7 @@ page's own `cta:` wins over its folder's. Today:
 | Research; Research projects, and every research project | `build-on-this-work` | `content/research/_index.md`; `content/research/projects/_index.md` (`cta` and `cascade`) |
 | Partners | `have-a-project` | `content/partners/_index.md` |
 | Partner projects, and every partner project | `become-a-partner` | `content/partners/projects/_index.md` (`cta` and `cascade`) |
-| Affiliates, and every affiliate | `become-an-affiliate` | `content/partners/affiliates/_index.md` (`cta` and `cascade`) |
+| Affiliates, and every affiliate | `read-the-faq` | `content/partners/affiliates/_index.md` (`cta` and `cascade`) |
 | Case study (hidden for now) | `could-your-lab-be-next` | `content/partners/case-study.md` |
 | How to apply | `read-the-faq` | `content/partners/apply.md` |
 | FAQ | `contact-us` | `content/partners/faq.md` |

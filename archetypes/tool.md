@@ -21,7 +21,7 @@ tool_category: []                # ids in data/tags.yaml (tool-category); also t
 tool_status: ""                  # an id in data/tags.yaml (tool-status):
                                  # stable, in-development or community
 # Optional: the project that made the tool, the site path of its page.
-# Overview shows it as Made by, and the project lists it under What has come out.
+# Overview shows it as Project, and the project lists it under What has come out.
 project: ""
 # Optional: the card's picture, under assets/img/tools/ (no alt text: a
 # card's picture is decoration). Without one the card has none.
@@ -48,7 +48,7 @@ citation_note: ""
 # ---------- Related ----------
 # Related: projects or datasets worth reading next, by site path, each
 # labeled by its kind. Only this page shows them. At most 4; not its own
-# project: (Overview shows it as Made by).
+# project: (Overview shows it as Project).
 related: []
 ---
 
