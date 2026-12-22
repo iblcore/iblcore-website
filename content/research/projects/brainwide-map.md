@@ -12,7 +12,7 @@ papers:
   - 10.1038/s41586-025-09235-0
   - 10.1038/s41586-025-09226-1
 # Related: pages worth reading next (site paths), at most 4
-tools: [/resources/tools/iblsorter]
+tools: [/resources/tools/iblsorter, /resources/tools/brainsaw]
 related: [/research/projects/ibl-brainwidebench, /research/projects/reproducible-ephys]
 ---
 
