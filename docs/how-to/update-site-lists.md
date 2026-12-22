@@ -192,6 +192,13 @@ written by:
 (or `just papers`). It needs the network and takes about a minute.
 Commit `data/papers.json` with the change.
 
+You rarely need to: every day the `Update papers` workflow runs the
+script and, if the list changed, opens (or updates) one pull request
+from the `bot/papers-update` branch, "Update papers from ibl-publications",
+listing the papers added, removed and changed. Do not push to that
+branch: each run rebuilds it from `main`. A change the new list needs
+(a page's `papers:`) goes in a pull request of its own.
+
 **Where it shows.**
 
 - **Publications** (`/research/publications/`): every paper, newest
