@@ -1,17 +1,20 @@
 ---
 title: Electrophysiological Reference Atlas (ElectRA)
 description: A brain-wide reference of electrophysiological signatures.
-weight: 9
+weight: 7
 status: ongoing
 project_type: platform
 leads: [IBL]
 modality: [neuropixels]
+image: { src: img/projects/ephys-atlas.png }
 # How to cite: its papers, by DOI (data/papers.json)
 papers:
   - 10.64898/2026.12.12.773144
 ---
 
 ## Can a recording tell you where in the brain it was made? {label="What we asked"}
+
+![Coronal, sagittal and horizontal views of the mouse brain in three rows: brain regions in color, a colored map of electrical features over the region outlines, and a gray-scale map](img/projects/ephys-atlas.png)
 
 The Electrophysiological Reference Atlas (ElectRA) maps the electrical signatures of the mouse brain: measurements of recorded signals and of individual neurons that vary from one brain region to the next. It is built from the IBL's large, standardized Neuropixels datasets, together with anatomical reference data and predictive models. By characterizing spike shapes, spike trains and local field potentials, and how they relate across brain areas, it aims to match neural signals to their anatomical location and to genetically defined cell types. The atlas supports analyses both after and during recordings: for example, helping guide a probe to its target, and adapting algorithms such as spike sorting to the signals of each region.
 
