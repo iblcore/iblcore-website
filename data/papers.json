@@ -21,7 +21,7 @@
      "Yang Dan",
      "Peter Dayan",
      "Sophie Denève",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Surya Ganguli",
      "Kenneth D. Harris",
      "Michael Häusser",
@@ -127,7 +127,7 @@
      "Rylan Schaeffer",
      "Mikail Khona",
      "Leenoy Meshulam",
-     "Ila Fiete"
+     "Ila Rani Fiete"
     ]
    }
   ],
@@ -515,7 +515,7 @@
      "Ling Liang Dong",
      "Tatiana A. Engel",
      "Michele Fabbri",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Charles Findling",
      "Laura Freitas-Silva",
      "Surya Ganguli",
@@ -528,7 +528,7 @@
      "Sonja B. Hofer",
      "Fei Hu",
      "Felix Huber",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Anup Khanal",
      "Christopher S. Krasniak",
      "Sanjukta Krishnagopal",
@@ -546,7 +546,7 @@
      "Maxwell D Melin",
      "Leenoy Meshulam",
      "Nathaniel J Miska",
-     "Catalin Mitelut",
+     "Catalin C. Mitelut",
      "Zeinab Mohammadi",
      "Thomas D. Mrsic‐Flogel",
      "Masayoshi Murakami",
@@ -669,7 +669,7 @@
     "authors": [
      "Julien Boussard",
      "Charlie Windolf",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Hyun Dong Lee",
      "Han Yu",
      "Olivier Winter",
@@ -733,7 +733,7 @@
      "Mark M. Churchland",
      "Nicholas A. Steinmetz",
      "Erdem Varol",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Liam Paninski"
     ]
    }
@@ -832,7 +832,7 @@
     "authors": [
      "Dan Biderman",
      "Matthew R Whiteway",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Nicholas Greenspan",
      "Robert S. Lee",
      "Ankit Vishnubhotla",
@@ -883,7 +883,7 @@
      "Michele Fabbri",
      "Mayo Faulkner",
      "Robert N. Fetcho",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Charles Findling",
      "Laura Freitas-Silva",
      "Surya Ganguli",
@@ -897,7 +897,7 @@
      "Sonja B. Hofer",
      "Fei Hu",
      "Felix Huber",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Anup Khanal",
      "Christopher S. Krasniak",
      "Sanjukta Krishnagopal",
@@ -921,7 +921,7 @@
      "Leenoy Meshulam",
      "Kim Miller",
      "Nathaniel J Miska",
-     "Catalin Mitelut",
+     "Catalin C. Mitelut",
      "Zeinab Mohammadi",
      "Thomas D. Mrsic‐Flogel",
      "Masayoshi Murakami",
@@ -991,12 +991,12 @@
      "Donato M Jiménez-Benetó",
      "Zixuan Wang",
      "Mehdi Azabou",
-     "Blake A. Richards",
+     "Blake Aaron Richards",
      "Renee Tung",
      "Olivier Winter",
      "Eva L. Dyer",
      "Liam Paninski",
-     "Cole Hurwitz"
+     "Cole Lincoln Hurwitz"
     ]
    },
    {
@@ -1017,7 +1017,7 @@
      "International Brain Laboratory",
      "Eva Dyer",
      "Liam Paninski",
-     "Cole Hurwitz"
+     "Cole Lincoln Hurwitz"
     ]
    }
   ],
@@ -1084,7 +1084,7 @@
      "Chandramouli Chandrasekaran",
      "Nicholas A. Steinmetz",
      "Liam Paninski",
-     "Cole Hurwitz"
+     "Cole Lincoln Hurwitz"
     ]
    }
   ],
@@ -1127,7 +1127,7 @@
     "url": "https://doi.org/10.51628/001c.127770",
     "type": "article",
     "date": "2024-12-21",
-    "venue": "Neurons Behavior Data analysis and Theory",
+    "venue": "Neurons, Behavior, Data analysis, and Theory",
     "authors": [
      "Ari Blau",
      "Evan Schaffer",
@@ -1210,7 +1210,7 @@
      "Berk Gerçek",
      "Fei Hu",
      "Julia M. Huntenburg",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Anup Khanal",
      "Christopher S. Krasniak",
      "Petrina Lau",
@@ -1293,7 +1293,7 @@
      "Eric E. J. DeWitt",
      "Tatiana A. Engel",
      "Mayo Faulkner",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Laura Freitas-Silva",
      "Berk Gerçek",
      "Kenneth D. Harris",
@@ -1346,8 +1346,8 @@
     "venue": "bioRxiv",
     "authors": [
      "Michael M. Schartner",
-     "Ari Y. Liu",
-     "Ila Fiete"
+     "Ari Liu",
+     "Ila Rani Fiete"
     ]
    }
   ],
@@ -1488,7 +1488,7 @@
      "Nicholas A. Steinmetz",
      "Matthew Tucker",
      "Kenneth C. C. Yang",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Ari Liu",
      "Rylan Schaeffer",
      "Anne K. Churchland",
@@ -1555,10 +1555,10 @@
      "Julien Boussard",
      "Estefany Kelly Buchanan",
      "Michele Fabbri",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Christopher Langfield",
      "Hyun Dong Lee",
-     "Catalin Mitelut",
+     "Catalin C. Mitelut",
      "Liam Paninski",
      "Kamron Saniee",
      "Erdem Varol",
@@ -1585,7 +1585,7 @@
      "Tatiana A. Engel",
      "Michele Fabbri",
      "Mayo Faulkner",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Charles Findling",
      "Laura Freitas-Silva",
      "Berk Gerçek",
@@ -1663,7 +1663,7 @@
      "Tatiana A. Engel",
      "Michele Fabbri",
      "Mayo Faulkner",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Laura Freitas-Silva",
      "Berk Gerçek",
      "Kenneth D Harris",
@@ -1735,7 +1735,7 @@
      "Laboratory, The International Brain",
      "Dyer, Eva",
      "Liam Paninski",
-     "Cole Hurwitz"
+     "Cole Lincoln Hurwitz"
     ]
    }
   ],
@@ -1791,7 +1791,7 @@
     "authors": [
      "Yizi Zhang",
      "Hanrui Lyu",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Shuqi Wang",
      "Charles Findling",
      "Yanchen Wang",
@@ -1846,7 +1846,7 @@
     "authors": [
      "Ari Liu",
      "Michael M. Schartner",
-     "Ila Fiete"
+     "Ila Rani Fiete"
     ]
    }
   ],
@@ -2019,7 +2019,7 @@
      "Kush Banga",
      "Hailey Barrell",
      "Hannah M. Bayer",
-     "Brandon Benson",
+     "Bradford A. Benson",
      "Julius Benson",
      "Jai Bhagat",
      "Dan Birman",
@@ -2043,7 +2043,7 @@
      "Michele Fabbri",
      "Mayo Faulkner",
      "Robert N. Fetcho",
-     "Ila Fiete",
+     "Ila Rani Fiete",
      "Charles Findling",
      "Laura Freitas-Silva",
      "Surya Ganguli",
@@ -2058,7 +2058,7 @@
      "Fei Hu",
      "Felix Huber",
      "Julia M. Huntenburg",
-     "Cole Hurwitz",
+     "Cole Lincoln Hurwitz",
      "Christopher S. Krasniak",
      "Sanjukta Krishnagopal",
      "Michael Krumin",
@@ -2081,7 +2081,7 @@
      "Leenoy Meshulam",
      "Kim Miller",
      "Nathaniel J Miska",
-     "Catalin Mitelut",
+     "Catalin C. Mitelut",
      "Zeinab Mohammadi",
      "Thomas D. Mrsic‐Flogel",
      "Masayoshi Murakami",
@@ -2330,7 +2330,7 @@
      "Sappir Izkovsky",
      "Matthew Tyler Kaufman",
      "Masashi Kondo",
-     "M Matsuzaki",
+     "Masanori Matsuzaki",
      "Tiziani Romani",
      "Sohrab Salimian",
      "Keisuke Sehara",
@@ -2343,5 +2343,70 @@
   ],
   "authors": "Aharon, L., Dai, X., Cheng, Y., et al.",
   "reference": "Aharon, L., Dai, X., Cheng, Y., et al. (2026) *Mighty Mouse: a pose foundation model for head-fixed mice that adapts without forgetting*. bioRxiv. [https://doi.org/10.64898/2026.12.09.772775](https://doi.org/10.64898/2026.12.09.772775)."
+ },
+ {
+  "id": "W7253047096",
+  "title": "An electrophysiological atlas of the mouse brain",
+  "main": "W7253047096",
+  "date": "2026-12-15",
+  "first_date": "2026-12-15",
+  "versions": [
+   {
+    "openalex_id": "W7253047096",
+    "doi": "10.64898/2026.12.12.773144",
+    "url": "https://doi.org/10.64898/2026.12.12.773144",
+    "type": "preprint",
+    "date": "2026-12-15",
+    "venue": "bioRxiv",
+    "authors": [
+     "Alon Saguy",
+     "Han Yu",
+     "Pranav Rai",
+     "Kcénia Bougrova",
+     "Cole Lincoln Hurwitz",
+     "Petrina Lau",
+     "Cyrille Rossant",
+     "Mayo Faulkner",
+     "Charles Windolf",
+     "Julius Benson",
+     "Niccolò Bonacchi",
+     "Joana Catarino",
+     "M. Felicia Davatolhagh",
+     "Fei Hu",
+     "Anup Khanal",
+     "Christopher S. Krasniak",
+     "Inês C. Laranjeira",
+     "Guido T. Meijer",
+     "Maxwell D Melin",
+     "Kimberly E. Miller",
+     "Nathaniel J Miska",
+     "Jean‐Paul Noel",
+     "Alejandro Pan-Vazquez",
+     "Noam Roth",
+     "Karolina Z. Socha",
+     "Marsa Taheri",
+     "Anne E Urai",
+     "Dora E. Angelaki",
+     "Matteo Carandini",
+     "Anne K. Churchland",
+     "Yang Dan",
+     "Kenneth D Harris",
+     "Michael Häusser",
+     "Zachary F. Mainen",
+     "Thomas D. Mrsic‐Flogel",
+     "Ilana B. Witten",
+     "Anthony M. Zador",
+     "Tatiana A. Engel",
+     "Sonja B. Hofer",
+     "Gaelle A. Chapuis",
+     "Yan-Liang Shi",
+     "Olivier Winter",
+     "Nicholas A. Steinmetz",
+     "Liam Paninski"
+    ]
+   }
+  ],
+  "authors": "Saguy, A., Yu, H., Rai, P., et al.",
+  "reference": "Saguy, A., Yu, H., Rai, P., et al. (2026) *An electrophysiological atlas of the mouse brain*. bioRxiv. [https://doi.org/10.64898/2026.12.12.773144](https://doi.org/10.64898/2026.12.12.773144)."
  }
 ]
