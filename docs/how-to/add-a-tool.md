@@ -23,7 +23,7 @@ Every tool has one status:
 ## What the page shows
 
 The title and description, then the page's text beside two boxes:
-Overview (Category, Status, Works with, and Made by from `project:`) and
+Overview (Category, Status, Works with, and Project from `project:`) and
 Related. Under the text, each left out when empty:
 
 - **How to use it — Getting started:** a button each for `website`,
